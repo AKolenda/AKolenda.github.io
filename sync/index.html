@@ -7,11 +7,79 @@
 <title>Connect your tools | Andrija Kolenda</title>
 <meta name="description" content="QuickBooks, Google Sheets, your CRM, email and forms, kept in step so data is entered once. Book a free 30-minute automation audit." />
 <!-- ===== /EDIT ===== -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="canonical" href="https://andrija.ca/sync/" />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Andrija Kolenda" />
+<meta property="og:title" content="Connect your tools | Andrija Kolenda" />
+<meta property="og:description" content="QuickBooks, Google Sheets, your CRM, email and forms, kept in step so data is entered once. Book a free 30-minute automation audit." />
+<meta property="og:url" content="https://andrija.ca/sync/" />
+<meta property="og:image" content="https://andrija.ca/assets/og/sync.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Connect your tools | Andrija Kolenda" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Connect your tools | Andrija Kolenda" />
+<meta name="twitter:description" content="QuickBooks, Google Sheets, your CRM, email and forms, kept in step so data is entered once. Book a free 30-minute automation audit." />
+<meta name="twitter:image" content="https://andrija.ca/assets/og/sync.jpg" />
+<!-- One self-hosted font (Geist, latin, variable 400-700). Styles: /assets/site.css. Hero gradient: /assets/aurora.js. -->
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/site.css" />
-<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})();</script>
+<script>document.documentElement.className+=" js"</script>
+<script src="/assets/aurora.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://andrija.ca/#person",
+   "name": "Andrija Kolenda",
+   "jobTitle": "Independent developer",
+   "description": "Independent developer. Business automation, working remotely from Calgary, AB.",
+   "url": "https://andrija.ca/",
+   "image": "https://andrija.ca/assets/headshot.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Calgary",
+    "addressRegion": "AB",
+    "addressCountry": "CA"
+   },
+   "sameAs": [
+    "https://linkedin.com/in/andrija-kolenda",
+    "https://github.com/AKolenda"
+   ]
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://andrija.ca/#service",
+   "name": "Andrija Kolenda, business automation",
+   "description": "I'm an independent developer. I automate the manual work between the tools your office already uses. Book a free 30-minute automation audit.",
+   "url": "https://andrija.ca/",
+   "image": "https://andrija.ca/assets/headshot.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Calgary",
+    "addressRegion": "AB",
+    "addressCountry": "CA"
+   },
+   "founder": {
+    "@id": "https://andrija.ca/#person"
+   },
+   "employee": {
+    "@id": "https://andrija.ca/#person"
+   },
+   "makesOffer": {
+    "@type": "Offer",
+    "name": "Free 30-minute automation audit",
+    "price": "0",
+    "priceCurrency": "CAD",
+    "url": "https://andrija.ca/#audit"
+   }
+  }
+ ]
+}
+</script>
 <!-- Favicon -->
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
@@ -19,9 +87,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 <link rel="manifest" href="/assets/site.webmanifest" />
-<!-- Analytics: IDs live only in /assets/analytics-config.js. Meta Pixel loads now; GA4 loads only once a real G- id is set there. -->
-<script src="/assets/analytics-config.js"></script>
-<script src="/assets/analytics.js"></script>
+<!-- Analytics: IDs live only in /assets/analytics-config.js. Meta Pixel loads (deferred, in order, right after the HTML parses); GA4 loads only once a real G- id is set there. -->
+<script src="/assets/analytics-config.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
@@ -34,29 +102,21 @@
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="brand">Andrija Kolenda</a>
-    <div style="display:flex;align-items:center;gap:1.5rem">
+    <div class="nav-r">
       <ul class="links"><li><a class="link-x" href="#what">What it connects</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#example">Example</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
       <a class="nav-cta" href="#audit">Free audit</a>
-      <button class="toggle" id="theme" aria-label="Toggle dark mode">
-        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
     </div>
   </div>
 </nav>
 
 <main id="top">
   <header class="hero">
+    <div class="aurora" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <!-- ===== EDIT: hero (status line, headline, intro, note) ===== -->
-      <div class="status label">
-        <span class="live">Use case 02</span><span class="sep">/</span>
-        <span>Integrations</span><span class="sep">/</span>
-        <span>andrija.ca/sync</span>
-      </div>
       <div class="hero-grid">
-        <div>
-          <h1 class="display reveal">Enter it once.<em>Every tool keeps up<span class="flame">.</span></em></h1>
+        <div class="hero-copy">
+          <h1 class="display reveal">Enter it once. <em>Every tool keeps up<span class="flame">.</span></em></h1>
           <p class="lede reveal">QuickBooks, Google Sheets, your CRM, email and forms, connected so the same customer, job or load is typed <span class="serif-i">one time,</span> and every other copy follows on its own.</p>
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point at the booking page if you skip the form. For now it scrolls to the form. -->
@@ -64,10 +124,15 @@
             <a class="btn btn-ghost" href="#example">See one record sync</a>
           </div>
           <p class="hero-note label reveal">Free. On a call. You keep the list either way.</p>
+          <p class="status label">
+            <span class="live">Use case 02</span><span class="sep">/</span>
+            <span>Integrations</span><span class="sep">/</span>
+            <span>andrija.ca/sync</span>
+          </p>
         </div>
         <!-- ===== /EDIT ===== -->
         <!-- ===== EDIT: hero visual (made-up example, HTML mock) ===== -->
-        <aside class="hero-side reveal">
+        <aside class="hero-side demo reveal">
           <div class="card pane rec">
             <div class="pane-h"><div><div class="label">Entered once / Job 2291</div><div class="display">Ridgeline Framing</div></div><span class="chip f">One record</span></div>
             <div class="kvs mono">
@@ -96,7 +161,7 @@
   <section class="sec" id="what">
     <div class="wrap sec-grid">
       <!-- ===== EDIT: section 01 (what it covers: cards + tool tags) ===== -->
-      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What it<em>connects</em></h2><span class="label">The glue between tools</span></div>
+      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What it <em>connects</em></h2><span class="label">The glue between tools</span></div>
       <div class="sec-body">
         <p class="big reveal">If your office copies the same thing from one screen into another, those two tools can usually <span class="serif-i">talk to each other.</span></p>
         <div class="reads"><div class="card reveal"><span class="label">Sales to office</span><h3>CRM to QuickBooks</h3><p>A won deal becomes a customer and an estimate, without re-typing.</p></div><div class="card reveal"><span class="label">Intake</span><h3>Web forms to CRM and sheets</h3><p>Every enquiry lands in the right place, with nothing lost in an inbox.</p></div><div class="card reveal"><span class="label">Office</span><h3>Sheets that stay current</h3><p>The jobs or loads sheet fills itself from the tools that already have the data.</p></div><div class="card reveal"><span class="label">Email</span><h3>Notices that send themselves</h3><p>Confirmations, dispatch notes and reminders go out when the record changes.</p></div><div class="card reveal"><span class="label">Systems</span><h3>Moving between systems</h3><p>Like QuickBooks Desktop to ERPNext, with the data checked on the way over.</p></div>
@@ -111,7 +176,7 @@
   <section class="sec" id="how">
     <div class="wrap sec-grid">
       <!-- ===== EDIT: section 02 (how it works, 4 steps) ===== -->
-      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it<em>works</em></h2><span class="label">Map, connect, watch</span></div>
+      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it <em>works</em></h2><span class="label">Map, connect, watch</span></div>
       <div class="sec-body"><div class="flow"><div class="card reveal"><div class="n">1</div><h3>Map the copies</h3><p>We list where the same data gets typed today, and which tool should own it.</p></div><div class="card reveal"><div class="n">2</div><h3>Agree the rules</h3><p>A short plain list: which field goes where, and what happens on a mismatch.</p></div><div class="card reveal"><div class="n">3</div><h3>Connect</h3><p>Built in your own accounts, next to how you work now. Nothing is replaced.</p></div><div class="card reveal"><div class="n">4</div><h3>Watch it run</h3><p>Errors get flagged to a person instead of silently creating bad copies.</p></div></div></div>
       <!-- ===== /EDIT ===== -->
     </div>
@@ -120,7 +185,7 @@
   <section class="sec" id="example">
     <div class="wrap sec-grid">
       <!-- ===== EDIT: section 03 (one worked example, made-up names and numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">One<em>record</em></h2><span class="label">Made-up names and numbers</span></div>
+      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">One <em>record</em></h2><span class="label">Made-up names and numbers</span></div>
       <div class="sec-body">
         <div class="fig-grid">
           <div class="card pane reveal">
@@ -169,7 +234,7 @@
   <section class="sec" id="proof">
     <div class="wrap sec-grid">
       <!-- ===== EDIT: section 04 (proof; keep it to real work only, no testimonials or invented numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who<em>builds it</em></h2><span class="label">Independent developer</span></div>
+      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who <em>builds it</em></h2><span class="label">Independent developer</span></div>
       <div class="sec-body">
         <p class="big reveal">I've connected QuickBooks, sheets and internal systems, moved a company from QuickBooks Desktop to ERPNext, and built the business software a working company runs on every day: <span class="flame">5,600+</span> of my commits.</p>
         <div class="author reveal">
@@ -184,7 +249,7 @@
   <section class="sec" id="faq">
     <div class="wrap sec-grid">
       <!-- ===== EDIT: section 05 (questions; one <details> per question) ===== -->
-      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair<em>questions</em></h2></div>
+      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair <em>questions</em></h2></div>
       <div class="sec-body"><div class="faq reveal"><details><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. I connect the tools you already have.</p></details><details><summary>Does it work with QuickBooks Desktop? <span class="pm">+</span></summary><p>Yes. Desktop and Online both work.</p></details><details><summary>What if two tools disagree? <span class="pm">+</span></summary><p>We decide up front which tool owns each piece of data. A mismatch is flagged to a person, not overwritten.</p></details><details><summary>What if one of my tools changes? <span class="pm">+</span></summary><p>Optional monthly support covers small fixes as your tools change.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div></div>
       <!-- ===== /EDIT ===== -->
     </div>
@@ -192,7 +257,7 @@
 
   <section class="sec" id="audit">
     <div class="wrap sec-grid">
-      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the<em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
+      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
       <div class="sec-body">
         <!-- ===== EDIT: audit pitch line + form questions ===== -->
         <p class="say reveal">Does your office type the same thing into <em>two or three tools</em>? <span class="flame">Let's look at it.</span></p>
@@ -219,7 +284,7 @@
           <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
         </div>
         <div style="margin-top:4.5rem" class="reveal"><span class="label">Other things I automate</span></div>
-        <div class="more"><a class="card reveal" href="/ocr/"><span class="label">No. 01 / Paperwork into data</span><h4>Paper becomes rows</h4><span class="go">andrija.ca/ocr →</span></a><a class="card reveal" href="/reports/"><span class="label">No. 03 / Reports and dashboards</span><h4>Reports that build themselves</h4><span class="go">andrija.ca/reports →</span></a><a class="card reveal" href="/tools/"><span class="label">No. 04 / Internal tools</span><h4>Software shaped like your office</h4><span class="go">andrija.ca/tools →</span></a></div>
+        <div class="more"><a class="card reveal" href="/ocr/"><span class="label">No. 01 / Paperwork into data</span><h3>Paper becomes rows</h3><span class="go">andrija.ca/ocr →</span></a><a class="card reveal" href="/reports/"><span class="label">No. 03 / Reports and dashboards</span><h3>Reports that build themselves</h3><span class="go">andrija.ca/reports →</span></a><a class="card reveal" href="/tools/"><span class="label">No. 04 / Internal tools</span><h3>Software shaped like your office</h3><span class="go">andrija.ca/tools →</span></a></div>
       </div>
     </div>
   </section>

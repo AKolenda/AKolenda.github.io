@@ -1,18 +1,22 @@
-/* Shared behaviour: theme toggle, scroll reveal, CTA tracking, audit form. */
-  // theme toggle
-  document.getElementById("theme").addEventListener("click", function () {
-    var d = document.documentElement.classList.toggle("dark");
-    try { localStorage.setItem("theme", d ? "dark" : "light"); } catch (e) {}
-  });
-
-  // reveal on scroll (andrija.ca timings)
+/* Shared behaviour: header surface on scroll, scroll reveal, CTA tracking, audit form. The hero aurora lives in /assets/aurora.js. */
+  // header: transparent over the hero, opaque white once the page scrolls
   (function () {
-    var els = document.querySelectorAll(".reveal");
+    var nav = document.querySelector(".nav");
+    if (!nav) return;
+    var ticking = false;
+    function set() { ticking = false; nav.classList.toggle("is-scrolled", window.scrollY > 8); }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+    set();
+  })();
+
+  // reveal on scroll, once (sections below the hero only)
+  (function () {
+    var els = document.querySelectorAll(".sec .reveal");
     if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-visible"); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
-    els.forEach(function (el, i) { el.style.transitionDelay = (i % 6) * 60 + "ms"; io.observe(el); });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 50 + "ms"; io.observe(el); });
   })();
 
   // CTA clicks (Pixel/GA-safe: each only fires if fbq / gtag exists)
