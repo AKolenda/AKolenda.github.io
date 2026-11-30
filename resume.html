@@ -4,23 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Resume - Andrija Kolenda</title>
-    <link rel="stylesheet" href="./style/output.css" />
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <!-- Analytics: IDs live only in /assets/analytics-config.js -->
+    <script src="/assets/analytics-config.js"></script>
+    <script src="/assets/analytics.js"></script>
+    <link rel="stylesheet" href="/style/output.css" />
     <!-- Optionally reuse any animations or extra styling -->
-    <link rel="stylesheet" href="./style/animations.css" />
+    <link rel="stylesheet" href="/style/animations.css" />
   </head>
   <body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
     <!-- Reuse nav for consistency -->
     <nav class="glass-morphism fixed w-full z-50">
       <div class="max-w-7xl mx-auto px-4">
         <div class="flex justify-between">
           <div class="flex items-center py-4">
-            <a href="./index.html" class="font-semibold text-gray-700 text-lg"
+            <a href="/resume/" class="font-semibold text-gray-700 text-lg"
               >Andrija Kolenda</a
             >
           </div>
           <div class="hidden md:flex items-center space-x-4">
             <a
-              href="./index.html"
+              href="/resume/"
               class="py-4 px-2 text-gray-500 hover:text-gray-900 transition duration-300"
               >Home</a
             >
@@ -51,7 +61,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
       // Fetch and render the markdown resume
-      fetch("./resume_documents/Andrija%20Kolenda%20Extended%20Resume%20(1).md")
+      fetch("/resume_documents/Andrija%20Kolenda%20Extended%20Resume%20(1).md")
         .then((response) => response.text())
         .then((markdown) => {
           document.getElementById("resume-content").innerHTML =

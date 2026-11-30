@@ -1,1674 +1,305 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Andrija Kolenda — Full-Stack Engineer</title>
-    <meta
-      name="description"
-      content="Andrija Kolenda — full-stack developer & infrastructure engineer building enterprise systems that don't break."
-    />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Andrija Kolenda: independent developer, business automation</title>
+<meta name="description" content="I'm an independent developer. I automate the manual work between the tools your office already uses. Book a free 30-minute automation audit." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})();</script>
 
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" />
-    <link rel="manifest" href="./assets/site.webmanifest" />
-    <link rel="shortcut icon" href="./assets/favicon.ico" />
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/assets/site.webmanifest" />
+<!-- Analytics: IDs live only in /assets/analytics-config.js. Meta Pixel loads now; GA4 loads only once a real G- id is set there. -->
+<script src="/assets/analytics-config.js"></script>
+<script src="/assets/analytics.js"></script>
 
-    <!-- Type -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+<link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
+<!--
+  MAIN PAGE: /
+  How to edit: change text inside the "EDIT:" sections. Styles: /assets/site.css. Behaviour: /assets/site.js.
+-->
 
-    <link rel="stylesheet" href="./style/output.css" />
-    <link rel="stylesheet" href="./style/animations.css" />
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="/" class="brand">Andrija Kolenda</a>
+    <div style="display:flex;align-items:center;gap:1.5rem">
+      <ul class="links">
+        <li><a class="link-x" href="#automate">What I automate</a></li>
+        <li><a class="link-x" href="#example">Example</a></li>
+        <li><a class="link-x" href="#proof">Proof</a></li>
+        <li><a class="link-x" href="#how">How it works</a></li>
+        <li><a class="link-x" href="#faq">Questions</a></li>
+      </ul>
+      <a class="nav-cta" href="#audit">Free audit</a>
+      <button class="toggle" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
 
-    <!-- Set theme before paint to avoid flash -->
-    <script>
-      (function () {
-        var stored = localStorage.getItem("color-theme");
-        var prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (stored === "dark" || (!stored && prefers)) {
-          document.documentElement.classList.add("dark");
-        }
-      })();
-    </script>
-
-    <script src="./scripts/animations.js" defer></script>
-    <script src="./scripts/theme.js" defer></script>
-  </head>
-
-  <body class="antialiased">
-    <!-- ─── Nav ─────────────────────────────────────────────────────── -->
-    <nav
-      class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-paper/80 dark:bg-night/80 border-b border-rule dark:border-rule-dark"
-    >
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="flex items-center justify-between h-14">
-          <a href="#" class="mono text-sm tracking-wider font-medium uppercase">
-            Andrija Kolenda
-          </a>
-
-          <div class="hidden md:flex items-center gap-8 mono text-xs uppercase tracking-wider">
-            <a href="#currently" class="link-x">Currently</a>
-            <a href="#work" class="link-x">Work</a>
-            <a href="#projects" class="link-x">Projects</a>
-            <a href="#toolkit" class="link-x">Toolkit</a>
-            <a href="#contact" class="link-x">Contact</a>
-
-            <button
-              id="theme-toggle"
-              aria-label="Toggle theme"
-              class="ml-2 p-2 -m-2 hover:text-flame transition-colors"
-            >
-              <svg
-                id="theme-toggle-light-icon"
-                class="hidden w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
-              </svg>
-              <svg
-                id="theme-toggle-dark-icon"
-                class="hidden w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="flex md:hidden items-center gap-2">
-            <button
-              id="theme-toggle-mobile"
-              aria-label="Toggle theme"
-              class="p-2"
-            >
-              <svg
-                id="theme-toggle-light-icon-mobile"
-                class="hidden w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
-              </svg>
-              <svg
-                id="theme-toggle-dark-icon-mobile"
-                class="hidden w-4 h-4"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-              </svg>
-            </button>
-            <button id="mobile-menu-button" class="p-2" aria-label="Menu">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 14h16" />
-              </svg>
-            </button>
-          </div>
-        </div>
+<main id="top">
+  <!-- HERO -->
+  <!-- ===== EDIT: hero (status line, headline, intro, photo + stats) ===== -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="status label">
+        <span class="live">Booking audits now</span><span class="sep">/</span>
+        <span>Calgary, AB</span><span class="sep">/</span>
+        <span>Works remotely</span><span class="sep">/</span>
+        <span>Independent developer</span>
       </div>
 
-      <div id="mobile-menu" class="hidden md:hidden border-t border-rule dark:border-rule-dark">
-        <div class="px-6 py-5 space-y-4 mono text-xs uppercase tracking-wider">
-          <a href="#currently" class="block">Currently</a>
-          <a href="#work" class="block">Work</a>
-          <a href="#projects" class="block">Projects</a>
-          <a href="#toolkit" class="block">Toolkit</a>
-          <a href="#contact" class="block">Contact</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- ─── Hero ────────────────────────────────────────────────────── -->
-    <header class="relative pt-28 pb-20 lg:pt-32 lg:pb-28">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <!-- Meta strip -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 mb-12 lg:mb-16 mono text-xs uppercase tracking-wider text-mute dark:text-bone-2">
-          <span>Available now</span>
-          <span aria-hidden="true">/</span>
-          <span>Calgary, AB</span>
-          <span aria-hidden="true">/</span>
-          <span>MRU '26 graduate</span>
-          <span aria-hidden="true">/</span>
-          <span>Portfolio · v3</span>
-        </div>
-
-        <!-- Hero grid: headline left, headshot right -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- Left: headline + subhead + CTAs -->
-          <div class="lg:col-span-8 order-2 lg:order-1">
-            <h1 class="display text-[clamp(3rem,9vw,8.5rem)] mb-10 text-balance">
-              Andrija<br />
-              <span class="italic">Kolenda<span class="text-flame not-italic">.</span></span>
-            </h1>
-
-            <p class="text-2xl lg:text-3xl leading-tight text-balance text-ink-2 dark:text-bone max-w-2xl">
-              Full-stack engineer building enterprise infrastructure
-              that <span class="italic display text-3xl lg:text-4xl">doesn't break</span> —
-              from the database schema to the network rack.
-            </p>
-
-            <div class="mt-10 flex flex-wrap gap-3">
-              <a href="#projects" class="btn">
-                See selected work
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="#contact" class="btn btn-ghost">Say hi</a>
-            </div>
-          </div>
-
-          <!-- Right: headshot + caption + stats -->
-          <aside class="lg:col-span-4 order-1 lg:order-2 lg:pl-6 lg:border-l border-rule dark:border-rule-dark">
-            <figure class="relative">
-              <img
-                src="./res/Headshot.jpeg"
-                alt="Andrija Kolenda"
-                class="w-full aspect-square object-cover bg-paper-2 dark:bg-night-2 grayscale-0 hover:grayscale transition-all duration-700"
-              />
-              <figcaption class="mt-3 flex items-baseline justify-between mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">
-                <span>Andrija Kolenda</span>
-                <span class="text-flame">Apr '26 · grad</span>
-              </figcaption>
-            </figure>
-
-            <div class="rule mt-8 mb-6"></div>
-
-            <dl class="grid grid-cols-3 gap-4">
-              <div>
-                <dt class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">
-                  Lines / prod
-                </dt>
-                <dd class="display text-3xl lg:text-4xl">235k<span class="accent">+</span></dd>
-              </div>
-              <div>
-                <dt class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">
-                  Shipped
-                </dt>
-                <dd class="display text-3xl lg:text-4xl">8<span class="accent">+</span></dd>
-              </div>
-              <div>
-                <dt class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">
-                  GPA / 4.0
-                </dt>
-                <dd class="display text-3xl lg:text-4xl">3.88</dd>
-              </div>
-            </dl>
-
-            <div class="rule mt-6 mb-5"></div>
-
-            <p class="mono text-xs leading-relaxed text-mute dark:text-bone-2">
-              <span class="text-flame">→</span> Just graduated from MRU
-              (Computer Information Systems, finance minor).
-              Engineer at NovaPro Machining; solo-shipping
-              <a href="https://fundingtracker.app" target="_blank" rel="noopener" class="link-x">fundingtracker.app</a>
-              on the side. Previously: AHS, Hatch.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </header>
-
-    <!-- ─── Section: Currently ──────────────────────────────────────── -->
-    <section id="currently" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 01</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Currently</h2>
-            <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2 mt-4">
-              April 2026
-            </div>
-          </div>
-
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark">
-            <p class="text-2xl lg:text-3xl leading-snug text-balance mb-6">
-              Building the system that runs <a href="#projects" class="link-x italic display">NovaPro Machining</a> —
-              a custom ERP covering quoting, inventory, cut tracking, and consumables. ~150,000
-              lines and counting. On the hardware side: a full network rebuild — UniFi VLANs,
-              TrueNAS migration, WireGuard remote access.
-            </p>
-            <p class="text-2xl lg:text-3xl leading-snug text-balance">
-              Solo-shipping
-              <a href="https://fundingtracker.app" target="_blank" rel="noopener" class="link-x italic display">fundingtracker.app</a>
-              on the side — a multi-tenant MCA platform with Stripe Connect, RLS-isolated Postgres,
-              AI-parsed contracts, and a CI/CD pipeline that auto-merges Supabase migrations on
-              promotion to <span class="mono text-xl">prod</span>.
-            </p>
-
-            <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-              <span class="tag">Next.js</span>
-              <span class="tag">React 19</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Supabase · RLS</span>
-              <span class="tag">Postgres</span>
-              <span class="tag">Stripe Connect</span>
-              <span class="tag">Gemini 2.0</span>
-              <span class="tag">Resend</span>
-              <span class="tag">Vercel</span>
-              <span class="tag">MariaDB</span>
-              <span class="tag">Python · pandas</span>
-              <span class="tag">TrueNAS · ZFS</span>
-              <span class="tag">UniFi</span>
-              <span class="tag">WireGuard</span>
-              <span class="tag">Docker</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── Section: Work history ───────────────────────────────────── -->
-    <section id="work" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 02</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Work</h2>
-          </div>
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark flex items-end">
-            <p class="text-lg text-mute dark:text-bone-2 max-w-2xl">
-              Three roles. Manufacturing, healthcare, engineering consultancy.
-              The throughline: making messy systems run cleanly.
-            </p>
-          </div>
-        </div>
-
-        <ol class="space-y-0">
-          <!-- Job 1 — NovaPro -->
-          <li class="reveal grid grid-cols-12 gap-4 py-10 border-t-2 border-ink dark:border-bone px-2 -mx-2">
-            <div class="col-span-12 lg:col-span-2 mono text-xs text-mute dark:text-bone-2">
-              <div class="text-flame uppercase tracking-wider mb-1">Current · Full-time</div>
-              <div>Jun 2024 →</div>
-              <div class="mt-1">~2 yrs</div>
-            </div>
-            <div class="col-span-12 lg:col-span-10">
-              <h3 class="display text-3xl lg:text-4xl mb-1">NovaPro Machining</h3>
-              <div class="mono text-sm text-mute dark:text-bone-2 mb-6">
-                Software Engineer · Calgary, AB · On-site
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 max-w-4xl">
-                <div>
-                  <div class="mono text-[11px] uppercase tracking-wider text-flame mb-3">→ Software</div>
-                  <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone">
-                    <li>Designed & deployed a custom full-stack ERP — quoting, material/tooling inventory, cut tracking, consumables — on a secure local VM (no SaaS fees, full data sovereignty)</li>
-                    <li>Earlier internal inventory app on a LAMP stack (PHP / Fedora) — since deprecated and replaced by the ERP above</li>
-                    <li>Migrated operational data from Excel using Python <span class="mono">pandas</span> for normalization, transformation, and integration</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="mono text-[11px] uppercase tracking-wider text-flame mb-3">→ Network & Security</div>
-                  <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone">
-                    <li>Engineered network with Ubiquiti UniFi — VLAN segmentation, guest isolation, firewall policies, port-level controls</li>
-                    <li>OpenVPN + WireGuard for secure remote connectivity; hardened RDP environment for admin access</li>
-                    <li>Deployed Pi-hole as DNS sinkhole — ad-blocking + internal DNS resolution</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="mono text-[11px] uppercase tracking-wider text-flame mb-3">→ Storage & Reliability</div>
-                  <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone">
-                    <li>Migrated infrastructure to ZFS-backed TrueNAS — snapshots, resilience, controlled rollback</li>
-                    <li>Automated QuickBooks + system-state backups via Bash scripts and rsync</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="mono text-[11px] uppercase tracking-wider text-flame mb-3">→ IT & Endpoints</div>
-                  <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone">
-                    <li>Zoom Virtual Phone System with ATA for VoIP desk-phone deployment</li>
-                    <li>Configured Ricoh MFPs — network scanning + secure print release</li>
-                    <li>Standardized & upgraded all workstations to Windows 11</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-5 border-t border-rule dark:border-rule-dark flex flex-wrap gap-1.5">
-                <span class="tech-chip"><img src="./res/logos/nextjs.svg" alt="" />Next.js</span>
-                <span class="tech-chip"><img src="./res/logos/react.svg" alt="" />React</span>
-                <span class="tech-chip"><img src="./res/logos/tailwindcss.svg" alt="" />Tailwind</span>
-                <span class="tech-chip"><img src="./res/logos/nodejs.svg" alt="" />Node.js</span>
-                <span class="tech-chip"><img src="./res/logos/mariadb.svg" alt="" />MariaDB</span>
-                <span class="tech-chip"><img src="./res/logos/php.svg" alt="" />PHP</span>
-                <span class="tech-chip"><img src="./res/logos/javascript.svg" alt="" />JavaScript</span>
-                <span class="tech-chip"><img src="./res/logos/python.svg" alt="" />Python · pandas</span>
-                <span class="tech-chip"><img src="./res/logos/apache.svg" alt="" />Apache</span>
-                <span class="tech-chip"><img src="./res/logos/fedora.svg" alt="" />Fedora</span>
-                <span class="tech-chip"><img src="./res/logos/linux.svg" alt="" />Linux</span>
-                <span class="tech-chip"><img src="./res/logos/bash.svg" alt="" />Bash · rsync · systemd</span>
-                <span class="tech-chip"><img src="./res/logos/openzfs.svg" alt="" />ZFS</span>
-                <span class="tech-chip"><img src="./res/logos/truenas.svg" alt="" />TrueNAS</span>
-                <span class="tech-chip"><img src="./res/logos/openvpn.svg" alt="" />OpenVPN</span>
-                <span class="tech-chip"><img src="./res/logos/wireguard.svg" alt="" />WireGuard</span>
-                <span class="tech-chip"><img src="./res/logos/pihole.svg" alt="" />Pi-hole · DNS</span>
-                <span class="tech-chip"><img src="./res/logos/ubiquiti.svg" alt="" />UniFi · VLANs</span>
-                <span class="tech-chip">SMB / CIFS</span>
-                <span class="tech-chip"><img src="./res/logos/docker.svg" alt="" />Docker</span>
-                <span class="tech-chip"><img src="./res/logos/git.svg" alt="" />Git</span>
-                <span class="tech-chip"><img src="./res/logos/zoom.svg" alt="" />Zoom VoIP</span>
-                <span class="tech-chip">Windows 11</span>
-                <span class="tech-chip">Ricoh MFP</span>
-              </div>
-            </div>
-          </li>
-
-          <!-- Job 2 — Hatch -->
-          <li class="reveal grid grid-cols-12 gap-4 py-10 border-t border-rule dark:border-rule-dark px-2 -mx-2">
-            <div class="col-span-12 lg:col-span-2 mono text-xs text-mute dark:text-bone-2">
-              <div class="uppercase tracking-wider mb-1">Internship</div>
-              <div>Sep — Dec 2024</div>
-              <div class="mt-1">4 mos</div>
-            </div>
-            <div class="col-span-12 lg:col-span-10">
-              <h3 class="display text-3xl lg:text-4xl mb-1">Hatch</h3>
-              <div class="mono text-sm text-mute dark:text-bone-2 mb-6">
-                Information Technology Service Desk · Calgary, AB · On-site
-              </div>
-              <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone max-w-3xl">
-                <li><span class="text-flame mono mr-2">→</span>Zendesk for ticket management & prompt resolution; LanSweeper for hardware inventory & software deployment</li>
-                <li><span class="text-flame mono mr-2">→</span>Administered Microsoft Entra ID (Azure AD) for identity and access management</li>
-                <li><span class="text-flame mono mr-2">→</span>Application support for Autodesk, ESRI, Bentley, OneDrive, Teams, SharePoint, SCCM, Exchange</li>
-                <li><span class="text-flame mono mr-2">→</span>Maintained Ricoh MFPs across the office</li>
-                <li><span class="text-flame mono mr-2">→</span>IT infrastructure support for hybrid conferences with <strong>980 attendees</strong> — on-site technical assistance</li>
-                <li><span class="text-flame mono mr-2">→</span>Coordinated PC deployment, imaging, configuration; optimized system performance</li>
-                <li><span class="text-flame mono mr-2">→</span>Live-stream technical setups for <strong>500+ internal viewers</strong> — got mics, stream, video playback working on sophisticated setups</li>
-              </ul>
-
-              <div class="mt-8 pt-5 border-t border-rule dark:border-rule-dark flex flex-wrap gap-1.5">
-                <span class="tech-chip"><img src="./res/logos/zendesk.svg" alt="" />Zendesk</span>
-                <span class="tech-chip">LanSweeper</span>
-                <span class="tech-chip">Entra ID · Azure AD</span>
-                <span class="tech-chip">SCCM · Exchange</span>
-                <span class="tech-chip">SharePoint · Teams</span>
-                <span class="tech-chip">OneDrive</span>
-                <span class="tech-chip"><img src="./res/logos/autodesk.svg" alt="" />Autodesk</span>
-                <span class="tech-chip"><img src="./res/logos/esri.svg" alt="" />ESRI</span>
-                <span class="tech-chip">Bentley</span>
-                <span class="tech-chip">Starlink</span>
-                <span class="tech-chip">Ricoh MFP</span>
-              </div>
-            </div>
-          </li>
-
-          <!-- Job 3 — AHS -->
-          <li class="reveal grid grid-cols-12 gap-4 py-10 border-t border-rule dark:border-rule-dark px-2 -mx-2">
-            <div class="col-span-12 lg:col-span-2 mono text-xs text-mute dark:text-bone-2">
-              <div class="uppercase tracking-wider mb-1">Co-op</div>
-              <div>Jan — Jul 2023</div>
-              <div class="mt-1">7 mos</div>
-            </div>
-            <div class="col-span-12 lg:col-span-10">
-              <h3 class="display text-3xl lg:text-4xl mb-1">Alberta Health Services</h3>
-              <div class="mono text-sm text-mute dark:text-bone-2 mb-6">
-                IT Analyst · Calgary, AB
-              </div>
-              <ul class="space-y-2 text-base leading-relaxed text-ink-2 dark:text-bone max-w-3xl">
-                <li><span class="text-flame mono mr-2">→</span>Ranked <strong>top 5%</strong> of Service Desk agents — consistently ~40 tickets/day at an 8-min avg resolution</li>
-                <li><span class="text-flame mono mr-2">→</span>Managed user accounts, roles, group permissions in Azure AD; 2FA support and remote account administration</li>
-                <li><span class="text-flame mono mr-2">→</span>ServiceNow for ticket intake, triage, resolution & escalation across multidisciplinary healthcare teams</li>
-                <li><span class="text-flame mono mr-2">→</span>Deployed & configured healthcare-specific apps via VMware Workspace ONE on managed devices — operational + security compliance</li>
-                <li><span class="text-flame mono mr-2">→</span>User education on SOPs, including <strong>EPIC ConnectCare</strong> workflows; collaborated with Tier 2 on escalated cases</li>
-                <li><span class="text-flame mono mr-2">→</span>Consistently exceeded user-satisfaction expectations across phone, chat, and ticket channels</li>
-              </ul>
-
-              <div class="mt-8 pt-5 border-t border-rule dark:border-rule-dark flex flex-wrap gap-1.5">
-                <span class="tech-chip">ServiceNow</span>
-                <span class="tech-chip">Azure AD · 2FA</span>
-                <span class="tech-chip"><img src="./res/logos/vmware.svg" alt="" />Workspace ONE</span>
-                <span class="tech-chip">EPIC ConnectCare</span>
-                <span class="tech-chip">Remote Desktop</span>
-                <span class="tech-chip">Windows 10 / 11</span>
-                <span class="tech-chip">Microsoft Office</span>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ─── Section: Selected work / Projects ───────────────────────── -->
-    <section id="projects" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 03</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Selected<br /><span class="italic">work</span></h2>
-          </div>
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark flex items-end">
-            <p class="text-lg text-mute dark:text-bone-2 max-w-2xl">
-              Eight projects across SaaS, enterprise software, infrastructure, mobile, and brand work.
-              Click any tile for the full case study.
-            </p>
-          </div>
-        </div>
-
-        <!-- ─── Featured: FundingTracker ──────────────────────────── -->
-        <article
-          class="reveal card card-hover cursor-pointer mb-3 group"
-          onclick="openProjectModal('fundingtracker')"
-          data-project="fundingtracker"
-        >
-          <div class="grid grid-cols-1 lg:grid-cols-5">
-            <!-- Image side -->
-            <div class="lg:col-span-3 relative overflow-hidden bg-night aspect-[16/10] lg:aspect-auto">
-              <div class="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 p-1">
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 033533.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 033352.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 034401.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 034229.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 033613.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/fundingtracker/Screenshot 2026-04-26 034340.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-              </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent"></div>
-              <div class="absolute top-4 left-4 flex flex-wrap gap-2 mono text-[10px] uppercase tracking-wider">
-                <span class="px-2 py-1 bg-flame text-paper">Flagship · SaaS</span>
-                <span class="px-2 py-1 bg-ink text-paper">Multi-tenant</span>
-                <span class="px-2 py-1 bg-bone text-night">Stripe Connect</span>
-              </div>
-            </div>
-
-            <!-- Text side -->
-            <div class="lg:col-span-2 p-8 lg:p-10 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-6">
-                  <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2">
-                    No. 01 / FundingTracker
-                  </div>
-                  <a
-                    href="https://fundingtracker.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onclick="event.stopPropagation()"
-                    class="link-x mono text-xs uppercase tracking-wider text-flame"
-                  >
-                    fundingtracker.app ↗
-                  </a>
-                </div>
-
-                <div class="display text-7xl lg:text-8xl text-flame leading-none mb-4">85k<span class="text-3xl lg:text-4xl">+</span></div>
-                <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2 mb-6">
-                  Lines · solo-shipped · multi-tenant SaaS
-                </div>
-
-                <h3 class="display text-3xl lg:text-4xl leading-tight mb-4">
-                  Funding ops for <span class="italic">merchant cash advances</span>.
-                </h3>
-                <p class="text-base text-ink-2 dark:text-bone leading-relaxed mb-3">
-                  Production SaaS for MCA funders, brokers, and merchants. AI-parsed contracts,
-                  Stripe-Connect onboarding & payouts, bank-account linking, auto-tracked deals,
-                  real-time alerts to every party when payments slip or balances move.
-                </p>
-                <p class="text-sm text-mute dark:text-bone-2 leading-relaxed">
-                  <span class="text-flame">→</span> Postgres with row-level security policies for
-                  per-tenant isolation. Supabase preview branches mirroring a GitHub
-                  <span class="mono">dev</span> branch — CI/CD auto-merges migrations on promotion
-                  to <span class="mono">prod</span>. Gemini 2.0 Flash for contract OCR,
-                  Resend for transactional email, deployed on Vercel.
-                </p>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-rule dark:border-rule-dark flex flex-wrap gap-x-4 gap-y-2 mono text-xs text-mute dark:text-bone-2">
-                <span>Next.js 16</span><span>·</span>
-                <span>React 19</span><span>·</span>
-                <span>Supabase · RLS</span><span>·</span>
-                <span>Postgres</span><span>·</span>
-                <span>Stripe Connect</span><span>·</span>
-                <span>Gemini 2.0 Flash</span><span>·</span>
-                <span>Resend</span><span>·</span>
-                <span>Vercel</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ─── Featured: ERP ─────────────────────────────────────── -->
-        <article
-          class="reveal card card-hover cursor-pointer mb-3 group"
-          onclick="openProjectModal('erp')"
-          data-project="erp"
-        >
-          <div class="grid grid-cols-1 lg:grid-cols-5">
-            <!-- Image side -->
-            <div class="lg:col-span-3 relative overflow-hidden bg-night order-1 lg:order-2 aspect-[16/10] lg:aspect-auto">
-              <div class="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 p-1">
-                <img src="./projects/erp/Screenshot 2026-01-27 225005.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/erp/Screenshot 2026-01-27 225117.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/erp/Screenshot 2026-01-27 225256.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/erp/Screenshot 2026-01-27 225332.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/erp/Screenshot 2026-01-27 225402.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-                <img src="./projects/erp/Screenshot 2026-01-27 225434.png" alt="" class="w-full h-full object-cover" loading="lazy" />
-              </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent"></div>
-              <div class="absolute top-4 left-4 flex gap-2 mono text-[10px] uppercase tracking-wider">
-                <span class="px-2 py-1 bg-flame text-paper">Flagship · Enterprise</span>
-                <span class="px-2 py-1 bg-bone text-night">Production</span>
-              </div>
-            </div>
-
-            <!-- Text side -->
-            <div class="lg:col-span-2 p-8 lg:p-10 flex flex-col justify-between order-2 lg:order-1">
-              <div>
-                <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2 mb-6">
-                  No. 02 / Enterprise ERP
-                </div>
-                <div class="display text-7xl lg:text-8xl text-flame leading-none mb-4">150k<span class="text-3xl lg:text-4xl">+</span></div>
-                <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2 mb-6">
-                  Lines of production code
-                </div>
-
-                <h3 class="display text-3xl lg:text-4xl leading-tight mb-4">
-                  Enterprise ERP for CNC manufacturing
-                </h3>
-                <p class="text-base text-ink-2 dark:text-bone leading-relaxed">
-                  A full-scale resource planning system replacing legacy Excel workflows.
-                  Inventory, quoting, material tracking, automated workflows, real-time
-                  analytics. Deployed on a hardened local VM.
-                </p>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-rule dark:border-rule-dark flex flex-wrap gap-x-4 gap-y-2 mono text-xs text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span>
-                <span>MariaDB</span><span>·</span>
-                <span>Node.js</span><span>·</span>
-                <span>Python</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ─── Asymmetric grid ───────────────────────────────────── -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 auto-rows-[minmax(0,_1fr)]">
-          <!-- Chemistry — large -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-2 lg:col-span-4 lg:row-span-2 group"
-            onclick="openProjectModal('chemistry')"
-            data-project="chemistry"
-          >
-            <div class="project-cover h-72 md:h-96 lg:h-full">
-              <img src="./projects/chemistry/Screenshot 2026-01-31 195118.png" alt="Chemical Inventory" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute top-4 left-4 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-flame text-paper z-10">
-                Fire-code compliant
-              </div>
-              <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8 z-10">
-                <div class="mono text-[10px] uppercase tracking-wider text-paper/60 mb-2">No. 03</div>
-                <h3 class="display text-3xl lg:text-4xl text-paper mb-2">Chemical Inventory System</h3>
-                <p class="text-paper/80 text-sm max-w-md mb-3">
-                  Fire-code chemical tracking for Mount Royal University.
-                  Real-time hazard monitoring & compliance reporting.
-                </p>
-                <div class="flex flex-wrap gap-x-3 gap-y-1 mono text-[11px] text-paper/70">
-                  <span>PHP</span><span>·</span><span>MariaDB</span><span>·</span><span>Tailwind</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- OCR -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-1 lg:col-span-2 group"
-            onclick="openProjectModal('ocr')"
-            data-project="ocr"
-          >
-            <div class="project-cover aspect-[4/3]">
-              <img src="./projects/ocr/Screenshot 2026-01-31 143845.png" alt="InvoiceOCR" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-bone text-night z-10">
-                AI / ML
-              </div>
-            </div>
-            <div class="p-5">
-              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">No. 04</div>
-              <h3 class="display text-2xl mb-2">InvoiceOCR</h3>
-              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
-                Parses & structures invoice data via OCR + AI processing.
-              </p>
-              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span><span>Tesseract</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Calendar -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-1 lg:col-span-2 group"
-            onclick="openProjectModal('calendar')"
-            data-project="calendar"
-          >
-            <div class="project-cover aspect-[4/3]">
-              <img src="./projects/calendar/Screenshot 2026-01-31 152652.png" alt="CNC Calendar" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-flame text-paper z-10">
-                CNC scheduling
-              </div>
-            </div>
-            <div class="p-5">
-              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">No. 05</div>
-              <h3 class="display text-2xl mb-2">Custom CNC Calendar</h3>
-              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
-                Real-time job tracking & resource allocation for the shop floor.
-              </p>
-              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span><span>TypeScript</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Signature -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-1 lg:col-span-2 group"
-            onclick="openProjectModal('signature')"
-            data-project="signature"
-          >
-            <div class="project-cover aspect-[4/3]">
-              <img src="./projects/signature/Screenshot 2026-02-01 141253.png" alt="Signature App" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-ink text-paper z-10">
-                Automation
-              </div>
-            </div>
-            <div class="p-5">
-              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">No. 06</div>
-              <h3 class="display text-2xl mb-2">Custom Signature App</h3>
-              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
-                Digital signature capture & document workflow automation.
-              </p>
-              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span><span>Canvas API</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- React Native -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-1 lg:col-span-2 group"
-            onclick="openProjectModal('react-native')"
-            data-project="react-native"
-          >
-            <div class="project-cover aspect-[4/3] bg-night">
-              <div class="absolute inset-0 flex items-center justify-center gap-2 p-4">
-                <img src="./projects/react-native/Untitled.png" alt="" class="h-full w-auto object-contain" loading="lazy" />
-                <img src="./projects/react-native/Untitled2.png" alt="" class="h-full w-auto object-contain" loading="lazy" />
-              </div>
-              <div class="absolute top-3 left-3 flex gap-1 z-10">
-                <span class="mono text-[10px] uppercase tracking-wider px-2 py-1 bg-flame text-paper">Mobile</span>
-                <span class="mono text-[10px] uppercase tracking-wider px-2 py-1 bg-bone text-night">WIP</span>
-              </div>
-            </div>
-            <div class="p-5">
-              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">No. 07</div>
-              <h3 class="display text-2xl mb-2">React Native · Expo</h3>
-              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
-                Cross-platform mobile app for iOS & Android.
-              </p>
-              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
-                <span>RN</span><span>·</span><span>Expo</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Argento -->
-          <article
-            class="reveal card card-hover cursor-pointer md:col-span-1 lg:col-span-2 group"
-            onclick="openProjectModal('argento')"
-            data-project="argento"
-          >
-            <div class="project-cover aspect-[4/3]">
-              <img src="./projects/argento/Screenshot 2026-02-01 151908.png" alt="ARGENTO Salon" class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-bone text-night z-10">
-                Brand site
-              </div>
-            </div>
-            <div class="p-5">
-              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">No. 08</div>
-              <h3 class="display text-2xl mb-2">ARGENTO Salon</h3>
-              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
-                Premium salon site with booking integration & elegant motion.
-              </p>
-              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span><span>Framer</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── Section: Toolkit ────────────────────────────────────────── -->
-    <section id="toolkit" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark overflow-hidden">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 mb-12 lg:mb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 04</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Toolkit</h2>
-          </div>
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark flex items-end">
-            <p class="text-lg text-mute dark:text-bone-2 max-w-2xl">
-              The actual things I reach for. Heavy on
-              <span class="italic display text-xl">Postgres + Supabase RLS</span>
-              and
-              <span class="italic display text-xl">MariaDB</span>
-              for data; the rest is whatever the job needs — front to back, code to copper.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- View toggle -->
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 mb-10">
-        <div class="flex items-center justify-between flex-wrap gap-4 pb-5 border-b border-rule dark:border-rule-dark">
-          <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2">
-            <span class="text-flame">●</span>
-            <span id="toolkit-count" class="ml-1">38 tools</span>
-            <span class="mx-2 opacity-50">·</span>
-            <span>7 categories</span>
-          </div>
-          <div class="inline-flex border border-rule dark:border-rule-dark mono text-[11px] uppercase tracking-wider" role="tablist" aria-label="Toolkit view">
-            <button
-              type="button"
-              data-view="bento"
-              class="toolkit-tab px-4 py-2 transition-colors"
-              aria-selected="true"
-            >
-              Bento
-            </button>
-            <button
-              type="button"
-              data-view="marquee"
-              class="toolkit-tab px-4 py-2 transition-colors border-l border-rule dark:border-rule-dark"
-              aria-selected="false"
-            >
-              Marquee
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ─── BENTO VIEW (default) ───────────────────────────────── -->
-      <div id="toolkit-bento" class="toolkit-view max-w-[1400px] mx-auto px-6 lg:px-10 space-y-12">
-
-        <!-- Frontend & UI -->
+      <div class="hero-grid">
         <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ Frontend & UI</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">9 tools</span>
+          <h1 class="display reveal">Type it once.<em>Your tools handle the rest<span class="flame">.</span></em></h1>
+          <p class="lede reveal">I'm Andrija Kolenda, an independent developer. I come into small businesses and automate the manual work <span class="serif-i">between</span> your tools, using the software you already have.</p>
+          <div class="hero-ctas reveal">
+            <!-- TODO(BOOKING_URL): point this at the booking page if you skip the form. For now it scrolls to the form. -->
+            <a class="btn" href="#audit" data-cta="hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#example">See an example</a>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://nextjs.org" target="_blank" rel="noopener" class="bento bento-feature col-span-2 row-span-2">
-              <div class="flex items-start justify-between mono text-[10px] uppercase tracking-wider text-flame mb-2">
-                <span>→ The framework</span>
-                <span>2026</span>
-              </div>
-              <div class="bento-logo flex-1"><img src="./res/logos/nextjs.svg" alt="Next.js" /></div>
-              <div class="bento-label"><span class="name">Next.js · 16</span><span>App Router</span></div>
-            </a>
-            <a href="https://react.dev" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/react.svg" alt="React" /></div>
-              <div class="bento-label"><span class="name">React</span><span>19</span></div>
-            </a>
-            <a href="https://www.typescriptlang.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/typescript.svg" alt="TypeScript" /></div>
-              <div class="bento-label"><span class="name">TypeScript</span></div>
-            </a>
-            <a href="https://tailwindcss.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/tailwindcss.svg" alt="Tailwind CSS" /></div>
-              <div class="bento-label"><span class="name">Tailwind</span><span>v4</span></div>
-            </a>
-            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/javascript.svg" alt="JavaScript" /></div>
-              <div class="bento-label"><span class="name">JavaScript</span></div>
-            </a>
-            <a href="https://expo.dev" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/expo.svg" alt="Expo" /></div>
-              <div class="bento-label"><span class="name">Expo · RN</span></div>
-            </a>
-            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/html5.svg" alt="HTML5" /></div>
-              <div class="bento-label"><span class="name">HTML5</span></div>
-            </a>
-            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/css.svg" alt="CSS" /></div>
-              <div class="bento-label"><span class="name">CSS</span></div>
-            </a>
-            <a href="https://getbootstrap.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/bootstrap.svg" alt="Bootstrap" /></div>
-              <div class="bento-label"><span class="name">Bootstrap</span></div>
-            </a>
-          </div>
+          <p class="hero-note label reveal">Free. On a call. You keep the list either way.</p>
         </div>
 
-        <!-- Backend & Runtime -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ Backend & Runtime</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">5 tools</span>
+        <aside class="hero-side reveal">
+          <div class="photo"><img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="640" height="640" /></div>
+          <div class="cap label"><span>Andrija Kolenda</span><span class="flame">Independent developer</span></div>
+          <div class="stats">
+            <div class="stat"><div class="label">Commits / ERP</div><div class="n">5,600<sup>+</sup></div></div>
+            <div class="stat"><div class="label">Audit / call</div><div class="n">30<span style="font-size:.55em"> min</span></div></div>
+            <div class="stat"><div class="label">Who you get</div><div class="n">Me</div></div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://nodejs.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/nodejs.svg" alt="Node.js" /></div>
-              <div class="bento-label"><span class="name">Node.js</span></div>
-            </a>
-            <a href="https://expressjs.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/express.svg" alt="Express" /></div>
-              <div class="bento-label"><span class="name">Express</span></div>
-            </a>
-            <a href="https://www.php.net" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/php.svg" alt="PHP" /></div>
-              <div class="bento-label"><span class="name">PHP</span></div>
-            </a>
-            <a href="https://python.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/python.svg" alt="Python" /></div>
-              <div class="bento-label"><span class="name">Python</span></div>
-            </a>
-            <a href="https://pandas.pydata.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/pandas.svg" alt="pandas" /></div>
-              <div class="bento-label"><span class="name">pandas</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Databases -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ Databases · Heavy hitter</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">4 tools</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://supabase.com" target="_blank" rel="noopener" class="bento bento-feature col-span-2">
-              <div class="flex items-start justify-between mono text-[10px] uppercase tracking-wider text-flame mb-2">
-                <span>→ Postgres · RLS</span>
-                <span>Daily</span>
-              </div>
-              <div class="bento-logo flex-1"><img src="./res/logos/supabase.svg" alt="Supabase" /></div>
-              <div class="bento-label"><span class="name">Supabase</span><span>Auth · Realtime · RLS</span></div>
-            </a>
-            <a href="https://www.postgresql.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/postgresql.svg" alt="PostgreSQL" /></div>
-              <div class="bento-label"><span class="name">Postgres</span></div>
-            </a>
-            <a href="https://mariadb.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/mariadb.svg" alt="MariaDB" /></div>
-              <div class="bento-label"><span class="name">MariaDB</span></div>
-            </a>
-            <a href="https://www.prisma.io" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/prisma.svg" alt="Prisma" /></div>
-              <div class="bento-label"><span class="name">Prisma</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- DevOps & Infrastructure -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ DevOps & Infrastructure</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">6 tools</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://www.docker.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/docker.svg" alt="Docker" /></div>
-              <div class="bento-label"><span class="name">Docker</span></div>
-            </a>
-            <a href="https://git-scm.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/git.svg" alt="Git" /></div>
-              <div class="bento-label"><span class="name">Git</span></div>
-            </a>
-            <a href="https://www.linuxfoundation.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/linux.svg" alt="Linux" /></div>
-              <div class="bento-label"><span class="name">Linux</span></div>
-            </a>
-            <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/bash.svg" alt="Bash" /></div>
-              <div class="bento-label"><span class="name">Bash</span></div>
-            </a>
-            <a href="https://www.truenas.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/truenas.svg" alt="TrueNAS" /></div>
-              <div class="bento-label"><span class="name">TrueNAS</span></div>
-            </a>
-            <a href="https://openzfs.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/openzfs.svg" alt="OpenZFS" /></div>
-              <div class="bento-label"><span class="name">OpenZFS</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Networking -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ Networking</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">5 tools</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://ui.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/ubiquiti.svg" alt="Ubiquiti UniFi" /></div>
-              <div class="bento-label"><span class="name">UniFi</span></div>
-            </a>
-            <a href="https://www.pfsense.org" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/pfsense.svg" alt="pfSense" /></div>
-              <div class="bento-label"><span class="name">pfSense</span></div>
-            </a>
-            <a href="https://www.wireguard.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/wireguard.svg" alt="WireGuard" /></div>
-              <div class="bento-label"><span class="name">WireGuard</span></div>
-            </a>
-            <a href="https://openvpn.net" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/openvpn.svg" alt="OpenVPN" /></div>
-              <div class="bento-label"><span class="name">OpenVPN</span></div>
-            </a>
-            <a href="https://www.cloudflare.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/cloudflare.svg" alt="Cloudflare" /></div>
-              <div class="bento-label"><span class="name">Cloudflare</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cloud & Services -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ Cloud & Services</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">7 tools</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://vercel.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/vercel.svg" alt="Vercel" /></div>
-              <div class="bento-label"><span class="name">Vercel</span></div>
-            </a>
-            <a href="https://render.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/render.svg" alt="Render" /></div>
-              <div class="bento-label"><span class="name">Render</span></div>
-            </a>
-            <a href="https://cloud.google.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/gcp.svg" alt="Google Cloud" /></div>
-              <div class="bento-label"><span class="name">GCP</span></div>
-            </a>
-            <a href="https://www.vmware.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/vmware.svg" alt="VMware" /></div>
-              <div class="bento-label"><span class="name">VMware</span></div>
-            </a>
-            <a href="https://stripe.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/stripe.svg" alt="Stripe" /></div>
-              <div class="bento-label"><span class="name">Stripe · Connect</span></div>
-            </a>
-            <a href="https://resend.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/resend.svg" alt="Resend" /></div>
-              <div class="bento-label"><span class="name">Resend</span></div>
-            </a>
-            <a href="https://www.zendesk.com" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/zendesk.svg" alt="Zendesk" /></div>
-              <div class="bento-label"><span class="name">Zendesk</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- AI -->
-        <div>
-          <div class="flex items-baseline justify-between mb-4">
-            <h3 class="mono text-xs uppercase tracking-wider text-flame">→ AI</h3>
-            <span class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2">2 tools</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 lg:gap-3">
-            <a href="https://claude.ai" target="_blank" rel="noopener" class="bento bento-feature col-span-2">
-              <div class="flex items-start justify-between mono text-[10px] uppercase tracking-wider text-flame mb-2">
-                <span>→ AI of choice</span>
-                <span>Daily</span>
-              </div>
-              <div class="bento-logo flex-1"><img src="./res/logos/claude.svg" alt="Claude" /></div>
-              <div class="bento-label"><span class="name">Claude</span><span>Code · Sonnet · Opus</span></div>
-            </a>
-            <a href="https://ai.google.dev" target="_blank" rel="noopener" class="bento">
-              <div class="bento-logo"><img src="./res/logos/gemini.svg" alt="Gemini" /></div>
-              <div class="bento-label"><span class="name">Gemini 2.0</span></div>
-            </a>
-          </div>
-        </div>
-
-        <!-- IT-ops text strip -->
-        <div class="mt-12 pt-8 border-t border-rule dark:border-rule-dark">
-          <div class="mono text-xs uppercase tracking-wider text-flame mb-4">→ Also fluent in (enterprise IT ops)</div>
-          <div class="flex flex-wrap gap-x-5 gap-y-2 mono text-sm text-mute dark:text-bone-2">
-            <span>Microsoft Azure / Entra ID</span><span>·</span>
-            <span>Office 365</span><span>·</span>
-            <span>SharePoint</span><span>·</span>
-            <span>Power BI</span><span>·</span>
-            <span>ServiceNow</span><span>·</span>
-            <span>Workspace ONE</span><span>·</span>
-            <span>LanSweeper</span><span>·</span>
-            <span>Pi-hole</span><span>·</span>
-            <span>Starlink</span><span>·</span>
-            <span>SCCM · Exchange</span><span>·</span>
-            <span>Ricoh MFP</span><span>·</span>
-            <span>EPIC ConnectCare</span>
-          </div>
-        </div>
+          <p class="note"><b>→</b>I built the business software a working company runs on every day, and I still run it. Now I automate the same kind of work for other offices.</p>
+        </aside>
       </div>
+    </div>
+  </header>
 
-      <!-- ─── MARQUEE VIEW (alt) ─────────────────────────────── -->
-      <div id="toolkit-marquee" class="toolkit-view space-y-6" hidden>
-        <!-- Strip 1 — Frontend + Backend (forward) -->
-        <div class="marquee">
-          <div class="marquee-track display text-4xl lg:text-6xl py-2">
-            <span class="flex items-center gap-10 px-5">
-              <span class="flex items-center gap-3"><img src="./res/logos/nextjs.svg" class="h-9 lg:h-12" alt="" /><span>Next.js</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/react.svg" class="h-9 lg:h-12" alt="" /><span>React</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/typescript.svg" class="h-9 lg:h-12" alt="" /><span class="italic">TypeScript</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/tailwindcss.svg" class="h-9 lg:h-12" alt="" /><span>Tailwind</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/javascript.svg" class="h-9 lg:h-12" alt="" /><span>JavaScript</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/expo.svg" class="h-9 lg:h-12" alt="" /><span>Expo</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/html5.svg" class="h-9 lg:h-12" alt="" /><span>HTML5</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/css.svg" class="h-9 lg:h-12" alt="" /><span>CSS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/bootstrap.svg" class="h-9 lg:h-12" alt="" /><span>Bootstrap</span></span><span class="text-flame">●</span>
-            </span>
-            <span class="flex items-center gap-10 px-5" aria-hidden="true">
-              <span class="flex items-center gap-3"><img src="./res/logos/nextjs.svg" class="h-9 lg:h-12" alt="" /><span>Next.js</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/react.svg" class="h-9 lg:h-12" alt="" /><span>React</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/typescript.svg" class="h-9 lg:h-12" alt="" /><span class="italic">TypeScript</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/tailwindcss.svg" class="h-9 lg:h-12" alt="" /><span>Tailwind</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/javascript.svg" class="h-9 lg:h-12" alt="" /><span>JavaScript</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/expo.svg" class="h-9 lg:h-12" alt="" /><span>Expo</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/html5.svg" class="h-9 lg:h-12" alt="" /><span>HTML5</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/css.svg" class="h-9 lg:h-12" alt="" /><span>CSS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/bootstrap.svg" class="h-9 lg:h-12" alt="" /><span>Bootstrap</span></span><span class="text-flame">●</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Strip 2 — Backend & Data (reverse) -->
-        <div class="marquee">
-          <div class="marquee-track display text-4xl lg:text-6xl italic py-2" style="animation-direction: reverse;">
-            <span class="flex items-center gap-10 px-5">
-              <span class="flex items-center gap-3"><img src="./res/logos/nodejs.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Node.js</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/express.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Express</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/php.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>PHP</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/python.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Python</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/supabase.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Supabase</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/postgresql.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Postgres</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/mariadb.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>MariaDB</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/prisma.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Prisma</span></span><span class="text-flame not-italic">/</span>
-            </span>
-            <span class="flex items-center gap-10 px-5" aria-hidden="true">
-              <span class="flex items-center gap-3"><img src="./res/logos/nodejs.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Node.js</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/express.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Express</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/php.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>PHP</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/python.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Python</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/supabase.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Supabase</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/postgresql.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Postgres</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/mariadb.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>MariaDB</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/prisma.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Prisma</span></span><span class="text-flame not-italic">/</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Strip 3 — Infra & Networking (forward) -->
-        <div class="marquee">
-          <div class="marquee-track display text-4xl lg:text-6xl py-2">
-            <span class="flex items-center gap-10 px-5">
-              <span class="flex items-center gap-3"><img src="./res/logos/docker.svg" class="h-9 lg:h-12" alt="" /><span>Docker</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/linux.svg" class="h-9 lg:h-12" alt="" /><span>Linux</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/git.svg" class="h-9 lg:h-12" alt="" /><span>Git</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/bash.svg" class="h-9 lg:h-12" alt="" /><span>Bash</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/truenas.svg" class="h-9 lg:h-12" alt="" /><span>TrueNAS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/openzfs.svg" class="h-9 lg:h-12" alt="" /><span>OpenZFS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/ubiquiti.svg" class="h-9 lg:h-12" alt="" /><span>UniFi</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/wireguard.svg" class="h-9 lg:h-12" alt="" /><span>WireGuard</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/cloudflare.svg" class="h-9 lg:h-12" alt="" /><span>Cloudflare</span></span><span class="text-flame">●</span>
-            </span>
-            <span class="flex items-center gap-10 px-5" aria-hidden="true">
-              <span class="flex items-center gap-3"><img src="./res/logos/docker.svg" class="h-9 lg:h-12" alt="" /><span>Docker</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/linux.svg" class="h-9 lg:h-12" alt="" /><span>Linux</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/git.svg" class="h-9 lg:h-12" alt="" /><span>Git</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/bash.svg" class="h-9 lg:h-12" alt="" /><span>Bash</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/truenas.svg" class="h-9 lg:h-12" alt="" /><span>TrueNAS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/openzfs.svg" class="h-9 lg:h-12" alt="" /><span>OpenZFS</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/ubiquiti.svg" class="h-9 lg:h-12" alt="" /><span>UniFi</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/wireguard.svg" class="h-9 lg:h-12" alt="" /><span>WireGuard</span></span><span class="text-flame">●</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/cloudflare.svg" class="h-9 lg:h-12" alt="" /><span>Cloudflare</span></span><span class="text-flame">●</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Strip 4 — Cloud & AI (reverse) -->
-        <div class="marquee">
-          <div class="marquee-track display text-4xl lg:text-6xl italic py-2" style="animation-direction: reverse;">
-            <span class="flex items-center gap-10 px-5">
-              <span class="flex items-center gap-3"><img src="./res/logos/vercel.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Vercel</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/render.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Render</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/gcp.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>GCP</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/stripe.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Stripe</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/resend.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Resend</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/claude.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Claude</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/gemini.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Gemini</span></span><span class="text-flame not-italic">/</span>
-            </span>
-            <span class="flex items-center gap-10 px-5" aria-hidden="true">
-              <span class="flex items-center gap-3"><img src="./res/logos/vercel.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Vercel</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/render.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Render</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/gcp.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>GCP</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/stripe.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Stripe</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/resend.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Resend</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/claude.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Claude</span></span><span class="text-flame not-italic">/</span>
-              <span class="flex items-center gap-3"><img src="./res/logos/gemini.svg" class="h-9 lg:h-12 not-italic" alt="" /><span>Gemini</span></span><span class="text-flame not-italic">/</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- IT-ops text strip in marquee view too -->
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-10 mt-12 pt-8 border-t border-rule dark:border-rule-dark">
-          <div class="mono text-xs uppercase tracking-wider text-flame mb-4">→ Also fluent in (enterprise IT ops)</div>
-          <div class="flex flex-wrap gap-x-5 gap-y-2 mono text-sm text-mute dark:text-bone-2">
-            <span>Microsoft Azure / Entra ID</span><span>·</span>
-            <span>Office 365 · SharePoint</span><span>·</span>
-            <span>Power BI</span><span>·</span>
-            <span>ServiceNow</span><span>·</span>
-            <span>Workspace ONE</span><span>·</span>
-            <span>LanSweeper</span><span>·</span>
-            <span>Pi-hole · Starlink</span><span>·</span>
-            <span>SCCM · Exchange</span><span>·</span>
-            <span>Ricoh MFP</span><span>·</span>
-            <span>EPIC ConnectCare</span>
-          </div>
-        </div>
+  <!-- 01 WHAT I AUTOMATE -->
+  <!-- ===== EDIT: section 01 (what I automate: use-case cards link to /ocr/ /sync/ /reports/ /tools/) ===== -->
+  <section class="sec" id="automate">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 01</div>
+        <h2 class="display">What I<em>automate</em></h2>
+        <span class="label">Four kinds of jobs</span>
       </div>
-
-      <!-- Toolkit toggle script -->
-      <script>
-        (function () {
-          var bento = document.getElementById("toolkit-bento");
-          var marquee = document.getElementById("toolkit-marquee");
-          var tabs = document.querySelectorAll(".toolkit-tab");
-          var STORAGE_KEY = "toolkit-view";
-
-          function setView(name) {
-            var isBento = name === "bento";
-            bento.hidden = !isBento;
-            marquee.hidden = isBento;
-            tabs.forEach(function (t) {
-              var active = t.dataset.view === name;
-              t.setAttribute("aria-selected", active ? "true" : "false");
-            });
-            try { localStorage.setItem(STORAGE_KEY, name); } catch (e) {}
-          }
-
-          tabs.forEach(function (t) {
-            t.addEventListener("click", function () {
-              setView(t.dataset.view);
-            });
-          });
-
-          var stored;
-          try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-          if (stored === "marquee" || stored === "bento") setView(stored);
-        })();
-      </script>
-    </section>
-
-    <!-- ─── Section: Education ──────────────────────────────────────── -->
-    <section id="education" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 05</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Education</h2>
-          </div>
-
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark">
-            <!-- MRU logo + grad badge row -->
-            <div class="flex items-center justify-between flex-wrap gap-6 mb-10">
-              <img
-                src="./logo-new.svg"
-                alt="Mount Royal University"
-                class="mru-logo h-12 lg:h-14 w-auto"
-              />
-              <div class="mono text-xs uppercase tracking-wider px-3 py-1.5 border border-flame text-flame">
-                ★ Graduated · April 2026
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-              <!-- Headline -->
-              <div class="md:col-span-8">
-                <h3 class="display text-3xl lg:text-4xl mb-2">
-                  Bachelor of <span class="italic">Computer Information Systems</span>
-                </h3>
-                <p class="text-base text-mute dark:text-bone-2 mb-1">
-                  Computer Science focus · Minor in <span class="italic">Finance</span>
-                </p>
-                <p class="text-base text-mute dark:text-bone-2">
-                  Mount Royal University · Calgary, AB
-                </p>
-              </div>
-
-              <!-- GPA + dates -->
-              <div class="md:col-span-4 md:text-right">
-                <div class="display text-5xl lg:text-6xl">3.88<span class="text-flame">.</span></div>
-                <div class="mono text-xs uppercase tracking-wider text-mute dark:text-bone-2 mt-1">
-                  GPA · Sep 2021 → Apr 2026
-                </div>
-              </div>
-            </div>
-
-            <div class="rule my-10"></div>
-
-            <!-- Program detail -->
-            <p class="text-base lg:text-lg leading-relaxed text-ink-2 dark:text-bone max-w-3xl mb-8 text-pretty">
-              CIS applies computer science to business — programming, systems analysis,
-              database management, network security. I weighted my own program
-              <span class="mono text-sm">~75 / 25</span> toward technical electives.
-              The Finance minor gives me the language for the other side of the room
-              when the engineers and the operators have to agree on something.
-            </p>
-
-            <!-- Languages used in the program -->
-            <div class="mb-10">
-              <div class="mono text-xs uppercase tracking-wider text-flame mb-4">→ Languages used in coursework</div>
-              <div class="flex flex-wrap gap-x-5 gap-y-2 mono text-sm text-mute dark:text-bone-2">
-                <span>Next.js</span><span>·</span>
-                <span>React</span><span>·</span>
-                <span>Node.js</span><span>·</span>
-                <span>JavaScript</span><span>·</span>
-                <span>PHP</span><span>·</span>
-                <span>HTML / CSS</span><span>·</span>
-                <span>Bootstrap</span><span>·</span>
-                <span>Java · data structures</span><span>·</span>
-                <span>Python</span><span>·</span>
-                <span>SQL</span><span>·</span>
-                <span>MySQL · MariaDB</span><span>·</span>
-                <span>PostgreSQL</span>
-              </div>
-            </div>
-
-            <div class="rule mb-10"></div>
-
-            <!-- Honours -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
-              <div>
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="text-flame mono">★</span>
-                  <span class="mono text-xs uppercase tracking-wider">President's Honor Roll</span>
-                </div>
-                <p class="text-mute dark:text-bone-2 mono text-sm leading-relaxed">
-                  2021 — 2022<br />
-                  2023 — 2024
-                </p>
-                <p class="text-xs text-mute/70 dark:text-bone-2/70 mt-2 leading-relaxed">
-                  Awarded for sustained academic excellence across consecutive
-                  full-time terms.
-                </p>
-              </div>
-              <div>
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="text-flame mono">★</span>
-                  <span class="mono text-xs uppercase tracking-wider">Dean's Honor Roll</span>
-                </div>
-                <p class="text-mute dark:text-bone-2 mono text-sm leading-relaxed">
-                  Fall 2021 · Winter 2022 · Fall 2022<br />
-                  Fall 2023 · Winter 2024 · Fall 2025
-                </p>
-              </div>
-            </div>
-          </div>
+      <div class="sec-body">
+        <p class="big reveal">I come into a business and automate its systems: the copying, re-typing, chasing and weekly reports that happen <span class="serif-i">between</span> your tools. I build on what you already use, so nothing has to be replaced.</p>
+        <!-- Use-case cards. Each links to its page at /<slug>/ (copy any use-case folder to add one). -->
+        <div class="grid-5">
+          <a href="/ocr/" class="card svc uc reveal"><span class="label">No. 01 / Paperwork into data</span><h3>Paper becomes rows</h3><p>Scanned or photographed bills of lading, invoices and tickets become clean rows in your sheet or system.</p><span class="go">andrija.ca/ocr <span aria-hidden="true">→</span></span></a>
+          <a href="/sync/" class="card svc uc reveal"><span class="label">No. 02 / Integrations</span><h3>Glue between your tools</h3><p>QuickBooks, Google Sheets, your CRM, email and forms stay in step. Enter it once, and the others follow.</p><span class="go">andrija.ca/sync <span aria-hidden="true">→</span></span></a>
+          <a href="/reports/" class="card svc uc reveal"><span class="label">No. 03 / Reports and dashboards</span><h3>Reports that build themselves</h3><p>The weekly numbers and dashboards someone now puts together by hand, ready on Monday morning.</p><span class="go">andrija.ca/reports <span aria-hidden="true">→</span></span></a>
+          <a href="/tools/" class="card svc uc reveal"><span class="label">No. 04 / Internal tools</span><h3>Software shaped like your office</h3><p>Small internal tools, portals and system moves, like QuickBooks Desktop to ERPNext, built around how you actually work.</p><span class="go">andrija.ca/tools <span aria-hidden="true">→</span></span></a>
+          <a href="#audit" class="card svc ex wide reveal"><span class="label">Not on the list?</span><h3>Bring the job you dread most.</h3><p>That is usually the best place to start. Most offices have one, and it rarely fits a neat category. Book the audit <span aria-hidden="true">→</span></p></a>
         </div>
-      </div>
-    </section>
-
-    <!-- ─── Section: Contact ────────────────────────────────────────── -->
-    <section id="contact" class="relative py-20 lg:py-32 border-t border-rule dark:border-rule-dark">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-3">
-            <div class="section-num">/ 06</div>
-            <h2 class="display text-5xl lg:text-6xl mt-3">Say<br /><span class="italic">hi</span><span class="text-flame">.</span></h2>
-          </div>
-          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark">
-            <p class="display text-3xl lg:text-5xl leading-tight text-balance mb-12">
-              Got a system that needs <span class="italic">building</span>,
-              a network that needs <span class="italic">untangling</span>,
-              or a quick coffee in Calgary?
-              <span class="text-flame">Let's talk.</span>
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
-              <a
-                href="mailto:andrija.kolenda@gmail.com"
-                class="group flex items-baseline justify-between py-5 border-t-2 border-ink dark:border-bone hover:border-flame transition-colors"
-              >
-                <div>
-                  <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">Email</div>
-                  <div class="display text-2xl lg:text-3xl group-hover:text-flame transition-colors">
-                    andrija.kolenda@gmail.com
-                  </div>
-                </div>
-                <span class="mono text-flame text-xl group-hover:translate-x-1 transition-transform">→</span>
-              </a>
-              <a
-                href="https://linkedin.com/in/andrija-kolenda"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-baseline justify-between py-5 border-t-2 border-ink dark:border-bone hover:border-flame transition-colors"
-              >
-                <div>
-                  <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">LinkedIn</div>
-                  <div class="display text-2xl lg:text-3xl group-hover:text-flame transition-colors">
-                    in/andrija-kolenda
-                  </div>
-                </div>
-                <span class="mono text-flame text-xl group-hover:translate-x-1 transition-transform">↗</span>
-              </a>
-              <a
-                href="https://github.com/AKolenda"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-baseline justify-between py-5 border-t border-rule dark:border-rule-dark hover:border-flame transition-colors"
-              >
-                <div>
-                  <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">GitHub</div>
-                  <div class="display text-2xl lg:text-3xl group-hover:text-flame transition-colors">
-                    @AKolenda
-                  </div>
-                </div>
-                <span class="mono text-flame text-xl group-hover:translate-x-1 transition-transform">↗</span>
-              </a>
-              <a
-                href="https://www.upwork.com/freelancers/~0122306b13ec679655"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-baseline justify-between py-5 border-t border-rule dark:border-rule-dark hover:border-flame transition-colors"
-              >
-                <div>
-                  <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-1">Upwork</div>
-                  <div class="display text-2xl lg:text-3xl group-hover:text-flame transition-colors">
-                    Freelance
-                  </div>
-                </div>
-                <span class="mono text-flame text-xl group-hover:translate-x-1 transition-transform">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── Footer ──────────────────────────────────────────────────── -->
-    <footer class="border-t border-rule dark:border-rule-dark py-10">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 mono text-xs uppercase tracking-wider text-mute dark:text-bone-2">
-        <div class="flex items-center gap-3">
-          <span class="text-flame">●</span>
-          <span>Andrija Kolenda · 2026</span>
-        </div>
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <span>Built solo</span>
-          <span>·</span>
-          <span>HTML · Tailwind · Vanilla JS</span>
-          <span>·</span>
-          <span>Hosted on GitHub Pages</span>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ─── Project Modal ───────────────────────────────────────────── -->
-    <div
-      id="project-modal"
-      class="modal fixed inset-0 z-50 flex items-center justify-center p-4 lg:p-8 bg-night/90 backdrop-blur-sm"
-      onclick="closeModalOnBackdrop(event)"
-    >
-      <div class="modal-panel relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-paper dark:bg-night-2 border border-rule dark:border-rule-dark">
-        <button
-          onclick="closeProjectModal()"
-          class="sticky top-0 float-right z-10 mono text-xs uppercase tracking-wider px-4 py-3 bg-ink text-paper hover:bg-flame transition-colors"
-          aria-label="Close"
-        >
-          Close ✕
-        </button>
-
-        <div class="p-8 lg:p-12">
-          <div id="modal-badges" class="flex gap-2 mb-6 mono text-[10px] uppercase tracking-wider"></div>
-
-          <h2 id="modal-title" class="display text-4xl lg:text-6xl leading-tight mb-6"></h2>
-          <p id="modal-description" class="text-lg lg:text-xl text-ink-2 dark:text-bone leading-relaxed max-w-3xl mb-6 text-pretty"></p>
-
-          <a
-            id="modal-link"
-            href=""
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 mono text-xs uppercase tracking-wider px-4 py-2 mb-10 bg-flame text-paper hover:bg-ink dark:hover:bg-bone dark:hover:text-night transition-colors"
-            style="display: none"
-          ></a>
-
-          <div class="rule mb-10"></div>
-
-          <div class="mb-8">
-            <img id="modal-main-image" src="" alt="" class="w-full max-h-[60vh] object-contain bg-night-2 dark:bg-night" />
-          </div>
-
-          <div id="modal-gallery" class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-12"></div>
-
-          <div class="border-t border-rule dark:border-rule-dark pt-8">
-            <div class="mono text-xs uppercase tracking-wider text-flame mb-4">→ Stack</div>
-            <div id="modal-tech" class="flex flex-wrap gap-x-5 gap-y-2 mono text-sm text-mute dark:text-bone-2"></div>
+        <div class="tools reveal">
+          <span class="label">Works with what you have</span>
+          <div class="tags" style="margin-top:.85rem">
+            <span class="tag">quickbooks online</span><span class="tag">quickbooks desktop</span><span class="tag">google sheets</span><span class="tag">excel</span><span class="tag">your crm</span><span class="tag">gmail · outlook</span><span class="tag">web forms</span><span class="tag">erpnext</span><span class="tag">postgres</span>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- ─── Scripts ─────────────────────────────────────────────────── -->
-    <script>
-      // Mobile menu + theme toggle live in scripts/theme.js — don't duplicate here.
+  <!-- 02 EXAMPLE -->
+  <!-- ===== EDIT: section 02 (example, made-up names and numbers) ===== -->
+  <section class="sec" id="example">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 02</div>
+        <h2 class="display">One<em>example</em></h2>
+        <span class="label">Made-up names and numbers</span>
+      </div>
+      <div class="sec-body">
+        <p class="big reveal">In a lot of offices, one load gets typed four times: on the ticket, in an email, in a spreadsheet, then in QuickBooks. <span class="serif-i">Entered once,</span> the rest can follow on its own.</p>
 
-      // Project data
-      const projectData = {
-        fundingtracker: {
-          title: "FundingTracker — MCA SaaS Platform",
-          description:
-            "Production multi-tenant SaaS for Merchant Cash Advance funders, brokers, and merchants. ~85,000 lines of TypeScript, solo-built and live at fundingtracker.app. Stripe Connect for tenant onboarding and payouts; Postgres with row-level security policies (RLS) for hard tenant isolation; Gemini 2.0 Flash for AI contract parsing; Resend for transactional email; deployed on Vercel. The dev workflow uses a GitHub `dev` branch mirrored to a Supabase preview branch — a CI/CD pipeline auto-merges database migrations on promotion to prod, so schema and code stay in lock-step. Mobile-responsive throughout, with auto-tracked deals, broker linking, bank-account connection, and real-time alerts to all parties when payments slip or balances move.",
-          link: "https://fundingtracker.app",
-          badges: [
-            { text: "Flagship · SaaS", cls: "bg-flame text-paper" },
-            { text: "Multi-tenant", cls: "bg-ink text-paper" },
-            { text: "Stripe Connect", cls: "bg-bone text-night" },
-          ],
-          tech: [
-            "Next.js 16",
-            "React 19",
-            "TypeScript",
-            "Supabase",
-            "Postgres · RLS",
-            "Stripe Connect",
-            "Gemini 2.0 Flash",
-            "Vercel AI SDK",
-            "Resend",
-            "shadcn/ui",
-            "Tailwind v4",
-            "TanStack Query",
-            "Zod",
-            "Vercel",
-            "GitHub Actions CI/CD",
-          ],
-          images: [
-            "./projects/fundingtracker/Screenshot 2026-04-26 033021.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033044.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033220.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033235.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033352.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033452.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033533.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033604.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033613.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 033657.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034219.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034229.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034239.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034319.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034328.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034340.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034401.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034414.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034548.png",
-            "./projects/fundingtracker/Screenshot 2026-04-26 034557.png",
-          ],
-        },
-        erp: {
-          title: "Enterprise ERP for CNC Manufacturing",
-          description:
-            "A full-scale enterprise resource planning system replacing legacy Excel workflows at NovaPro Machining. Inventory, quoting, material tracking, automated workflows, real-time analytics. Deployed on a hardened local VM with complete data normalization. ~150,000 lines of production code across the stack.",
-          badges: [
-            { text: "Flagship", cls: "bg-flame text-paper" },
-            { text: "Production", cls: "bg-bone text-night" },
-          ],
-          tech: ["Next.js", "React", "TypeScript", "MariaDB", "Node.js", "Tailwind CSS", "Python · pandas"],
-          images: [
-            "./projects/erp/Screenshot 2026-01-27 225005.png",
-            "./projects/erp/Screenshot 2026-01-27 225117.png",
-            "./projects/erp/Screenshot 2026-01-27 225256.png",
-            "./projects/erp/Screenshot 2026-01-27 225332.png",
-            "./projects/erp/Screenshot 2026-01-27 225402.png",
-            "./projects/erp/Screenshot 2026-01-27 225434.png",
-            "./projects/erp/Screenshot 2026-01-27 225458.png",
-            "./projects/erp/Screenshot 2026-01-27 225601.png",
-            "./projects/erp/Screenshot 2026-01-27 225628.png",
-            "./projects/erp/Screenshot 2026-01-27 225719.png",
-            "./projects/erp/Screenshot 2026-01-27 225750.png",
-            "./projects/erp/Screenshot 2026-01-27 225810.png",
-            "./projects/erp/Screenshot 2026-01-27 225844.png",
-            "./projects/erp/Screenshot 2026-01-27 230005.png",
-            "./projects/erp/Screenshot 2026-01-27 230044.png",
-            "./projects/erp/Screenshot 2026-01-27 230109.png",
-          ],
-        },
-        chemistry: {
-          title: "Chemical Inventory System",
-          description:
-            "A comprehensive fire-code compliant chemical tracking system developed for Mount Royal University. Real-time hazard monitoring, compliance reporting, location tracking, and automated safety alerts. Built around regulatory compliance and lab user safety.",
-          badges: [{ text: "Fire-code", cls: "bg-flame text-paper" }],
-          tech: ["PHP", "MariaDB", "Tailwind CSS", "JavaScript", "HTML5"],
-          images: [
-            "./projects/chemistry/Screenshot 2026-01-31 195118.png",
-            "./projects/chemistry/Screenshot 2026-01-31 195144.png",
-            "./projects/chemistry/Screenshot 2026-01-31 195204.png",
-            "./projects/chemistry/Screenshot 2026-01-31 195219.png",
-            "./projects/chemistry/Screenshot 2026-01-31 195235.png",
-            "./projects/chemistry/Screenshot 2026-01-31 195252.png",
-          ],
-        },
-        ocr: {
-          title: "InvoiceOCR",
-          description:
-            "Document processing application using OCR + AI to parse, extract, and structure data from invoices. Automated field detection, validation, and export to multiple formats. Streamlines accounting workflows from hours to seconds.",
-          badges: [{ text: "AI / ML", cls: "bg-bone text-night" }],
-          tech: ["Next.js", "TypeScript", "Tesseract OCR", "Python", "Tailwind CSS"],
-          images: [
-            "./projects/ocr/Screenshot 2026-01-31 143845.png",
-            "./projects/ocr/Screenshot 2026-01-31 150145.png",
-          ],
-        },
-        calendar: {
-          title: "Custom CNC Calendar",
-          description:
-            "Specialized production scheduling calendar for CNC machining operations. Real-time job tracking, machine allocation, deadline management, and production analytics. Integrates directly with the ERP for end-to-end workflow.",
-          badges: [{ text: "CNC scheduling", cls: "bg-flame text-paper" }],
-          tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-          images: ["./projects/calendar/Screenshot 2026-01-31 152652.png"],
-        },
-        signature: {
-          title: "Custom Signature App",
-          description:
-            "Digital signature automation system for streamlining document workflows. Secure signature capture, document templating, and integration capabilities. Replaces paper-based processes with a modern, audit-ready solution.",
-          badges: [{ text: "Automation", cls: "bg-ink text-paper" }],
-          tech: ["Next.js", "Canvas API", "TypeScript", "Node.js"],
-          images: [
-            "./projects/signature/Screenshot 2026-02-01 141253.png",
-            "./projects/signature/Screenshot 2026-02-01 141332.png",
-          ],
-        },
-        "react-native": {
-          title: "React Native · Expo App",
-          description:
-            "Cross-platform mobile application built with React Native and Expo Go for seamless iOS and Android deployment. Active development; modern UI patterns and native device integration.",
-          badges: [
-            { text: "Mobile", cls: "bg-flame text-paper" },
-            { text: "WIP", cls: "bg-bone text-night" },
-          ],
-          tech: ["React Native", "Expo Go", "TypeScript", "NativeWind"],
-          images: [
-            "./projects/react-native/Untitled.png",
-            "./projects/react-native/Untitled2.png",
-          ],
-        },
-        argento: {
-          title: "ARGENTO Salon",
-          description:
-            "Modern, elegant website for a premium salon business. Online booking integration, service showcases, staff profiles, refined motion. Designed to reflect the brand's luxury positioning.",
-          badges: [{ text: "Brand site", cls: "bg-bone text-night" }],
-          tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
-          images: ["./projects/argento/Screenshot 2026-02-01 151908.png"],
-        },
-      };
+        <div class="fig-grid">
+          <div class="card pane reveal">
+            <div class="pane-h"><div><div class="label">Before</div><div class="display">Typed by hand</div></div><div class="count">4<span class="flame">×</span></div></div>
+            <table class="t">
+              <thead><tr><th>where</th><th>load</th><th class="hide-s">date</th><th class="r">wt_lb</th></tr></thead>
+              <tbody>
+                <tr><td>paper ticket</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
+                <tr><td>email to dispatch</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
+                <tr><td>load sheet</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r bad">12,040</td></tr>
+                <tr><td>quickbooks invoice</td><td class="bad">41162</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card pane reveal">
+            <div class="pane-h"><div><div class="label flame">After</div><div class="display">Entered once</div></div><div class="count">1<span class="flame">×</span></div></div>
+            <table class="t">
+              <thead><tr><th>where</th><th>load</th><th class="hide-s">wt_lb</th><th class="r">entry</th></tr></thead>
+              <tbody>
+                <tr><td>load sheet</td><td>41126</td><td class="hide-s">12,400</td><td class="r hand">by hand</td></tr>
+                <tr><td>quickbooks invoice</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
+                <tr><td>dispatch email</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
+                <tr><td>weekly report</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="figcap reveal"><b>Fig. 1</b>Same load, before and after. Before, two copies disagree. After, it is typed once and every copy matches.</p>
 
-      function openProjectModal(id) {
-        const p = projectData[id];
-        if (!p) return;
+        <a class="card pointer reveal" href="/ocr/"><span class="label">Use case / Paperwork into data</span><span class="serif-big">Drivers bring in paper? <em>See how a photo becomes rows</em> <span class="flame">→</span></span></a>
+        <div class="mini">
+          <div class="card reveal"><span class="label">Mondays, 7:00 am</span><h4>A report that builds itself</h4><p>Last week's numbers, totaled from the sheet and emailed out, with nobody opening a spreadsheet.</p></div>
+          <div class="card reveal"><span class="label">On job won</span><h4>CRM to QuickBooks</h4><p>A job won in the CRM shows up in QuickBooks as an estimate. No copying between the two.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        document.getElementById("modal-title").textContent = p.title;
-        document.getElementById("modal-description").textContent = p.description;
+  <!-- 03 PROOF -->
+  <!-- ===== EDIT: section 03 (proof; real work only) ===== -->
+  <section class="sec" id="proof">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 03</div>
+        <h2 class="display">Selected<em>work</em></h2>
+        <span class="label">What I've built</span>
+      </div>
+      <div class="sec-body">
+        <p class="big reveal">I don't have a sales team or a slide deck. I have software that a working company relies on every day.</p>
+        <article class="tile reveal">
+          <div class="tile-art">
+            <div class="chips"><span class="chip f">Production</span><span class="chip">In daily use</span><span class="chip w">Still maintained</span></div>
+            <div>
+              <div class="huge">5,600<sup>+</sup></div>
+              <div class="label" style="margin-top:.75rem">Commits · one production ERP</div>
+              <div class="mods"><span>Quoting</span><span>Inventory</span><span>Reporting</span></div>
+            </div>
+          </div>
+          <div class="tile-body">
+            <div class="label" style="display:flex;justify-content:space-between"><span>No. 01 / Production ERP</span><span class="flame">Built and run by me</span></div>
+            <h3>The business software a working company <em class="serif-i">runs on every day.</em></h3>
+            <p>I built it and I still run it. The same approach goes into your project: built carefully, in your own accounts, and kept running.</p>
+            <ul class="arrows">
+              <li>Over 5,600 of my commits</li>
+              <li>Changed as the business changes</li>
+              <li>Built to keep working when nobody is watching it</li>
+            </ul>
+          </div>
+        </article>
+        <div class="others">
+          <div class="card reveal"><span class="label">No. 02</span><h4>A document extraction pipeline</h4></div>
+          <div class="card reveal"><span class="label">No. 03</span><h4>QuickBooks Desktop to ERPNext migration</h4></div>
+          <div class="card reveal"><span class="label">No. 04</span><h4>Internal tools and time tracking</h4></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        const linkEl = document.getElementById("modal-link");
-        if (p.link) {
-          linkEl.href = p.link;
-          linkEl.textContent = p.link.replace(/^https?:\/\//, "") + " ↗";
-          linkEl.style.display = "";
-        } else {
-          linkEl.style.display = "none";
-        }
+  <!-- 04 HOW -->
+  <!-- ===== EDIT: section 04 (how it works + price line) ===== -->
+  <section class="sec" id="how">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 04</div>
+        <h2 class="display">How it<em>works</em></h2>
+        <span class="label">Stop after any step</span>
+      </div>
+      <div class="sec-body">
+        <div class="steps">
+          <div class="step reveal"><div class="n">1</div><h3>A free 30-minute automation audit</h3><p>We walk through the manual work in your week. I tell you what's worth automating and what isn't. You keep the list either way.</p></div>
+          <div class="step reveal"><div class="n">2</div><h3>A fixed-price first project</h3><p>One piece of work, quoted up front before anything starts. Built in your own accounts, next to how you work now.</p></div>
+          <div class="step reveal"><div class="n">3</div><h3>Optional monthly support</h3><p>Small fixes and changes as your tools and process change. Cancel anytime.</p></div>
+        </div>
+        <p class="price label reveal">Projects usually start around $1,500 / support from $300 a month</p>
+      </div>
+    </div>
+  </section>
 
-        document.getElementById("modal-badges").innerHTML = p.badges
-          .map((b) => `<span class="px-2 py-1 ${b.cls}">${b.text}</span>`)
-          .join("");
+  <!-- 05 FAQ -->
+  <!-- ===== EDIT: section 05 (questions) ===== -->
+  <section class="sec" id="faq">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 05</div>
+        <h2 class="display">Fair<em>questions</em></h2>
+      </div>
+      <div class="sec-body">
+        <div class="faq reveal">
+          <details><summary>What happens on the audit? <span class="pm">+</span></summary><p>You walk me through your week on a call. I take notes and tell you what's worth automating. No preparation needed.</p></details>
+          <details><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. I work with the tools you already have.</p></details>
+          <details><summary>Does it work with QuickBooks Desktop? <span class="pm">+</span></summary><p>Yes. QuickBooks Desktop and QuickBooks Online both work.</p></details>
+          <details><summary>What if something isn't worth automating? <span class="pm">+</span></summary><p>I'll tell you. Some jobs are better left by hand.</p></details>
+          <details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details>
+          <details><summary>Who will I actually work with? <span class="pm">+</span></summary><p>Me. There's no team or account manager. You deal with me directly.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        const main = document.getElementById("modal-main-image");
-        main.src = p.images[0];
-        main.alt = p.title;
+  <!-- 06 AUDIT -->
+  <!-- ===== EDIT: section 06 (audit pitch + form) ===== -->
+  <section class="sec" id="audit">
+    <div class="wrap sec-grid">
+      <div class="rail reveal">
+        <div class="num">/ 06</div>
+        <h2 class="display">Book the<em>audit<span class="flame">.</span></em></h2>
+        <span class="label">Free / 30 minutes</span>
+      </div>
+      <div class="sec-body">
+        <p class="say reveal">Got a job your office does by hand <em>every single week</em> that nobody likes doing? <span class="flame">Let's look at it.</span></p>
 
-        const gallery = document.getElementById("modal-gallery");
-        if (p.images.length > 1) {
-          gallery.innerHTML = p.images
-            .map(
-              (img, i) =>
-                `<img src="${img}" alt="${p.title} ${i + 1}" loading="lazy" onclick="setMainImage('${img}')" class="w-full h-32 object-cover cursor-pointer hover:opacity-80 transition-opacity border border-rule dark:border-rule-dark">`
-            )
-            .join("");
-          gallery.style.display = "";
-        } else {
-          gallery.style.display = "none";
-        }
+        <!-- TODO(FORM_ENDPOINT): set action to the real endpoint (Formspree / Supabase function / etc). Nothing is sent anywhere until this is set. -->
+        <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
+          <input type="hidden" name="usecase" value="main" />
+          <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+          <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
+          <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
+          <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
+            <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Tools you use</legend>
+            <div class="checks" style="clear:both">
+              <label><input type="checkbox" name="tools" value="QuickBooks" /><span>QuickBooks</span></label>
+              <label><input type="checkbox" name="tools" value="Google Sheets" /><span>Sheets</span></label>
+              <label><input type="checkbox" name="tools" value="Excel" /><span>Excel</span></label>
+              <label><input type="checkbox" name="tools" value="CRM" /><span>CRM</span></label>
+              <label><input type="checkbox" name="tools" value="Other" /><span>Other</span></label>
+            </div>
+          </fieldset>
+          <label class="field full"><span class="label">The most annoying manual task in your week</span><textarea name="task" rows="3" placeholder="Every Friday someone copies..."></textarea></label>
+          <div class="submit-row">
+            <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
+            <span class="label">Takes a minute / I reply myself</span>
+          </div>
+        </form>
 
-        document.getElementById("modal-tech").innerHTML = p.tech
-          .map((t, i, arr) =>
-            i < arr.length - 1
-              ? `<span>${t}</span><span aria-hidden="true">·</span>`
-              : `<span>${t}</span>`
-          )
-          .join("");
+        <div class="booked" id="booked" aria-live="polite">
+          <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
+          <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here, e.g. https://cal.com/BOOKING_URL -->
+          <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-        const modal = document.getElementById("project-modal");
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
-      }
+<footer>
+  <div class="wrap label">
+    <span class="dot">Andrija Kolenda · 2026</span>
+    <span>Independent developer · Business automation</span>
+    <span><a class="link-x" href="/resume/">Résumé</a></span>
+  </div>
+</footer>
 
-      function closeProjectModal() {
-        document.getElementById("project-modal").classList.remove("active");
-        document.body.style.overflow = "";
-      }
-
-      function closeModalOnBackdrop(e) {
-        if (e.target.id === "project-modal") closeProjectModal();
-      }
-
-      function setMainImage(src) {
-        document.getElementById("modal-main-image").src = src;
-      }
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeProjectModal();
-      });
-    </script>
-  </body>
+<script src="/assets/site.js"></script>
+</body>
 </html>
