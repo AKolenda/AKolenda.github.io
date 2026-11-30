@@ -17,9 +17,17 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/demo/shared/demo.css" />
 <link rel="stylesheet" href="/demo/erp/app.css" />
-<!-- Analytics: loaded exactly as on the home page (IDs live only in /assets/analytics-config.js). -->
-<script src="/assets/analytics-config.js" defer></script>
-<script src="/assets/analytics.js" defer></script>
+<!-- Analytics: the same two files as the home page, but only when opened as its own page.
+     Embedded on the home page, the visit is already counted there (and the tab switch sends demo_open). -->
+<script>
+  (function () {
+    var framed; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    if (framed) return;
+    ["/assets/analytics-config.js", "/assets/analytics.js"].forEach(function (src) {
+      var s = document.createElement("script"); s.src = src; s.async = false; document.head.appendChild(s);
+    });
+  })();
+</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>

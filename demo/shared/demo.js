@@ -31,8 +31,10 @@
     if (locked) { e.preventDefault(); e.stopPropagation(); Demo.toast("Not in the demo."); return; }
     var cta = e.target.closest && e.target.closest("[data-cta]");
     if (cta) {
-      if (window.fbq) window.fbq("trackCustom", "AuditCTA", { where: cta.getAttribute("data-cta") });
-      if (typeof window.gtag === "function") window.gtag("event", "book_call", { where: cta.getAttribute("data-cta") });
+      // embedded on the home page, analytics only runs in the parent window, so send it there
+      var w = window; try { if (!w.fbq && !w.gtag && window.top.document) w = window.top; } catch (err) { /* other origin */ }
+      if (w.fbq) w.fbq("trackCustom", "AuditCTA", { where: cta.getAttribute("data-cta") });
+      if (typeof w.gtag === "function") w.gtag("event", "book_call", { where: cta.getAttribute("data-cta") });
     }
   }, true);
 
