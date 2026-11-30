@@ -137,7 +137,7 @@
         </div>
 
         <aside class="hero-side facts reveal">
-          <div class="photo"><img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="640" height="640" /></div>
+          <div class="photo"><img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" /></div>
           <div class="cap label"><span>Andrija Kolenda</span><span class="flame">Independent developer</span></div>
           <div class="stats">
             <div class="stat"><div class="label">Commits / ERP</div><div class="n">5,600<sup>+</sup></div></div>
@@ -239,32 +239,22 @@
       </div>
       <div class="sec-body">
         <p class="big reveal">I don't have a sales team or a slide deck. I have software that a working company relies on every day.</p>
-        <article class="tile reveal">
-          <div class="tile-art">
+        <!-- Case-study header (reusable: swap the logo file, alt and project name; drop .verified if not a client project). -->
+        <article class="case reveal">
+          <div class="label case-k"><span>No. 01</span><span class="flame">Built and run by me</span></div>
+          <div class="case-top">
+            <div class="project-head"><img class="project-logo" src="/assets/logos/novapro.png" alt="NovaPro" width="624" height="113" /><h3 class="project-name">Production ERP</h3><span class="verified" role="img" aria-label="Verified client project" title="Verified client project"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1D9BF0" d="M12.0 0.3 13.1 0.8 14.0 1.8 14.8 2.9 15.5 3.5 16.5 3.6 17.8 3.4 19.2 3.3 20.2 3.8 20.7 4.8 20.6 6.2 20.4 7.5 20.5 8.5 21.1 9.2 22.2 10.0 23.2 10.9 23.6 12.0 23.2 13.1 22.2 14.0 21.1 14.8 20.5 15.5 20.4 16.5 20.6 17.8 20.7 19.2 20.2 20.2 19.2 20.7 17.8 20.6 16.5 20.4 15.5 20.5 14.8 21.1 14.0 22.2 13.1 23.2 12.0 23.6 10.9 23.2 10.0 22.2 9.2 21.1 8.5 20.5 7.5 20.4 6.2 20.6 4.8 20.7 3.8 20.2 3.3 19.2 3.4 17.8 3.6 16.5 3.5 15.5 2.9 14.8 1.8 14.0 0.8 13.1 0.3 12.0 0.8 10.9 1.8 10.0 2.9 9.2 3.5 8.5 3.6 7.5 3.4 6.2 3.3 4.8 3.8 3.8 4.8 3.3 6.2 3.4 7.5 3.6 8.5 3.5 9.2 2.9 10.0 1.8 10.9 0.8Z"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
             <div class="chips"><span class="chip f">Production</span><span class="chip">In daily use</span><span class="chip w">Still maintained</span></div>
-            <div>
-              <div class="huge">5,600<sup>+</sup></div>
-              <div class="label" style="margin-top:.75rem">Commits · one production ERP</div>
-              <div class="mods"><span>Quoting</span><span>Inventory</span><span>Jobs</span><span>Tooling</span><span>Quality</span><span>Reporting</span></div>
-            </div>
           </div>
-          <div class="tile-body">
-            <div class="label" style="display:flex;justify-content:space-between"><span>No. 01 / Production ERP</span><span class="flame">Built and run by me</span></div>
-            <h3>The business software a working company <em class="serif-i">runs on every day.</em></h3>
-            <p>A production ERP for a manufacturing business: quoting, inventory, jobs, tooling, quality and reporting in one system. I built it and I still run it. The same approach goes into your project: built carefully, in your own accounts, and kept running.</p>
-            <ul class="arrows">
-              <li>Over 5,600 of my commits</li>
-              <li>Changed as the business changes</li>
-              <li>Built to keep working when nobody is watching it</li>
-            </ul>
-          </div>
+          <p class="case-pitch">The business software a working company <em>runs on every day.</em> I built it and I still run it, with <span class="flame">5,600+</span> of my commits.</p>
         </article>
-        <!-- Screens from the ERP above. Images live in /assets/work/landing/ (customer and supplier names blurred). -->
-        <div class="shots">
-          <figure class="shot reveal"><img src="/assets/work/landing/01-material-list.webp" alt="ERP inventory screen: searchable list of materials on hand" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption class="label"><span>Inventory</span><span>Material on hand</span></figcaption></figure>
-          <figure class="shot reveal"><img src="/assets/work/landing/03-current-jobs.webp" alt="ERP jobs screen: active jobs with due dates, parts and material" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption class="label"><span>Jobs</span><span>Active job board</span></figcaption></figure>
-          <figure class="shot reveal"><img src="/assets/work/landing/08-tooling.webp" alt="ERP tooling screen: tool stock with deduct and receive buttons" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption class="label"><span>Tooling</span><span>Deduct and receive</span></figcaption></figure>
-          <figure class="shot reveal"><img src="/assets/work/landing/05b-quality-nav.webp" alt="ERP quality screen: non-conformance reports and corrective actions" width="1600" height="1000" loading="lazy" decoding="async" /><figcaption class="label"><span>Quality</span><span>NCR and CAPA</span></figcaption></figure>
+        <!-- Screens from the ERP above. Images live in /assets/work/landing/ (customer and supplier names blurred).
+             Each tile opens a larger view (lightbox in /assets/site.js); the hidden .shot-desc text is what it says. -->
+        <div class="shots" data-project="Production ERP">
+          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/01-material-list.webp" alt="ERP inventory screen: searchable list of materials on hand" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Inventory</span><span>Material on hand</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>This is the inventory screen: a searchable list of materials on hand. I built it so the shop can look up stock in one place instead of hunting through a spreadsheet. Counts stay in the same system as the jobs that use them.</span></button>
+          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/03-current-jobs.webp" alt="ERP jobs screen: active jobs with due dates, parts and material" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Jobs</span><span>Active job board</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>The active job board shows jobs in work, with due dates, parts and material. I coded it so the floor can see what is in progress without someone updating a shared sheet by hand. It is the same production ERP, not a separate app.</span></button>
+          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/08-tooling.webp" alt="ERP tooling screen: tool stock with deduct and receive buttons" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Tooling</span><span>Deduct and receive</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Tooling stock, with deduct and receive on one screen. I built it so a tool taken out or put back is recorded immediately and the count stays current. It sits next to inventory and jobs in the same system.</span></button>
+          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/05b-quality-nav.webp" alt="ERP quality screen: non-conformance reports and corrective actions" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Quality</span><span>NCR and CAPA</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Quality follows the work: non-conformance reports and corrective actions, in the same ERP as the jobs they belong to. I coded this so follow-up is not a separate pile of paperwork. NCR and CAPA live beside the job record.</span></button>
         </div>
         <p class="figcap reveal"><b>Fig. 2</b>Screens from the production ERP, in daily use. Customer and supplier names are blurred.</p>
         <div class="others">
