@@ -177,6 +177,15 @@
   @media (min-width: 800px) { .others { grid-template-columns: repeat(3, 1fr); } }
   .others .card { padding: 1.25rem 1.5rem 1.5rem; }
   .others h4 { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin-top: .75rem; }
+  /* product screenshots under a proof tile */
+  .shots { display: grid; gap: .75rem; margin-top: .75rem; }
+  @media (min-width: 700px) { .shots { grid-template-columns: 1fr 1fr; } }
+  .shot { border: 1px solid var(--line); background: var(--card); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; background: #fff; border-bottom: 1px solid var(--line); }
+  .shot figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .9rem; }
+  .shot figcaption span:first-child { color: var(--fg); }
+  .shots + .figcap, .shot-one + .figcap { margin-bottom: .75rem; }
+  .shot-one { margin-top: 2rem; }
 
   /* steps */
   .steps { margin-top: 2.5rem; border-top: 2px solid var(--fg); }
