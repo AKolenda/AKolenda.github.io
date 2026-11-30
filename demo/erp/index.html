@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NovaPro ERP · live demo</title>
+<meta name="description" content="A small, working demo of the NovaPro production ERP: inventory, jobs board and quality, filled with sample data." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0b0d12" />
+<!-- Favicon (same as the home page) -->
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/assets/site.webmanifest" />
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/demo/shared/demo.css" />
+<link rel="stylesheet" href="/demo/erp/app.css" />
+<!-- Analytics: loaded exactly as on the home page (IDs live only in /assets/analytics-config.js). -->
+<script src="/assets/analytics-config.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
+
+<div class="demo-bar" role="region" aria-label="Demo notice">
+  <span class="demo-tag">Demo · sample data</span>
+  <a class="demo-home" href="/" target="_top">andrija.ca</a>
+  <span class="demo-sp"></span>
+  <button type="button" class="demo-reset" data-reset>Reset<span class="demo-long">&nbsp;demo</span></button>
+  <a class="demo-cta" href="/#audit" target="_top" data-cta="demo-erp">Book an audit</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 13h4M10 17h4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="NovaPro navigation">
+    <div class="side-logo"><img src="/assets/logos/novapro.png" alt="NovaPro" width="160" height="29" /><button type="button" class="icon-btn side-close" data-nav-close aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <span class="collapse" aria-hidden="true"><svg class="i"><use href="#i-chevl"/></svg></span>
+    <button type="button" class="search" data-locked><svg class="i"><use href="#i-search"/></svg><span>Search...</span><kbd>Ctrl K</kbd></button>
+    <nav class="side-nav">
+      <div class="grp"><div class="grp-h">Inventory</div>
+        <a class="nav-i" href="#/inventory" data-route="inventory"><svg class="i"><use href="#i-home"/></svg><span>Material Management</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-wrench"/></svg><span>Tooling</span><b class="cnt">2</b><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-box"/></svg><span>Consumables</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="grp"><div class="grp-h">Scheduling</div>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-cal"/></svg><span>Schedule</span></a>
+        <a class="nav-i" href="#/jobs" data-route="jobs"><svg class="i"><use href="#i-clip"/></svg><span>Current Jobs</span></a>
+      </div>
+      <div class="grp"><div class="grp-h">Commercial</div>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-clock"/></svg><span>Estimating</span></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-dollar"/></svg><span>Quotes</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-users"/></svg><span>CRM</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-file"/></svg><span>Purchasing</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="grp"><div class="grp-h">Administrative</div>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-inbox"/></svg><span>Approvals</span></a>
+        <a class="nav-i" href="#/quality" data-route="quality"><svg class="i"><use href="#i-shield"/></svg><span>Quality Control</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-calc"/></svg><span>Accounting</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-gear"/></svg><span>Maintenance</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="grp"><div class="grp-h">Operations</div>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-clip"/></svg><span>Incoming Material</span></a>
+        <a class="nav-i" href="#" data-locked><svg class="i"><use href="#i-copy"/></svg><span>Incoming MTRs</span></a>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <a class="nav-i plain" href="#" data-locked><svg class="i"><use href="#i-grid"/></svg><span>Apps</span><svg class="i ch"><use href="#i-chev"/></svg></a>
+      <div class="me"><span class="av">SU</span><div><b>Sam User</b><span>sam@example.com</span></div></div>
+    </div>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn" data-nav-open aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <img src="/assets/logos/novapro.png" alt="NovaPro" width="100" height="18" />
+      <span class="topbar-t" id="topbar-t"></span>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<button type="button" class="assist" data-locked aria-label="Assistant"><svg class="i"><use href="#i-msg"/></svg></button>
+
+<div class="panel-scrim" id="panel-scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-t" hidden></aside>
+
+<script src="/demo/shared/demo.js"></script>
+<script src="/demo/erp/app.js"></script>
+</body>
+</html>

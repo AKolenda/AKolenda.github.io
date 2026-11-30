@@ -30,9 +30,11 @@
   // lightbox: one shared native <dialog>. Two kinds of opener:
   //  - button.shot (screenshot tiles): larger image, caption and the hidden .shot-desc text
   //  - button.case-open[data-lb=id] (case-study tiles): copies the hidden .lb-src#id block (text, lists, optional data-img)
-  // Does nothing on pages without either, or in browsers without <dialog>.
+  //  - a.demo-open[data-demo] (live demos): on 768px and wider, shows the link's page in an iframe with an "Open full screen" link;
+  //    narrower screens (and browsers without <dialog>) just follow the link to the full page.
+  // Does nothing on pages without any of them, or in browsers without <dialog>.
   (function () {
-    var openers = document.querySelectorAll("button.shot, button.case-open[data-lb]");
+    var openers = document.querySelectorAll("button.shot, button.case-open[data-lb], a.demo-open[data-demo]");
     if (!openers.length || typeof HTMLDialogElement !== "function") return;
     var dlg = document.createElement("dialog");
     dlg.className = "lb";
@@ -41,14 +43,17 @@
     dlg.innerHTML =
       '<div class="lb-in">' +
         '<div class="lb-head"><div><div class="label lb-k"></div><h2 class="lb-t" id="lb-t"></h2></div>' +
-        '<button type="button" class="lb-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Close</button></div>' +
+        '<div class="lb-acts"><a class="lb-full" hidden>Open full screen <span aria-hidden="true">↗</span></a>' +
+        '<button type="button" class="lb-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Close</button></div></div>' +
         '<div class="lb-d" id="lb-d"></div>' +
         '<img class="lb-img" alt="" decoding="async" />' +
+        '<iframe class="lb-frame" hidden></iframe>' +
       '</div>';
     document.body.appendChild(dlg);
     if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
     var kEl = dlg.querySelector(".lb-k"), tEl = dlg.querySelector(".lb-t"), dEl = dlg.querySelector(".lb-d");
     var img = dlg.querySelector(".lb-img"), closeBtn = dlg.querySelector(".lb-x"), opener = null;
+    var frame = dlg.querySelector(".lb-frame"), full = dlg.querySelector(".lb-full");
     function text(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.trim() : ""; }
 
     function show(o, btn) {
@@ -62,6 +67,13 @@
         img.style.maxWidth = o.w ? o.w + "px" : "";
         img.hidden = false;
       } else { img.removeAttribute("src"); img.alt = ""; img.hidden = true; }
+      dlg.classList.toggle("lb-demo", !!o.frame);
+      if (o.frame) {
+        frame.title = o.title || "Live demo";
+        frame.src = o.frame;
+        full.href = o.frame;
+        frame.hidden = false; full.hidden = false;
+      } else { frame.hidden = true; full.hidden = true; }
       opener = btn;
       document.documentElement.classList.add("lb-lock");
       dlg.showModal();
@@ -70,7 +82,16 @@
     }
 
     openers.forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        if (btn.classList.contains("demo-open")) {
+          var demo = btn.getAttribute("data-demo");
+          if (window.fbq) fbq("trackCustom", "DemoOpen", { demo: demo });
+          if (typeof window.gtag === "function") gtag("event", "demo_open", { demo: demo });
+          if (window.innerWidth < 768) return; // phones: follow the link to the full page
+          e.preventDefault();
+          show({ kicker: btn.dataset.demoKicker, title: btn.dataset.demoTitle, frame: btn.getAttribute("href") }, btn);
+          return;
+        }
         if (btn.classList.contains("shot")) {
           var src = btn.querySelector("img");
           var group = btn.closest("[data-project]");
@@ -110,6 +131,8 @@
     // Esc is handled by <dialog>; every close path ends here
     dlg.addEventListener("close", function () {
       document.documentElement.classList.remove("lb-lock");
+      // unload a demo so it stops running behind the page
+      if (!frame.hidden) { frame.src = "about:blank"; frame.hidden = true; full.hidden = true; dlg.classList.remove("lb-demo"); }
       if (opener) { opener.focus(); opener = null; }
     });
   })();

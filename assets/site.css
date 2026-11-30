@@ -276,7 +276,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin
 .case-media-type span { font-size: clamp(40px, 6vw, 64px); font-weight: 600; letter-spacing: -0.05em; color: var(--ink); }
 .case-media-shot { position: relative; background: #f4f2ec; }
 .case-media-shot img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-.case-media-shot figcaption { position: absolute; left: 10px; bottom: 8px; color: var(--ink-2); }
+.case-media-shot figcaption { position: absolute; left: 10px; bottom: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: var(--ink-2); }
 .case-open {
   align-self: flex-start; padding: 0; border: 0; background: none; cursor: pointer;
   font: 500 var(--fs-s)/1.4 var(--sans); color: var(--ink); transition: color .2s ease;
@@ -285,6 +285,12 @@ table.t { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin
 .case-tile:hover .case-open { color: var(--accent); }
 .case-open:focus-visible { outline: 0; }
 .case-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+
+/* live demo buttons (ERP case and Vivian tile). They sit above the tile's stretched .case-open target. */
+.btn-sm { min-height: 40px; padding: 8px 14px; font-size: var(--fs-s); border-radius: 10px; }
+.demo-open { position: relative; z-index: 1; }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
 
 .arrows { list-style: none; display: grid; gap: 8px; }
 .arrows li { padding-left: 26px; position: relative; color: var(--ink-2); }
@@ -356,6 +362,19 @@ html.lb-lock { overflow: hidden; }
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
 }
 .lb-img[hidden] { display: none; }
+/* live demo inside the lightbox: wide, full height, the page in an iframe */
+.lb-acts { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.lb-full {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px;
+  background: var(--ink); color: #fff; font: 500 var(--fs-s)/1 var(--sans); transition: background-color .2s ease;
+}
+.lb-full:hover { background: var(--accent); }
+.lb-full[hidden], .lb-frame[hidden] { display: none; }
+.lb.lb-demo { width: min(1480px, calc(100% - 24px)); height: calc(100dvh - 24px); overflow: hidden; }
+.lb-demo .lb-in { height: 100%; display: flex; flex-direction: column; padding: 14px 16px 16px; }
+.lb-demo .lb-t { font-size: 20px; }
+.lb-demo .lb-d { display: none; }
+.lb-frame { display: block; flex: 1; min-height: 0; width: 100%; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 @media (max-width: 699px) { .lb-img { max-height: none; width: 100%; } }
 
 /* steps (home: how it works) */
