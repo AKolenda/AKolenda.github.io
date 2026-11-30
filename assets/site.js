@@ -27,11 +27,13 @@
     });
   });
 
-  // screenshot lightbox: every button.shot opens one shared native <dialog> with the larger image, its caption and the
-  // hidden .shot-desc text. Does nothing on pages without .shot tiles or in browsers without <dialog>.
+  // lightbox: one shared native <dialog>. Two kinds of opener:
+  //  - button.shot (screenshot tiles): larger image, caption and the hidden .shot-desc text
+  //  - button.case-open[data-lb=id] (case-study tiles): copies the hidden .lb-src#id block (text, lists, optional data-img)
+  // Does nothing on pages without either, or in browsers without <dialog>.
   (function () {
-    var tiles = document.querySelectorAll("button.shot");
-    if (!tiles.length || typeof HTMLDialogElement !== "function") return;
+    var openers = document.querySelectorAll("button.shot, button.case-open[data-lb]");
+    if (!openers.length || typeof HTMLDialogElement !== "function") return;
     var dlg = document.createElement("dialog");
     dlg.className = "lb";
     dlg.setAttribute("aria-labelledby", "lb-t");
@@ -40,29 +42,57 @@
       '<div class="lb-in">' +
         '<div class="lb-head"><div><div class="label lb-k"></div><h2 class="lb-t" id="lb-t"></h2></div>' +
         '<button type="button" class="lb-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Close</button></div>' +
-        '<p class="lb-d" id="lb-d"></p>' +
-        '<img class="lb-img" alt="" width="1600" height="1000" decoding="async" />' +
+        '<div class="lb-d" id="lb-d"></div>' +
+        '<img class="lb-img" alt="" decoding="async" />' +
       '</div>';
     document.body.appendChild(dlg);
     if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
+    var kEl = dlg.querySelector(".lb-k"), tEl = dlg.querySelector(".lb-t"), dEl = dlg.querySelector(".lb-d");
     var img = dlg.querySelector(".lb-img"), closeBtn = dlg.querySelector(".lb-x"), opener = null;
     function text(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.trim() : ""; }
 
-    tiles.forEach(function (btn) {
+    function show(o, btn) {
+      kEl.textContent = o.kicker || "";
+      tEl.textContent = o.title || "";
+      dEl.textContent = "";
+      if (o.body) dEl.appendChild(o.body); else if (o.text) { var p = document.createElement("p"); p.textContent = o.text; dEl.appendChild(p); }
+      if (o.src) {
+        img.src = o.src; img.alt = o.alt || "";
+        img.width = o.w || 1600; img.height = o.h || 1000;
+        img.style.maxWidth = o.w ? o.w + "px" : "";
+        img.hidden = false;
+      } else { img.removeAttribute("src"); img.alt = ""; img.hidden = true; }
+      opener = btn;
+      document.documentElement.classList.add("lb-lock");
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      closeBtn.focus();
+    }
+
+    openers.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var src = btn.querySelector("img");
-        var group = btn.closest("[data-project]");
-        var project = group ? group.getAttribute("data-project") : "";
-        var area = text(btn, ".shot-cap span:first-child");
-        dlg.querySelector(".lb-k").textContent = project && area !== project ? project + " / " + area : (project || area);
-        dlg.querySelector(".lb-t").textContent = text(btn, ".shot-cap span:last-child");
-        dlg.querySelector(".lb-d").textContent = text(btn, ".shot-desc");
-        img.src = src.currentSrc || src.src;
-        img.alt = src.alt;
-        opener = btn;
-        document.documentElement.classList.add("lb-lock");
-        dlg.showModal();
-        closeBtn.focus();
+        if (btn.classList.contains("shot")) {
+          var src = btn.querySelector("img");
+          var group = btn.closest("[data-project]");
+          var project = group ? group.getAttribute("data-project") : "";
+          var area = text(btn, ".shot-cap span:first-child");
+          show({
+            kicker: project && area !== project ? project + " / " + area : (project || area),
+            title: text(btn, ".shot-cap span:last-child"),
+            text: text(btn, ".shot-desc"),
+            src: src.currentSrc || src.src, alt: src.alt
+          }, btn);
+        } else {
+          var srcEl = document.getElementById(btn.getAttribute("data-lb"));
+          if (!srcEl) return;
+          var body = document.createDocumentFragment();
+          Array.prototype.forEach.call(srcEl.children, function (c) { body.appendChild(c.cloneNode(true)); });
+          var d = srcEl.dataset;
+          show({
+            kicker: d.kicker, title: d.title, body: body,
+            src: d.img, alt: d.imgAlt, w: parseInt(d.imgW, 10) || 0, h: parseInt(d.imgH, 10) || 0
+          }, btn);
+        }
       });
     });
 
