@@ -76,19 +76,18 @@
     dlg.setAttribute("aria-describedby", "lb-d");
     dlg.innerHTML =
       '<div class="lb-in">' +
-        '<div class="lb-head"><div><div class="label lb-k"></div><h2 class="lb-t" id="lb-t"></h2></div>' +
+        '<div class="lb-head"><h2 class="lb-t" id="lb-t"></h2>' +
         '<button type="button" class="lb-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Close</button></div>' +
         '<div class="lb-d" id="lb-d"></div>' +
         '<img class="lb-img" alt="" decoding="async" />' +
       '</div>';
     document.body.appendChild(dlg);
     if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
-    var kEl = dlg.querySelector(".lb-k"), tEl = dlg.querySelector(".lb-t"), dEl = dlg.querySelector(".lb-d");
+    var tEl = dlg.querySelector(".lb-t"), dEl = dlg.querySelector(".lb-d");
     var img = dlg.querySelector(".lb-img"), closeBtn = dlg.querySelector(".lb-x"), opener = null;
     function text(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.trim() : ""; }
 
     function show(o, btn) {
-      kEl.textContent = o.kicker || "";
       tEl.textContent = o.title || "";
       dEl.textContent = "";
       if (o.body) dEl.appendChild(o.body); else if (o.text) { var p = document.createElement("p"); p.textContent = o.text; dEl.appendChild(p); }
@@ -109,11 +108,7 @@
       btn.addEventListener("click", function () {
         if (btn.classList.contains("shot")) {
           var src = btn.querySelector("img");
-          var group = btn.closest("[data-project]");
-          var project = group ? group.getAttribute("data-project") : "";
-          var area = text(btn, ".shot-cap span:first-child");
           show({
-            kicker: project && area !== project ? project + " / " + area : (project || area),
             title: text(btn, ".shot-cap span:last-child"),
             text: text(btn, ".shot-desc"),
             src: src.currentSrc || src.src, alt: src.alt
@@ -125,7 +120,7 @@
           Array.prototype.forEach.call(srcEl.children, function (c) { body.appendChild(c.cloneNode(true)); });
           var d = srcEl.dataset;
           show({
-            kicker: d.kicker, title: d.title, body: body,
+            title: d.title, body: body,
             src: d.img, alt: d.imgAlt, w: parseInt(d.imgW, 10) || 0, h: parseInt(d.imgH, 10) || 0
           }, btn);
         }
