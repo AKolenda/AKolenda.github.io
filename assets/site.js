@@ -111,6 +111,8 @@
     var done = card.querySelector(".ask-done");
     if (done && b.dataset.note) done.textContent = b.dataset.note;
     card.classList.add("is-done");
+    // the buttons hide, so keep focus on the line that replaces them
+    if (done) { done.tabIndex = -1; done.focus(); }
   });
 
   // lightbox: one shared native <dialog>. Two kinds of opener:
