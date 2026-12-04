@@ -95,15 +95,18 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
 <!--
   USE-CASE PAGE: /ocr/
+  Paperwork into data.
   How to edit: change only the text inside the "EDIT:" blocks below. Styles live in /assets/site.css and behaviour
-  in /assets/site.js, shared by every page. To add a new use case, copy this folder, rename it, edit the EDIT blocks,
-  set the hidden usecase value, and add a card for it on / and in the "Other things I automate" lists.
+  in /assets/site.js, shared by every page. Layout: the headline, one demo with a tab per kind of work, four drawn
+  steps, the author beside the questions, then the audit form. Only two headings: the headline and "Book the audit."
+  To add a new use case, copy this folder, rename it, edit the EDIT blocks, set the hidden usecase value, and add a
+  tile for it on / and in the picture tiles at the bottom of the other use-case pages.
 -->
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="brand">Andrija Kolenda</a>
     <div class="nav-r">
-      <ul class="links"><li><a class="link-x" href="#what">What it reads</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#example">Example</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="links"><li><a class="link-x" href="#try">Try it</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
       <a class="nav-cta" href="#audit">Free audit</a>
     </div>
   </div>
@@ -113,160 +116,127 @@
   <header class="hero">
     <div class="aurora" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
-      <!-- ===== EDIT: hero (status line, headline, intro, note) ===== -->
       <div class="hero-grid">
+        <!-- ===== EDIT: hero (headline, intro, buttons) ===== -->
         <div class="hero-copy">
           <h1 class="display reveal">Stop typing it in. <em>Paper becomes rows<span class="flame">.</span></em></h1>
           <p class="lede reveal">Bills of lading, invoices, tickets and forms, photographed or scanned, turned into clean rows in the sheet or system you already use. Anything unclear goes to a person, <span class="serif-i">not a guess.</span></p>
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point at the booking page if you skip the form. For now it scrolls to the form. -->
             <a class="btn" href="#audit" data-cta="ocr-hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#example">See it on one document</a>
+            <a class="btn btn-ghost" href="#try">Try it on a document</a>
           </div>
-          <p class="hero-note label reveal">Free. On a call. Bring a sample document.</p>
-          <p class="status label">
-            <span class="live">Use case 01</span><span class="sep">/</span>
-            <span>Paperwork into data</span><span class="sep">/</span>
-            <span>andrija.ca/ocr</span>
-          </p>
         </div>
         <!-- ===== /EDIT ===== -->
-        <!-- ===== EDIT: hero visual (made-up example, HTML mock) ===== -->
-        <aside class="hero-side demo reveal">
-          <div class="bol">
-            <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="ttl">Bill of lading</span><span>No. 40817</span></div>
-            <div class="kv">
-              <div><div class="k">Shipper</div>Cedar Fork Lumber</div><div><div class="k">Consignee</div>Ridgeline Framing</div>
-              <div><div class="k">Carrier</div>Two Mile Freight</div><div><div class="k">Date</div>11/14/26</div>
+        <!-- ===== EDIT: the demo. One tab and one panel per kind of work (made-up names and numbers).
+             data-box on a tab ticks that box in the audit form when the tab is picked. Buttons on an .ask card settle the
+             .is-flag value in their panel: data-set is the new value, data-done the new status, data-note what the card says. ===== -->
+        <div class="stage uc" id="try" data-uc-stage>
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="Kinds of paperwork">
+              <button type="button" role="tab" id="t-bol" aria-controls="p-bol" aria-selected="true" data-box="BOLs">Bill of lading</button>
+              <button type="button" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false" tabindex="-1" data-box="Invoices">Supplier invoice</button>
+              <button type="button" role="tab" id="t-ts" aria-controls="p-ts" aria-selected="false" tabindex="-1" data-box="Timesheets">Timesheet</button>
+              <button type="button" role="tab" id="t-form" aria-controls="p-form" aria-selected="false" tabindex="-1" data-box="Forms">Paper form</button>
             </div>
-            <table>
-              <thead><tr><th>Qty</th><th>Description</th><th style="text-align:right">Wt (lb)</th></tr></thead>
-              <tbody>
-                <tr><td>24 pcs</td><td>2x10x16 SYP #2</td><td style="text-align:right">3,120</td></tr>
-                <tr><td>6 pcs</td><td>LVL 1.75x11.875</td><td style="text-align:right">1,480</td></tr>
-                <tr><td>2 bdl</td><td>OSB 7/16 4x8</td><td style="text-align:right"><span class="smudge">2,280</span></td></tr>
-              </tbody>
-            </table>
+            <span class="stage-hint label">Made-up example. Pick the paper you deal with.</span>
           </div>
-          <div class="arrow-down">↓ PHONE PHOTO TO GOOGLE SHEET</div>
-          <div class="card pane">
-            <table class="t">
-              <thead><tr><th>bol</th><th>item</th><th>pcs</th><th class="r">wt_lb</th><th class="r">status</th></tr></thead>
-              <tbody>
-                <tr><td>40817</td><td>2x10x16 SYP</td><td>24</td><td class="r">3120</td><td class="r hand">ok</td></tr>
-                <tr><td>40817</td><td>LVL 1.75</td><td>6</td><td class="r">1480</td><td class="r hand">ok</td></tr>
-                <tr><td>40817</td><td>OSB 7/16</td><td>2</td><td class="r bad">2280?</td><td class="r auto">check</td></tr>
-              </tbody>
-            </table>
+          <div class="uc-body">
+            <div class="uc-pnl" id="p-bol" role="tabpanel" aria-labelledby="t-bol">
+              <div class="uc-src"><div class="paper" style="--tilt:-1.5deg"><div class="p-top"><span class="p-ttl">Bill of lading</span><span>No. 40817</span></div><div class="p-kv"><div><span class="p-k">Shipper</span>Cedar Fork Lumber</div><div><span class="p-k">Consignee</span>Ridgeline Framing</div><div><span class="p-k">Carrier</span>Two Mile Freight</div><div><span class="p-k">Date</span>11/14/26</div></div><table><thead><tr><th>Qty</th><th>Description</th><th class="pr">Wt (lb)</th></tr></thead><tbody><tr><td>24 pcs</td><td>2x10x16 SYP #2</td><td class="pr">3,120</td></tr><tr><td>6 pcs</td><td>LVL 1.75x11.875</td><td class="pr">1,480</td></tr><tr><td>2 bdl</td><td>OSB 7/16 4x8</td><td class="pr"><span class="smudge">2,280</span></td></tr></tbody></table><div class="p-sig"><span>Received by</span><svg viewBox="0 0 120 34" aria-hidden="true" focusable="false"><path d="M3 24c8-12 15-18 19-13s-5 14 2 11 12-18 18-15-3 15 4 13 9-11 15-9 1 9 9 7 13-7 19-5 9 3 14 0"/></svg></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span>Phone photo</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Loads</b><span>Google Sheets</span></div><div class="win-scroll"><table class="sheet"><tr class="cl"><th></th><th>A</th><th class="hide-s">B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr class="hd"><td class="rn">1</td><td>bol</td><td class="hide-s">date</td><td>item</td><td class="ra">pcs</td><td class="ra">wt_lb</td><td class="ra">status</td></tr><tr class="old"><td class="rn">2</td><td>40811</td><td class="hide-s">11/13/26</td><td>2x6x12 SPF</td><td class="ra">40</td><td class="ra">2,610</td><td class="ra st-ok">ok</td></tr><tr class="old"><td class="rn">3</td><td>40814</td><td class="hide-s">11/13/26</td><td>OSB 7/16</td><td class="ra">4</td><td class="ra">4,560</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">4</td><td>40817</td><td class="hide-s">11/14/26</td><td>2x10x16 SYP</td><td class="ra">24</td><td class="ra">3,120</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">5</td><td>40817</td><td class="hide-s">11/14/26</td><td>LVL 1.75</td><td class="ra">6</td><td class="ra">1,480</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">6</td><td>40817</td><td class="hide-s">11/14/26</td><td>OSB 7/16</td><td class="ra">2</td><td class="ra is-flag">2,280?</td><td class="ra st-check">check</td></tr><tr class="blank"><td class="rn">7</td><td></td><td class="hide-s"></td><td></td><td></td><td></td><td></td></tr></table></div></div><div class="ask"><p class="ask-q">Row 6, wt_lb</p><p class="ask-d">Reads as 2,280. Could be 2,230.</p><div class="ask-opts"><button type="button" data-set="2,280">2,280</button><button type="button" data-set="2,230">2,230</button></div><p class="ask-done" role="status">Confirmed. The row goes through.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-inv" role="tabpanel" aria-labelledby="t-inv" hidden>
+              <div class="uc-src"><div class="paper" style="--tilt:1deg"><div class="p-top"><div><span class="p-ttl">Mesa Supply</span><span class="p-k">Building materials</span></div><div style="text-align:right"><b style="font-weight:600">Invoice</b><br />INV-2207</div></div><div class="p-kv"><div><span class="p-k">Bill to</span>Ridgeline Framing</div><div><span class="p-k">Invoice date</span>11/12/26</div><div><span class="p-k">Terms</span>Net 30</div><div><span class="p-k">Due</span><span class="smudge">12/12/26</span></div></div><table><thead><tr><th>Item</th><th class="pr">Qty</th><th class="pr">Price</th><th class="pr">Amount</th></tr></thead><tbody><tr><td>2x4x8 SPF stud</td><td class="pr">120</td><td class="pr">4.85</td><td class="pr">582.00</td></tr><tr><td>LUS28 joist hanger</td><td class="pr">40</td><td class="pr">1.92</td><td class="pr">76.80</td></tr><tr><td>Delivery</td><td class="pr">1</td><td class="pr">85.00</td><td class="pr">85.00</td></tr></tbody></table><div class="p-tot"><span>Subtotal</span><span>743.80</span><span>GST 5%</span><span>37.19</span><b>Total</b><b>$780.99</b></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>Email attachment</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Bill</b><span>QuickBooks Online</span></div><div class="app-form"><div class="app-fields"><div><span class="p-k">Vendor</span><span class="v">Mesa Supply</span></div><div><span class="p-k">Bill no.</span><span class="v">INV-2207</span></div><div><span class="p-k">Bill date</span><span class="v">11/12/26</span></div><div><span class="p-k">Due date</span><span class="v is-flag">12/12/26?</span></div></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>#</td><td>Category</td><td>Description</td><td class="ra">Amount</td></tr><tr class="new"><td>1</td><td>Materials</td><td>2x4x8 SPF stud, 120</td><td class="ra">582.00</td></tr><tr class="new"><td>2</td><td>Materials</td><td>LUS28 joist hanger, 40</td><td class="ra">76.80</td></tr><tr class="new"><td>3</td><td>Freight</td><td>Delivery</td><td class="ra">85.00</td></tr><tr><td></td><td></td><td class="ra st-ok">GST 5%</td><td class="ra">37.19</td></tr><tr class="tt"><td></td><td></td><td class="ra">Total</td><td class="ra">$780.99</td></tr></table></div><p class="app-foot"><span class="st-check" data-done="Ready to save">Draft, 1 to check</span></p></div></div><div class="ask"><p class="ask-q">Due date, INV-2207</p><p class="ask-d">Reads as 12/12/26. Could be 12/17/26.</p><div class="ask-opts"><button type="button" data-set="12/12/26">12/12/26</button><button type="button" data-set="12/17/26">12/17/26</button></div><p class="ask-done" role="status">Confirmed. The bill is ready to save.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-ts" role="tabpanel" aria-labelledby="t-ts" hidden>
+              <div class="uc-src"><div class="paper" style="--tilt:-1deg"><div class="p-top"><span class="p-ttl">Weekly timesheet</span><span class="p-k">Week of 11/16</span></div><table class="p-grid"><thead><tr><th>Name</th><th>Job</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody><tr><td class="hand">Marco R.</td><td class="hand">2291</td><td class="hand">8</td><td class="hand">8</td><td class="hand">9</td><td class="hand">8</td><td class="hand">6</td></tr><tr><td class="hand">Jess T.</td><td class="hand">2291</td><td class="hand">8</td><td class="hand">8</td><td class="hand">8</td><td class="hand">8</td><td class="hand">8</td></tr><tr><td class="hand">Dev K.</td><td class="hand">2288</td><td class="hand">7.5</td><td class="hand">8</td><td class="hand">8</td><td class="hand"><span class="smudge">6</span></td><td class="hand">8</td></tr><tr><td class="hand"></td><td class="hand"></td><td class="hand"></td><td class="hand"></td><td class="hand"></td><td class="hand"></td><td class="hand"></td></tr></tbody></table><div class="p-sig"><span>Crew lead</span><svg viewBox="0 0 120 34" aria-hidden="true" focusable="false"><path d="M3 24c8-12 15-18 19-13s-5 14 2 11 12-18 18-15-3 15 4 13 9-11 15-9 1 9 9 7 13-7 19-5 9 3 14 0"/></svg></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span>Phone photo</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Hours</b><span>Excel</span></div><div class="win-scroll"><table class="sheet"><tr class="cl"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr class="hd"><td class="rn">1</td><td>week</td><td>crew</td><td>job</td><td class="ra">hours</td><td class="ra">status</td></tr><tr class="old"><td class="rn">2</td><td>11/09</td><td>Marco R.</td><td>2288</td><td class="ra">40</td><td class="ra st-ok">ok</td></tr><tr class="old"><td class="rn">3</td><td>11/09</td><td>Jess T.</td><td>2288</td><td class="ra">38</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">4</td><td>11/16</td><td>Marco R.</td><td>2291</td><td class="ra">39</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">5</td><td>11/16</td><td>Jess T.</td><td>2291</td><td class="ra">40</td><td class="ra st-ok">ok</td></tr><tr class="new"><td class="rn">6</td><td>11/16</td><td>Dev K.</td><td>2288</td><td class="ra is-flag">37.5?</td><td class="ra st-check">check</td></tr><tr class="blank"><td class="rn">7</td><td></td><td></td><td></td><td></td><td></td></tr></table></div></div><div class="ask"><p class="ask-q">Dev K., Thursday</p><p class="ask-d">Reads as 6 hours. Could be 8.</p><div class="ask-opts"><button type="button" data-set="37.5">6</button><button type="button" data-set="39.5">8</button></div><p class="ask-done" role="status">Confirmed. The hours go through.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-form" role="tabpanel" aria-labelledby="t-form" hidden>
+              <div class="uc-src"><div class="paper" style="--tilt:-1.2deg"><div class="p-top"><span class="p-ttl">Service request</span><span class="p-k">Please print</span></div><div class="p-line"><span class="p-k">Name</span><span class="hand">Dana Whitfield</span></div><div class="p-line"><span class="p-k">Phone</span><span class="hand">403-555-01<span class="smudge">48</span></span></div><div class="p-line"><span class="p-k">Email</span><span class="hand">dana@ridgeline.example</span></div><div class="p-line"><span class="p-k">Address</span><span class="hand">14 Ridgeview Pl, Calgary</span></div><div class="p-line tall"><span class="p-k">What do you need?</span><span class="hand">New deck out back, about 300 sq ft</span></div><div class="p-check"><span class="p-box"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 6.2 2.2 2.2 4.8-5"/></svg></span>Call me to book a visit</div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M4 13h16"/></svg></span><span>Scanned PDF</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>New lead</b><span>Your CRM</span></div><div class="rec"><div class="rec-h"><span class="rec-av" aria-hidden="true">DW</span><div><p class="rec-n">Dana Whitfield</p><span class="p-k">From a paper form, scanned 11/18/26</span></div><span class="pill st-check" data-done="Ready">1 to check</span></div><dl><div><dt>Phone</dt><dd><span class="is-flag">403-555-0148?</span></dd></div><div><dt>Email</dt><dd>dana@ridgeline.example</dd></div><div><dt>Address</dt><dd>14 Ridgeview Pl, Calgary</dd></div><div><dt>Wants</dt><dd>New deck out back, about 300 sq ft</dd></div><div><dt>Next step</dt><dd>Call to book a visit</dd></div></dl></div></div><div class="ask"><p class="ask-q">Phone, Dana Whitfield</p><p class="ask-d">Reads as 0148. Could be 0146.</p><div class="ask-opts"><button type="button" data-set="403-555-0148">0148</button><button type="button" data-set="403-555-0146">0146</button></div><p class="ask-done" role="status">Confirmed. The lead is ready.</p></div></div>
+            </div>
           </div>
-        </aside>
+        </div>
         <!-- ===== /EDIT ===== -->
       </div>
     </div>
   </header>
 
-  <section class="sec" id="what">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 01 (what it covers: cards + tool tags) ===== -->
-      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What it <em>reads</em></h2><span class="label">Paper, PDFs, photos</span></div>
-      <div class="sec-body">
-        <p class="big reveal">If someone in your office reads a document and types it into something else, that step can usually be <span class="serif-i">automated.</span></p>
-        <div class="reads"><div class="card reveal"><span class="label">Freight</span><h3>Bills of lading and delivery tickets</h3><p>Load numbers, weights, pieces and signatures, line by line.</p></div><div class="card reveal"><span class="label">Accounts</span><h3>Supplier invoices and receipts</h3><p>Vendor, date, line items and totals, ready for QuickBooks.</p></div><div class="card reveal"><span class="label">Purchasing</span><h3>Purchase orders and quotes</h3><p>Items, quantities and prices pulled into your system.</p></div><div class="card reveal"><span class="label">Field</span><h3>Job sheets and timesheets</h3><p>Hours, jobs and notes from the crew, without re-typing.</p></div><div class="card reveal"><span class="label">Office</span><h3>Forms and applications</h3><p>Paper or PDF forms into a clean list or your CRM.</p></div>
-          <a href="#audit" class="card svc ex reveal" style="min-height:0"><span class="label">Something else?</span><h3 style="font-size:1.6rem">Bring it to the audit.</h3><p>I'll tell you on the call if it's worth automating <span aria-hidden="true">→</span></p></a>
-        </div>
-        <div class="tools reveal"><span class="label">Rows land where you already work</span><div class="tags" style="margin-top:.85rem"><span class="tag">google sheets</span><span class="tag">excel</span><span class="tag">quickbooks online</span><span class="tag">quickbooks desktop</span><span class="tag">your crm</span><span class="tag">erpnext</span><span class="tag">csv</span></div></div>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 02 (how it works, 4 steps) ===== -->
-      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it <em>works</em></h2><span class="label">Photo in, rows out</span></div>
-      <div class="sec-body"><div class="flow"><div class="card reveal"><div class="n">1</div><h3>Send it in</h3><p>A phone photo, a scan, or an email attachment. No special scanner.</p></div><div class="card reveal"><div class="n">2</div><h3>Fields are read</h3><p>Each document becomes structured fields: numbers, dates, line items.</p></div><div class="card reveal"><div class="n">3</div><h3>Unclear goes to a person</h3><p>A smudge or an odd value is flagged for someone to confirm. Nothing is guessed.</p></div><div class="card reveal"><div class="n">4</div><h3>Rows land</h3><p>Clean rows show up in your sheet or system, ready to use.</p></div></div></div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="example">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 03 (one worked example, made-up names and numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">One <em>document</em></h2><span class="label">Made-up names and numbers</span></div>
-      <div class="sec-body">
-        <div class="card pane reveal">
-          <div class="pane-h"><div><div class="label">Google Sheet / Loads</div><div class="display">Rows added from BOL 40817</div></div><div class="count">3</div></div>
-          <table class="t">
-            <thead><tr><th>bol</th><th class="hide-s">date</th><th class="hide-s">shipper</th><th>item</th><th>pcs</th><th class="r">wt_lb</th><th class="r">status</th></tr></thead>
-            <tbody>
-              <tr><td>40817</td><td class="hide-s">11/14/26</td><td class="hide-s">Cedar Fork Lumber</td><td>2x10x16 SYP #2</td><td>24</td><td class="r">3120</td><td class="r hand">ok</td></tr>
-              <tr><td>40817</td><td class="hide-s">11/14/26</td><td class="hide-s">Cedar Fork Lumber</td><td>LVL 1.75x11.875</td><td>6</td><td class="r">1480</td><td class="r hand">ok</td></tr>
-              <tr><td>40817</td><td class="hide-s">11/14/26</td><td class="hide-s">Cedar Fork Lumber</td><td>OSB 7/16 4x8</td><td>2</td><td class="r bad">2280?</td><td class="r auto">check</td></tr>
-            </tbody>
-          </table>
-          <div class="flag"><span class="label">Held back</span><span>Row 3 weight reads as 2,280 but could be 2,230. It waits for someone to confirm before it goes anywhere.</span></div>
-        </div>
-        <p class="figcap reveal"><b>Fig. 1</b>Two rows go straight through. One waits for a person. That is the point: fast where it's clear, careful where it isn't.</p>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="proof">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 04 (proof; keep it to real work only, no testimonials or invented numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who <em>builds it</em></h2><span class="label">Independent developer</span></div>
-      <div class="sec-body">
-        <p class="big reveal">I've built a document extraction pipeline, and the business software a working company runs on every day: <span class="flame">5,600+</span> of my commits, still in daily use.</p>
-        <div class="author reveal">
-          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" />
-          <div><div class="display" style="font-size:1.8rem">Andrija Kolenda</div><div class="label" style="margin-top:.35rem">No team, no account manager. You deal with me directly.</div></div>
-        </div>
+  <section class="sec how-sec" id="how">
+    <div class="wrap">
+      <!-- ===== EDIT: how it works, four drawn steps (one caption each) ===== -->
+      <div class="how4">
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="ill-phone"><div class="ill-scr"><div class="ill-paper"><i class="t"></i><i></i><i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div></div></div><span class="ill-chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>or forward the email</span></div><figcaption><b>1</b>Send a phone photo, a scan or an email.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="ill-doc"><div class="row"><i class="t" style="width:44%"></i><span class="bx"><i style="width:36px"></i><em>bol</em></span></div><div class="row"><i style="width:40%"></i><span class="bx"><i style="width:44px"></i><em>date</em></span></div><span class="bx"><i></i><i style="width:84%"></i><i style="width:92%"></i><em>3 lines</em></span></div></div><figcaption><b>2</b>Every field is read, line by line.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="ask"><p class="ask-q">Row 6, wt_lb</p><p class="ask-d">Reads as 2,280. Could be 2,230.</p><div class="ask-opts"><span>2,280</span><span>2,230</span></div></div></div><figcaption><b>3</b>Anything unclear waits for a person. Nothing is guessed.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="fan"><div class="mw"><b>QuickBooks</b><i></i><i></i><i></i><i></i></div><div class="mw"><b>Excel</b><i></i><i></i><i></i><i></i></div><div class="mw"><b>Google Sheets</b><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div><figcaption><b>4</b>Rows land in the tool you already use.</figcaption></figure>
       </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="faq">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 05 (questions; one <details> per question) ===== -->
-      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair <em>questions</em></h2></div>
-      <div class="sec-body"><div class="faq reveal"><details><summary>Can it read handwriting? <span class="pm">+</span></summary><p>Often, if a person can read it. Anything it isn't sure about is flagged for someone to confirm.</p></details><details><summary>What if it reads something wrong? <span class="pm">+</span></summary><p>Unclear values are held back for a person instead of being guessed. On the audit we look at your real documents first.</p></details><details><summary>Do I need a scanner? <span class="pm">+</span></summary><p>No. A phone photo or an email attachment works.</p></details><details><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. Rows land in the sheet or system you already use.</p></details><details><summary>What happens to my documents? <span class="pm">+</span></summary><p>They stay in your accounts. Happy to sign your NDA.</p></details></div></div>
+    <div class="wrap">
+      <!-- ===== EDIT: who builds it (real work only, no testimonials or invented numbers) + questions (one <details> each) ===== -->
+      <div class="duo">
+        <div class="me reveal">
+          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" loading="lazy" decoding="async" />
+          <p class="me-n">Andrija Kolenda</p>
+          <p class="me-r">Independent developer, Calgary</p>
+          <p class="me-p">I've built a document extraction pipeline, and the business software a working company runs on every day: <b>5,600+</b> of my commits, still in daily use.</p>
+          <p class="me-s">No team, no account manager. You deal with me directly.</p>
+        </div>
+        <div class="faq reveal"><details open><summary>Can it read handwriting? <span class="pm">+</span></summary><p>Often, if a person can read it. Anything it isn't sure about is flagged for someone to confirm.</p></details><details><summary>What if it reads something wrong? <span class="pm">+</span></summary><p>Unclear values are held back for a person instead of being guessed. On the audit we look at your real documents first.</p></details><details><summary>Do I need a scanner? <span class="pm">+</span></summary><p>No. A phone photo or an email attachment works.</p></details><details><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. Rows land in the sheet or system you already use.</p></details><details><summary>What happens to my documents? <span class="pm">+</span></summary><p>They stay in your accounts. Happy to sign your NDA.</p></details></div>
+      </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="audit">
-    <div class="wrap sec-grid">
-      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
-      <div class="sec-body">
-        <!-- ===== EDIT: audit pitch line + form questions ===== -->
-        <p class="say reveal">Got a stack of paper someone types in <em>every single week</em>? <span class="flame">Let's look at it.</span></p>
-        <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
-        <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
-          <input type="hidden" name="usecase" value="ocr" />
-          <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
-          <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
-          <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
-          <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
-            <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Documents you deal with</legend>
-            <div class="checks" style="clear:both"><label><input type="checkbox" name="docs" value="BOLs" /><span>BOLs</span></label><label><input type="checkbox" name="docs" value="Invoices" /><span>Invoices</span></label><label><input type="checkbox" name="docs" value="Tickets" /><span>Tickets</span></label><label><input type="checkbox" name="docs" value="Forms" /><span>Forms</span></label><label><input type="checkbox" name="docs" value="Other" /><span>Other</span></label></div>
-          </fieldset>
-          <label class="field full"><span class="label">What gets typed in by hand, and where does it go?</span><textarea name="task" rows="3" placeholder="Drivers drop off tickets, and someone types them into..."></textarea></label>
-          <div class="submit-row">
-            <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
-            <span class="label">Takes a minute / I reply myself</span>
+    <div class="wrap">
+      <div class="bk">
+        <div>
+          <h2 class="display reveal">Book the <em>audit<span class="flame">.</span></em></h2>
+          <!-- ===== EDIT: audit pitch line + form questions ===== -->
+          <p class="say reveal">Got a stack of paper someone types in <em>every single week</em>? <span class="flame">Let's look at it.</span></p>
+          <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
+          <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
+            <input type="hidden" name="usecase" value="ocr" />
+            <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
+            <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
+            <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
+              <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Documents you deal with</legend>
+              <div class="checks" style="clear:both"><label><input type="checkbox" name="docs" value="BOLs" /><span>BOLs</span></label><label><input type="checkbox" name="docs" value="Invoices" /><span>Invoices</span></label><label><input type="checkbox" name="docs" value="Tickets" /><span>Tickets</span></label><label><input type="checkbox" name="docs" value="Timesheets" /><span>Timesheets</span></label><label><input type="checkbox" name="docs" value="Forms" /><span>Forms</span></label><label><input type="checkbox" name="docs" value="Other" /><span>Other</span></label></div>
+            </fieldset>
+            <label class="field full"><span class="label">What gets typed in by hand, and where does it go?</span><textarea name="task" rows="3" placeholder="Drivers drop off tickets, and someone types them into..."></textarea></label>
+            <div class="submit-row">
+              <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <!-- ===== /EDIT ===== -->
+          <div class="booked" id="booked" aria-live="polite">
+            <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
+            <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
+            <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
           </div>
-        </form>
-        <!-- ===== /EDIT ===== -->
-        <div class="booked" id="booked" aria-live="polite">
-          <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
-          <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
-          <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
         </div>
-        <div style="margin-top:4.5rem" class="reveal"><span class="label">Other things I automate</span></div>
-        <div class="more"><a class="card reveal" href="/sync/"><span class="label">No. 02 / Integrations</span><h3>Glue between your tools</h3><span class="go">andrija.ca/sync →</span></a><a class="card reveal" href="/reports/"><span class="label">No. 03 / Reports and dashboards</span><h3>Reports that build themselves</h3><span class="go">andrija.ca/reports →</span></a><a class="card reveal" href="/tools/"><span class="label">No. 04 / Internal tools</span><h3>Software shaped like your office</h3><span class="go">andrija.ca/tools →</span></a></div>
+        <!-- What happens next: three small drawn cards (decorative); the text under each is what screen readers get. -->
+        <ol class="next reveal" aria-label="What happens next">
+          <li><span class="nd" aria-hidden="true">1</span><div class="nx" aria-hidden="true"><div class="nx-k">Pick a time</div><div class="slots"><span>Tue 2:00</span><span class="on">Thu 10:00</span><span>Fri 11:30</span></div><div class="who"><img src="/assets/headshot.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /><span>30-minute call with Andrija</span></div></div><p>Free 30-minute audit. You keep the list either way.</p></li>
+          <li><span class="nd" aria-hidden="true">2</span><div class="nx" aria-hidden="true"><div class="nx-k">First project</div><div class="amt"><small>from </small>$1,500</div><div class="ql"><i></i><i style="width:82%"></i><i style="width:58%"></i></div><div class="qf"><span>Fixed price</span><span>Quoted up front</span></div></div><p>Fixed-price first project from $1,500, built in your accounts.</p></li>
+          <li><span class="nd" aria-hidden="true">3</span><div class="nx" aria-hidden="true"><div class="tgrow"><span>Monthly support</span><span class="tg"></span></div><div class="amt"><small>from </small>$300<small> a month</small></div></div><p>Optional monthly support from $300 a month. Cancel anytime.</p></li>
+        </ol>
       </div>
+      <!-- The other use-case pages, as picture tiles. -->
+      <div class="oth"><a class="ot reveal" href="/sync/"><div class="ot-art"><img src="/assets/cases/uc-sync.webp" alt="" width="640" height="488" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Your tools, in step</b><span>/sync <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/reports/"><div class="ot-art"><img src="/assets/cases/uc-reports.webp" alt="" width="640" height="521" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Reports that build themselves</b><span>/reports <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/tools/"><div class="ot-art"><img src="/assets/cases/uc-tools.webp" alt="" width="640" height="261" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Tools shaped like your office</b><span>/tools <span aria-hidden="true">→</span></span></div></a></div>
     </div>
   </section>
 </main>

@@ -95,15 +95,18 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
 <!--
   USE-CASE PAGE: /sync/
+  Integrations.
   How to edit: change only the text inside the "EDIT:" blocks below. Styles live in /assets/site.css and behaviour
-  in /assets/site.js, shared by every page. To add a new use case, copy this folder, rename it, edit the EDIT blocks,
-  set the hidden usecase value, and add a card for it on / and in the "Other things I automate" lists.
+  in /assets/site.js, shared by every page. Layout: the headline, one demo with a tab per kind of work, four drawn
+  steps, the author beside the questions, then the audit form. Only two headings: the headline and "Book the audit."
+  To add a new use case, copy this folder, rename it, edit the EDIT blocks, set the hidden usecase value, and add a
+  tile for it on / and in the picture tiles at the bottom of the other use-case pages.
 -->
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="brand">Andrija Kolenda</a>
     <div class="nav-r">
-      <ul class="links"><li><a class="link-x" href="#what">What it connects</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#example">Example</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="links"><li><a class="link-x" href="#try">Try it</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
       <a class="nav-cta" href="#audit">Free audit</a>
     </div>
   </div>
@@ -113,179 +116,121 @@
   <header class="hero">
     <div class="aurora" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
-      <!-- ===== EDIT: hero (status line, headline, intro, note) ===== -->
       <div class="hero-grid">
+        <!-- ===== EDIT: hero (headline, intro, buttons) ===== -->
         <div class="hero-copy">
           <h1 class="display reveal">Enter it once. <em>Every tool keeps up<span class="flame">.</span></em></h1>
           <p class="lede reveal">QuickBooks, Google Sheets, your CRM, email and forms, connected so the same customer, job or load is typed <span class="serif-i">one time,</span> and every other copy follows on its own.</p>
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point at the booking page if you skip the form. For now it scrolls to the form. -->
             <a class="btn" href="#audit" data-cta="sync-hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#example">See one record sync</a>
+            <a class="btn btn-ghost" href="#try">Try it on a record</a>
           </div>
-          <p class="hero-note label reveal">Free. On a call. You keep the list either way.</p>
-          <p class="status label">
-            <span class="live">Use case 02</span><span class="sep">/</span>
-            <span>Integrations</span><span class="sep">/</span>
-            <span>andrija.ca/sync</span>
-          </p>
         </div>
         <!-- ===== /EDIT ===== -->
-        <!-- ===== EDIT: hero visual (made-up example, HTML mock) ===== -->
-        <aside class="hero-side demo reveal">
-          <div class="card pane rec">
-            <div class="pane-h"><div><div class="label">Entered once / Job 2291</div><div class="display">Ridgeline Framing</div></div><span class="chip f">One record</span></div>
-            <div class="kvs mono">
-              <div><span class="k">Customer</span>Ridgeline Framing</div><div><span class="k">Job</span>Deck, Lot 14</div>
-              <div><span class="k">Contact</span>dana@ridgeline.example</div><div><span class="k">Won</span>11/18/26</div>
+        <!-- ===== EDIT: the demo. One tab and one panel per kind of work (made-up names and numbers).
+             data-box on a tab ticks that box in the audit form when the tab is picked. Buttons on an .ask card settle the
+             .is-flag value in their panel: data-set is the new value, data-done the new status, data-note what the card says. ===== -->
+        <div class="stage uc" id="try" data-uc-stage>
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="Kinds of record">
+              <button type="button" role="tab" id="t-deal" aria-controls="p-deal" aria-selected="true" data-box="CRM">Won deal</button>
+              <button type="button" role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1" data-box="Web forms">Website form</button>
+              <button type="button" role="tab" id="t-move" aria-controls="p-move" aria-selected="false" tabindex="-1" data-box="QuickBooks">System move</button>
+            </div>
+            <span class="stage-hint label">Made-up example. Pick the record you retype.</span>
+          </div>
+          <div class="uc-body">
+            <div class="uc-pnl" id="p-deal" role="tabpanel" aria-labelledby="t-deal">
+              <div class="uc-src"><div class="win"><div class="win-bar"><b>Deal</b><span>Your CRM</span></div><div class="rec"><div class="rec-h"><span class="rec-av" aria-hidden="true">RF</span><div><p class="rec-n">Ridgeline Framing</p><span class="p-k">Job 2291</span></div><span class="pill">Won 11/18/26</span></div><dl><div><dt>Contact</dt><dd>dana@ridgeline.example</dd></div><div><dt>Job</dt><dd>Deck, Lot 14</dd></div><div><dt>Quote</dt><dd>3 lines, $10,930.00</dd></div><div><dt>Owner</dt><dd>Office</dd></div></dl></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span><span>Marked won</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Estimate</b><span>QuickBooks Online</span></div><div class="app-form"><div class="app-fields"><div><span class="p-k">Customer</span><span class="v is-flag">Ridgeline Framing?</span></div><div><span class="p-k">Estimate no.</span><span class="v">1187</span></div><div><span class="p-k">Ship to</span><span class="v">Deck, Lot 14</span></div><div><span class="p-k">Date</span><span class="v">11/18/26</span></div></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>#</td><td>Product or service</td><td class="ra">Amount</td></tr><tr class="new"><td>1</td><td>Framing labour</td><td class="ra">6,400.00</td></tr><tr class="new"><td>2</td><td>Materials</td><td class="ra">4,180.00</td></tr><tr class="new"><td>3</td><td>Disposal</td><td class="ra">350.00</td></tr><tr class="tt"><td></td><td class="ra">Total</td><td class="ra">$10,930.00</td></tr></table></div><p class="app-foot"><span class="st-check" data-done="Ready to send">Draft, 1 to check</span></p></div></div><div class="ask"><p class="ask-q">Customer match</p><p class="ask-d">QuickBooks already has “Ridgeline Framing Ltd.” Same customer?</p><div class="ask-opts"><button type="button" data-set="Ridgeline Framing Ltd.">Same customer</button><button type="button" data-set="Ridgeline Framing">New customer</button></div><p class="ask-done" role="status">Settled. The estimate is ready.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>
+              <div class="uc-src"><div class="win"><div class="win-bar"><b>Get a quote</b><span>yourcompany.com</span></div><div class="app-form"><div class="app-fields"><div><span class="p-k">Name</span><span class="v">Dana Whitfield</span></div><div><span class="p-k">Phone</span><span class="v">403-555-0148</span></div><div class="full"><span class="p-k">Email</span><span class="v">dana@ridgeline.example</span></div><div class="full"><span class="p-k">What do you need?</span><span class="v tall">New deck out back, about 300 sq ft. Next spring?</span></div></div><span class="btn-s">Send</span></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span>New enquiry</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Contacts</b><span>Your CRM</span></div><div class="rec"><div class="rec-h"><span class="rec-av" aria-hidden="true">DW</span><div><p class="rec-n">Dana Whitfield</p><span class="p-k">From the website, 11/19/26</span></div><span class="pill st-check" data-done="Added">1 to check</span></div><dl><div><dt>Email</dt><dd>dana@ridgeline.example</dd></div><div><dt>Company</dt><dd><span class="is-flag">Ridgeline Framing?</span></dd></div><div><dt>Wants</dt><dd>New deck, about 300 sq ft</dd></div><div><dt>Also in</dt><dd>Leads sheet, row 88</dd></div></dl></div></div><div class="ask"><p class="ask-q">Already a contact?</p><p class="ask-d">Dana Whitfield is a contact at Ridgeline Framing. Same person?</p><div class="ask-opts"><button type="button" data-set="Ridgeline Framing">Same person</button><button type="button" data-set="None yet">New contact</button></div><p class="ask-done" role="status">Settled. No duplicate.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-move" role="tabpanel" aria-labelledby="t-move" hidden>
+              <div class="uc-src"><div class="win"><div class="win-bar"><b>Customer Center</b><span>QuickBooks Desktop</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Customer</td><td class="ra">Balance</td></tr><tr><td>Cedar Fork Lumber</td><td class="ra">0.00</td></tr><tr><td>Mesa Supply</td><td class="ra">1,240.00</td></tr><tr><td>Ridgeline Framing Ltd.</td><td class="ra">3,815.50</td></tr><tr><td>Two Mile Freight</td><td class="ra">612.00</td></tr><tr class="blank"><td></td><td></td></tr></table></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span>Moved and checked</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Customer</b><span>ERPNext</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Customer name</td><td class="ra">Outstanding</td><td class="ra">check</td></tr><tr class="new"><td>Cedar Fork Lumber</td><td class="ra">0.00</td><td class="ra st-ok">matches</td></tr><tr class="new"><td>Mesa Supply</td><td class="ra is-flag">1,204.00?</td><td class="ra st-check" data-done="settled">check</td></tr><tr class="new"><td>Ridgeline Framing Ltd.</td><td class="ra">3,815.50</td><td class="ra st-ok">matches</td></tr><tr class="new"><td>Two Mile Freight</td><td class="ra">612.00</td><td class="ra st-ok">matches</td></tr><tr class="blank"><td></td><td></td><td></td></tr></table></div></div><div class="ask"><p class="ask-q">Mesa Supply balance</p><p class="ask-d">QuickBooks says 1,240.00. The invoices add up to 1,204.00.</p><div class="ask-opts"><button type="button" data-set="1,240.00">Use 1,240.00</button><button type="button" data-set="1,204.00">Use 1,204.00</button></div><p class="ask-done" role="status">Settled. The move goes through.</p></div></div>
             </div>
           </div>
-          <div class="arrow-down">↓ SYNCED AUTOMATICALLY</div>
-          <div class="card pane">
-            <table class="t">
-              <thead><tr><th>tool</th><th>as</th><th class="r">status</th></tr></thead>
-              <tbody>
-                <tr><td>CRM</td><td>deal marked won</td><td class="r hand">by hand</td></tr>
-                <tr><td>QuickBooks</td><td>customer + estimate</td><td class="r auto">synced</td></tr>
-                <tr><td>Google Sheets</td><td>jobs list, row 212</td><td class="r auto">synced</td></tr>
-                <tr><td>Email</td><td>kickoff note to crew</td><td class="r auto">sent</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </aside>
+        </div>
         <!-- ===== /EDIT ===== -->
       </div>
     </div>
   </header>
 
-  <section class="sec" id="what">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 01 (what it covers: cards + tool tags) ===== -->
-      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What it <em>connects</em></h2><span class="label">The glue between tools</span></div>
-      <div class="sec-body">
-        <p class="big reveal">If your office copies the same thing from one screen into another, those two tools can usually <span class="serif-i">talk to each other.</span></p>
-        <div class="reads"><div class="card reveal"><span class="label">Sales to office</span><h3>CRM to QuickBooks</h3><p>A won deal becomes a customer and an estimate, without re-typing.</p></div><div class="card reveal"><span class="label">Intake</span><h3>Web forms to CRM and sheets</h3><p>Every enquiry lands in the right place, with nothing lost in an inbox.</p></div><div class="card reveal"><span class="label">Office</span><h3>Sheets that stay current</h3><p>The jobs or loads sheet fills itself from the tools that already have the data.</p></div><div class="card reveal"><span class="label">Email</span><h3>Notices that send themselves</h3><p>Confirmations, dispatch notes and reminders go out when the record changes.</p></div><div class="card reveal"><span class="label">Systems</span><h3>Moving between systems</h3><p>Like QuickBooks Desktop to ERPNext, with the data checked on the way over.</p></div>
-          <a href="#audit" class="card svc ex reveal" style="min-height:0"><span class="label">Something else?</span><h3 style="font-size:1.6rem">Bring it to the audit.</h3><p>I'll tell you on the call if it's worth automating <span aria-hidden="true">→</span></p></a>
-        </div>
-        <div class="tools reveal"><span class="label">Works with what you have</span><div class="tags" style="margin-top:.85rem"><span class="tag">quickbooks online</span><span class="tag">quickbooks desktop</span><span class="tag">google sheets</span><span class="tag">excel</span><span class="tag">your crm</span><span class="tag">gmail · outlook</span><span class="tag">web forms</span><span class="tag">erpnext</span><span class="tag">postgres</span></div></div>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 02 (how it works, 4 steps) ===== -->
-      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it <em>works</em></h2><span class="label">Map, connect, watch</span></div>
-      <div class="sec-body"><div class="flow"><div class="card reveal"><div class="n">1</div><h3>Map the copies</h3><p>We list where the same data gets typed today, and which tool should own it.</p></div><div class="card reveal"><div class="n">2</div><h3>Agree the rules</h3><p>A short plain list: which field goes where, and what happens on a mismatch.</p></div><div class="card reveal"><div class="n">3</div><h3>Connect</h3><p>Built in your own accounts, next to how you work now. Nothing is replaced.</p></div><div class="card reveal"><div class="n">4</div><h3>Watch it run</h3><p>Errors get flagged to a person instead of silently creating bad copies.</p></div></div></div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="example">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 03 (one worked example, made-up names and numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">One <em>record</em></h2><span class="label">Made-up names and numbers</span></div>
-      <div class="sec-body">
-        <div class="fig-grid">
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label">Before</div><div class="display">Typed by hand</div></div><div class="count">4<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>where</th><th>load</th><th class="hide-s">date</th><th class="r">wt_lb</th></tr></thead>
-              <tbody>
-                <tr><td>paper ticket</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-                <tr><td>email to dispatch</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-                <tr><td>load sheet</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r bad">12,040</td></tr>
-                <tr><td>quickbooks invoice</td><td class="bad">41162</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label flame">After</div><div class="display">Entered once</div></div><div class="count">1<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>where</th><th>load</th><th class="hide-s">wt_lb</th><th class="r">entry</th></tr></thead>
-              <tbody>
-                <tr><td>load sheet</td><td>41126</td><td class="hide-s">12,400</td><td class="r hand">by hand</td></tr>
-                <tr><td>quickbooks invoice</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-                <tr><td>dispatch email</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-                <tr><td>weekly report</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p class="figcap reveal"><b>Fig. 1</b>Same load, before and after. Before, two copies disagree. After, it is typed once and every copy matches.</p>
-        <div class="card pane reveal" style="margin-top:2rem">
-          <div class="pane-h"><div><div class="label">On job won</div><div class="display">CRM fields to QuickBooks fields</div></div></div>
-          <table class="t">
-            <thead><tr><th>crm field</th><th>quickbooks field</th><th class="r">rule</th></tr></thead>
-            <tbody>
-              <tr><td>company</td><td>Customer</td><td class="r hand">match or create</td></tr>
-              <tr><td>job_address</td><td>Ship to</td><td class="r hand">copy</td></tr>
-              <tr><td>quote_lines</td><td>Estimate lines</td><td class="r auto">copy, keep in step</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="figcap reveal"><b>Fig. 2</b>Every sync starts as a short, plain list like this. You see it and agree to it before anything runs.</p>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="proof">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 04 (proof; keep it to real work only, no testimonials or invented numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who <em>builds it</em></h2><span class="label">Independent developer</span></div>
-      <div class="sec-body">
-        <p class="big reveal">I've connected QuickBooks, sheets and internal systems, moved a company from QuickBooks Desktop to ERPNext, and built the business software a working company runs on every day: <span class="flame">5,600+</span> of my commits.</p>
-        <div class="author reveal">
-          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" />
-          <div><div class="display" style="font-size:1.8rem">Andrija Kolenda</div><div class="label" style="margin-top:.35rem">No team, no account manager. You deal with me directly.</div></div>
-        </div>
+  <section class="sec how-sec" id="how">
+    <div class="wrap">
+      <!-- ===== EDIT: how it works, four drawn steps (one caption each) ===== -->
+      <div class="how4">
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="fan"><div class="mw"><b>QuickBooks</b><span class="hit">Ridgeline Framing</span><i></i><i></i></div><div class="mw"><b>Google Sheets</b><span class="hit">Ridgeline Framing</span><i></i><i></i></div><div class="mw"><b>Your CRM</b><span class="hit">Ridgeline Framing</span><i></i><i></i><i></i></div></div></div><figcaption><b>1</b>We list where the same thing gets typed today.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="mw wide"><b>On job won</b><table><tr><td>company</td><td>Customer</td></tr><tr><td>job_address</td><td>Ship to</td></tr><tr><td>quote_lines</td><td>Estimate lines</td></tr></table></div></div><figcaption><b>2</b>You agree a short, plain list of which field goes where.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="hub"><span class="hub-c">Job 2291</span><svg class="hub-l" viewBox="0 0 56 120" aria-hidden="true"><path d="M0 60C28 60 28 13 56 13M0 60h56M0 60c28 0 28 47 56 47"/></svg><div class="hub-r"><span>QuickBooks</span><span>Google Sheets</span><span>Email to crew</span></div></div></div><figcaption><b>3</b>It's built in your own accounts. Nothing is replaced.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="ask"><p class="ask-q">Two tools disagree</p><p class="ask-d">Mesa Supply: 1,240.00 or 1,204.00?</p><div class="ask-opts"><span>1,240.00</span><span>1,204.00</span></div></div></div><figcaption><b>4</b>A mismatch goes to a person, not into a bad copy.</figcaption></figure>
       </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="faq">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 05 (questions; one <details> per question) ===== -->
-      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair <em>questions</em></h2></div>
-      <div class="sec-body"><div class="faq reveal"><details><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. I connect the tools you already have.</p></details><details><summary>Does it work with QuickBooks Desktop? <span class="pm">+</span></summary><p>Yes. Desktop and Online both work.</p></details><details><summary>What if two tools disagree? <span class="pm">+</span></summary><p>We decide up front which tool owns each piece of data. A mismatch is flagged to a person, not overwritten.</p></details><details><summary>What if one of my tools changes? <span class="pm">+</span></summary><p>Optional monthly support covers small fixes as your tools change.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div></div>
+    <div class="wrap">
+      <!-- ===== EDIT: who builds it (real work only, no testimonials or invented numbers) + questions (one <details> each) ===== -->
+      <div class="duo">
+        <div class="me reveal">
+          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" loading="lazy" decoding="async" />
+          <p class="me-n">Andrija Kolenda</p>
+          <p class="me-r">Independent developer, Calgary</p>
+          <p class="me-p">I've connected QuickBooks, sheets and internal systems, moved a company from QuickBooks Desktop to ERPNext, and built the business software a working company runs on every day: <b>5,600+</b> of my commits.</p>
+          <p class="me-s">No team, no account manager. You deal with me directly.</p>
+        </div>
+        <div class="faq reveal"><details open><summary>Do I have to switch software? <span class="pm">+</span></summary><p>No. I connect the tools you already have.</p></details><details><summary>Does it work with QuickBooks Desktop? <span class="pm">+</span></summary><p>Yes. Desktop and Online both work.</p></details><details><summary>What if two tools disagree? <span class="pm">+</span></summary><p>We decide up front which tool owns each piece of data. A mismatch is flagged to a person, not overwritten.</p></details><details><summary>What if one of my tools changes? <span class="pm">+</span></summary><p>Optional monthly support covers small fixes as your tools change.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div>
+      </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="audit">
-    <div class="wrap sec-grid">
-      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
-      <div class="sec-body">
-        <!-- ===== EDIT: audit pitch line + form questions ===== -->
-        <p class="say reveal">Does your office type the same thing into <em>two or three tools</em>? <span class="flame">Let's look at it.</span></p>
-        <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
-        <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
-          <input type="hidden" name="usecase" value="sync" />
-          <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
-          <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
-          <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
-          <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
-            <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Tools you use</legend>
-            <div class="checks" style="clear:both"><label><input type="checkbox" name="tools" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="tools" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="tools" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="tools" value="CRM" /><span>CRM</span></label><label><input type="checkbox" name="tools" value="Other" /><span>Other</span></label></div>
-          </fieldset>
-          <label class="field full"><span class="label">What gets copied from one tool into another?</span><textarea name="task" rows="3" placeholder="Every won deal gets typed into QuickBooks again..."></textarea></label>
-          <div class="submit-row">
-            <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
-            <span class="label">Takes a minute / I reply myself</span>
+    <div class="wrap">
+      <div class="bk">
+        <div>
+          <h2 class="display reveal">Book the <em>audit<span class="flame">.</span></em></h2>
+          <!-- ===== EDIT: audit pitch line + form questions ===== -->
+          <p class="say reveal">Does your office type the same thing into <em>two or three tools</em>? <span class="flame">Let's look at it.</span></p>
+          <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
+          <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
+            <input type="hidden" name="usecase" value="sync" />
+            <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
+            <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
+            <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
+              <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Tools you use</legend>
+              <div class="checks" style="clear:both"><label><input type="checkbox" name="tools" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="tools" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="tools" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="tools" value="CRM" /><span>CRM</span></label><label><input type="checkbox" name="tools" value="Web forms" /><span>Web forms</span></label><label><input type="checkbox" name="tools" value="Other" /><span>Other</span></label></div>
+            </fieldset>
+            <label class="field full"><span class="label">What gets copied from one tool into another?</span><textarea name="task" rows="3" placeholder="Every won deal gets typed into QuickBooks again..."></textarea></label>
+            <div class="submit-row">
+              <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <!-- ===== /EDIT ===== -->
+          <div class="booked" id="booked" aria-live="polite">
+            <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
+            <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
+            <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
           </div>
-        </form>
-        <!-- ===== /EDIT ===== -->
-        <div class="booked" id="booked" aria-live="polite">
-          <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
-          <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
-          <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
         </div>
-        <div style="margin-top:4.5rem" class="reveal"><span class="label">Other things I automate</span></div>
-        <div class="more"><a class="card reveal" href="/ocr/"><span class="label">No. 01 / Paperwork into data</span><h3>Paper becomes rows</h3><span class="go">andrija.ca/ocr →</span></a><a class="card reveal" href="/reports/"><span class="label">No. 03 / Reports and dashboards</span><h3>Reports that build themselves</h3><span class="go">andrija.ca/reports →</span></a><a class="card reveal" href="/tools/"><span class="label">No. 04 / Internal tools</span><h3>Software shaped like your office</h3><span class="go">andrija.ca/tools →</span></a></div>
+        <!-- What happens next: three small drawn cards (decorative); the text under each is what screen readers get. -->
+        <ol class="next reveal" aria-label="What happens next">
+          <li><span class="nd" aria-hidden="true">1</span><div class="nx" aria-hidden="true"><div class="nx-k">Pick a time</div><div class="slots"><span>Tue 2:00</span><span class="on">Thu 10:00</span><span>Fri 11:30</span></div><div class="who"><img src="/assets/headshot.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /><span>30-minute call with Andrija</span></div></div><p>Free 30-minute audit. You keep the list either way.</p></li>
+          <li><span class="nd" aria-hidden="true">2</span><div class="nx" aria-hidden="true"><div class="nx-k">First project</div><div class="amt"><small>from </small>$1,500</div><div class="ql"><i></i><i style="width:82%"></i><i style="width:58%"></i></div><div class="qf"><span>Fixed price</span><span>Quoted up front</span></div></div><p>Fixed-price first project from $1,500, built in your accounts.</p></li>
+          <li><span class="nd" aria-hidden="true">3</span><div class="nx" aria-hidden="true"><div class="tgrow"><span>Monthly support</span><span class="tg"></span></div><div class="amt"><small>from </small>$300<small> a month</small></div></div><p>Optional monthly support from $300 a month. Cancel anytime.</p></li>
+        </ol>
       </div>
+      <!-- The other use-case pages, as picture tiles. -->
+      <div class="oth"><a class="ot reveal" href="/ocr/"><div class="ot-art"><img src="/assets/cases/uc-ocr.webp" alt="" width="640" height="602" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Paper becomes rows</b><span>/ocr <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/reports/"><div class="ot-art"><img src="/assets/cases/uc-reports.webp" alt="" width="640" height="521" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Reports that build themselves</b><span>/reports <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/tools/"><div class="ot-art"><img src="/assets/cases/uc-tools.webp" alt="" width="640" height="261" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Tools shaped like your office</b><span>/tools <span aria-hidden="true">→</span></span></div></a></div>
     </div>
   </section>
 </main>
