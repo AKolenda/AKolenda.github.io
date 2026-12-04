@@ -95,15 +95,18 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
 <!--
   USE-CASE PAGE: /tools/
+  Internal tools.
   How to edit: change only the text inside the "EDIT:" blocks below. Styles live in /assets/site.css and behaviour
-  in /assets/site.js, shared by every page. To add a new use case, copy this folder, rename it, edit the EDIT blocks,
-  set the hidden usecase value, and add a card for it on / and in the "Other things I automate" lists.
+  in /assets/site.js, shared by every page. Layout: the headline, one demo with a tab per kind of work, four drawn
+  steps, the author beside the questions, then the audit form. Only two headings: the headline and "Book the audit."
+  To add a new use case, copy this folder, rename it, edit the EDIT blocks, set the hidden usecase value, and add a
+  tile for it on / and in the picture tiles at the bottom of the other use-case pages.
 -->
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="brand">Andrija Kolenda</a>
     <div class="nav-r">
-      <ul class="links"><li><a class="link-x" href="#what">What I build</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#example">Proof</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="links"><li><a class="link-x" href="#try">Try it</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
       <a class="nav-cta" href="#audit">Free audit</a>
     </div>
   </div>
@@ -113,159 +116,142 @@
   <header class="hero">
     <div class="aurora" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
-      <!-- ===== EDIT: hero (status line, headline, intro, note) ===== -->
       <div class="hero-grid">
+        <!-- ===== EDIT: hero (headline, intro, buttons) ===== -->
         <div class="hero-copy">
           <h1 class="display reveal">Outgrown the spreadsheet? <em>Get your own tool<span class="flame">.</span></em></h1>
           <p class="lede reveal">Small internal tools, portals and system moves, built around how your team actually works. One screen that replaces the spreadsheet <span class="serif-i">everybody fights over.</span></p>
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point at the booking page if you skip the form. For now it scrolls to the form. -->
             <a class="btn" href="#audit" data-cta="tools-hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#example">See what I've built</a>
+            <a class="btn btn-ghost" href="#try">See one screen</a>
           </div>
-          <p class="hero-note label reveal">Free. On a call. Bring the spreadsheet everyone shares.</p>
-          <p class="status label">
-            <span class="live">Use case 04</span><span class="sep">/</span>
-            <span>Internal tools</span><span class="sep">/</span>
-            <span>andrija.ca/tools</span>
-          </p>
         </div>
         <!-- ===== /EDIT ===== -->
-        <!-- ===== EDIT: hero visual (made-up example, HTML mock) ===== -->
-        <aside class="hero-side demo reveal">
-          <div class="app">
-            <div class="app-bar mono"><span class="dots"><i></i><i></i><i></i></span><span>orders.internal</span><span></span></div>
-            <div class="app-body">
-              <div class="app-side mono"><b>Orders</b><span>Inventory</span><span>Time</span><span>Reports</span><span>Users</span></div>
-              <div class="app-main">
-                <div class="app-h"><span class="display">Open orders</span><span class="chip f">+ New</span></div>
-                <table class="t">
-                  <thead><tr><th>no.</th><th>customer</th><th class="hide-s">due</th><th class="r">status</th></tr></thead>
-                  <tbody>
-                    <tr><td>1042</td><td>Ridgeline Framing</td><td class="hide-s">Fri</td><td class="r"><span class="st">picking</span></td></tr>
-                    <tr><td>1043</td><td>Cedar Fork</td><td class="hide-s">Mon</td><td class="r"><span class="st on">ready</span></td></tr>
-                    <tr><td>1044</td><td>Mesa Supply</td><td class="hide-s">Tue</td><td class="r"><span class="st">quoted</span></td></tr>
-                    <tr><td>1045</td><td>Two Mile Freight</td><td class="hide-s">Wed</td><td class="r"><span class="st">picking</span></td></tr>
-                  </tbody>
-                </table>
-              </div>
+        <!-- ===== EDIT: the demo. One tab and one panel per kind of work (made-up names and numbers).
+             data-box on a tab ticks that box in the audit form when the tab is picked. Buttons on an .ask card settle the
+             .is-flag value in their panel: data-set is the new value, data-done the new status, data-note what the card says. ===== -->
+        <div class="stage uc" id="try" data-uc-stage>
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="Kinds of shared sheet">
+              <button type="button" role="tab" id="t-orders" aria-controls="p-orders" aria-selected="true" data-box="Sheets">Order board</button>
+              <button type="button" role="tab" id="t-stock" aria-controls="p-stock" aria-selected="false" tabindex="-1" data-box="Excel">Inventory</button>
+              <button type="button" role="tab" id="t-time" aria-controls="p-time" aria-selected="false" tabindex="-1" data-box="Whiteboard">Time tracking</button>
+            </div>
+            <span class="stage-hint label">Made-up example. Pick the sheet everyone shares.</span>
+          </div>
+          <div class="uc-body">
+            <div class="uc-pnl" id="p-orders" role="tabpanel" aria-labelledby="t-orders">
+              <div class="uc-src"><div class="win"><div class="win-bar"><b>Orders (shared)</b><span>Google Sheets</span></div><div class="win-scroll"><table class="sheet"><tr class="cl"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr class="hd"><td class="rn">1</td><td>no.</td><td>customer</td><td>due</td><td>status</td></tr><tr><td class="rn">2</td><td>1042</td><td>Ridgeline Framing</td><td>Fri</td><td>picking</td></tr><tr><td class="rn">3</td><td>1043</td><td>Cedar Fork</td><td>Mon</td><td class="mark">ready??</td></tr><tr><td class="rn">4</td><td class="mark">1043</td><td>Cedar Fork</td><td>Mon</td><td>picking</td></tr><tr><td class="rn">5</td><td>1044</td><td>Mesa Supply</td><td>Tue</td><td>quoted</td></tr><tr><td class="rn">6</td><td>1045</td><td>Two Mile Frieght</td><td>Wed</td><td>picking</td></tr></table></div></div><span class="sticky" aria-hidden="true">Who changed 1043?</span></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span>One screen</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Open orders</b><span>orders.internal</span></div><div class="app-in"><div class="app-side" aria-hidden="true"><b>Orders</b><span>Inventory</span><span>Time</span><span>Reports</span></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>no.</td><td>customer</td><td class="hide-s">due</td><td class="ra">status</td></tr><tr><td>1042</td><td>Ridgeline Framing</td><td class="hide-s">Fri</td><td class="ra st-ok">picking</td></tr><tr><td>1043</td><td>Cedar Fork</td><td class="hide-s">Mon</td><td class="ra is-flag">ready?</td></tr><tr><td>1044</td><td>Mesa Supply</td><td class="hide-s">Tue</td><td class="ra st-ok">quoted</td></tr><tr><td>1045</td><td>Two Mile Freight</td><td class="hide-s">Wed</td><td class="ra st-ok">picking</td></tr></table></div></div></div><div class="ask"><p class="ask-q">Order 1043 changed twice</p><p class="ask-d">Jess set it to ready. Marco set it to picking.</p><div class="ask-opts"><button type="button" data-set="ready">Ready</button><button type="button" data-set="picking">Picking</button></div><p class="ask-done" role="status">Saved. Everyone sees the same status.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-stock" role="tabpanel" aria-labelledby="t-stock" hidden>
+              <div class="uc-src"><div class="win"><div class="win-bar"><b>Stock count</b><span>Excel</span></div><div class="win-scroll"><table class="sheet"><tr class="cl"><th></th><th>A</th><th>B</th><th>C</th></tr><tr class="hd"><td class="rn">1</td><td>item</td><td class="ra">count</td><td>note</td></tr><tr><td class="rn">2</td><td>2x10x16 SYP</td><td class="ra">84</td><td></td></tr><tr><td class="rn">3</td><td>LVL 1.75</td><td class="ra"><s>18</s> 12</td><td class="mark">took 6 Tue?</td></tr><tr><td class="rn">4</td><td>OSB 7/16</td><td class="ra">46</td><td></td></tr><tr><td class="rn">5</td><td>Joist hanger</td><td class="ra"><s>240</s> 230</td><td>recount</td></tr><tr class="blank"><td class="rn">6</td><td></td><td></td><td></td></tr></table></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span>One screen</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Inventory</b><span>orders.internal</span></div><div class="app-in"><div class="app-side" aria-hidden="true"><span>Orders</span><b>Inventory</b><span>Time</span><span>Reports</span></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>item</td><td class="ra">on hand</td><td class="ra">status</td></tr><tr><td>2x10x16 SYP</td><td class="ra">84</td><td class="ra st-ok">ok</td></tr><tr><td>LVL 1.75</td><td class="ra is-flag">12</td><td class="ra st-check">low</td></tr><tr><td>OSB 7/16</td><td class="ra">46</td><td class="ra st-ok">ok</td></tr><tr><td>Joist hanger</td><td class="ra">230</td><td class="ra st-ok">ok</td></tr></table></div></div></div><div class="ask"><p class="ask-q">LVL 1.75 is running low</p><p class="ask-d">12 left. You usually reorder at 15.</p><div class="ask-opts"><button type="button" data-done="on order">Add to next order</button><button type="button" data-done="ok">Not yet</button></div><p class="ask-done" role="status">Saved.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-time" role="tabpanel" aria-labelledby="t-time" hidden>
+              <div class="uc-src"><div class="board"><span class="p-k">Whiteboard, shop office</span><p class="marker">Marco: 2291, Mon to Fri</p><p class="marker">Jess: 2291, all week</p><p class="marker">Dev: 2288, off Thu?</p><p class="marker red">Hours to Dana by Fri!!</p></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><span>One screen</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Time, week of 11/16</b><span>orders.internal</span></div><div class="app-in"><div class="app-side" aria-hidden="true"><span>Orders</span><span>Inventory</span><b>Time</b><span>Reports</span></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>crew</td><td class="hide-s">job</td><td class="ra">Mon to Fri</td><td class="ra">hours</td></tr><tr><td>Marco R.</td><td class="hide-s">2291</td><td class="ra">8 8 9 8 6</td><td class="ra">39</td></tr><tr><td>Jess T.</td><td class="hide-s">2291</td><td class="ra">8 8 8 8 8</td><td class="ra">40</td></tr><tr><td>Dev K.</td><td class="hide-s">2288</td><td class="ra">7.5 8 8 <span class="is-flag">?</span> 8</td><td class="ra st-check" data-done="31.5">31.5?</td></tr></table></div></div></div><div class="ask"><p class="ask-q">Dev K., Thursday</p><p class="ask-d">Nothing logged. Day off, or missed?</p><div class="ask-opts"><button type="button" data-set="off">Day off</button><button type="button" data-set="?" data-done="asked Dev" data-note="Dev gets a reminder.">Remind Dev</button></div><p class="ask-done" role="status">Saved.</p></div></div>
             </div>
           </div>
-          <p class="label" style="margin-top:.8rem">Example screen / made-up names</p>
-        </aside>
+        </div>
         <!-- ===== /EDIT ===== -->
       </div>
     </div>
   </header>
 
-  <section class="sec" id="what">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 01 (what it covers: cards + tool tags) ===== -->
-      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What I <em>build</em></h2><span class="label">Internal tools</span></div>
-      <div class="sec-body">
-        <p class="big reveal">If your team runs part of the business out of a shared spreadsheet, a whiteboard or an inbox, that part can usually get <span class="serif-i">its own small tool.</span></p>
-        <div class="reads"><div class="card reveal"><span class="label">Office</span><h3>Order and job boards</h3><p>Who is doing what, what is due, and what is stuck, on one screen.</p></div><div class="card reveal"><span class="label">Stock</span><h3>Simple inventory</h3><p>Counts that update when things go out, not when someone remembers.</p></div><div class="card reveal"><span class="label">Crew</span><h3>Time tracking</h3><p>Hours logged against jobs, ready for the weekly numbers.</p></div><div class="card reveal"><span class="label">Customers</span><h3>Portals</h3><p>A page where customers check status or send documents, instead of calling.</p></div><div class="card reveal"><span class="label">Systems</span><h3>System moves</h3><p>Like QuickBooks Desktop to ERPNext, with your data checked on the way.</p></div>
-          <a href="#audit" class="card svc ex reveal" style="min-height:0"><span class="label">Something else?</span><h3 style="font-size:1.6rem">Bring it to the audit.</h3><p>I'll tell you on the call if it's worth automating <span aria-hidden="true">→</span></p></a>
-        </div>
-        <div class="tools reveal"><span class="label">Built with</span><div class="tags" style="margin-top:.85rem"><span class="tag">erpnext</span><span class="tag">postgres</span><span class="tag">supabase</span><span class="tag">next.js</span><span class="tag">google sheets</span><span class="tag">quickbooks</span><span class="tag">docker</span></div></div>
+  <section class="sec how-sec" id="how">
+    <div class="wrap">
+      <!-- ===== EDIT: how it works, four drawn steps (one caption each) ===== -->
+      <div class="how4">
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="mw wide"><b>Orders_FINAL_v3.xlsx</b><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></div><span class="sticky">Who changed 1043?</span></div><figcaption><b>1</b>Find the spreadsheet everybody edits and nobody trusts.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="mw wide"><b>orders.internal</b><div class="mapp"><span class="mapp-s"><i></i><i></i><i></i><i></i></span><span><i></i><i class="on"></i><i></i><i></i><i></i></span></div></div></div><figcaption><b>2</b>Build one screen that replaces it, at a fixed price.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="ill-phone"><div class="ill-scr app"><div class="ill-paper app"><i class="t"></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div></div><div class="avs"><span>MR</span><span>JT</span><span>DW</span></div></div><figcaption><b>3</b>Your team uses it daily and tells me what's missing.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="side-n"><span class="on">Orders</span><span>Inventory</span><span class="add">+ Time</span></div></div><figcaption><b>4</b>Add the next screen only when it's worth it.</figcaption></figure>
       </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
-
-  <section class="sec" id="how">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 02 (how it works, 4 steps) ===== -->
-      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it <em>works</em></h2><span class="label">Small first, then grow</span></div>
-      <div class="sec-body"><div class="flow"><div class="card reveal"><div class="n">1</div><h3>Find the worst spreadsheet</h3><p>The one everybody edits and nobody trusts.</p></div><div class="card reveal"><div class="n">2</div><h3>Build one screen</h3><p>A fixed-price first version that replaces it.</p></div><div class="card reveal"><div class="n">3</div><h3>Use it for real</h3><p>Your team uses it daily and tells me what's missing.</p></div><div class="card reveal"><div class="n">4</div><h3>Grow it if it earns it</h3><p>Add the next screen only when it's worth it.</p></div></div></div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="example">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 03 (one worked example, made-up names and numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">Real <em>work</em></h2><span class="label">Real work, real numbers</span></div>
-      <div class="sec-body">
-        <!-- Case-study header (reusable: swap the logo file, alt and project name; drop .verified if not a client project). -->
-        <article class="case reveal">
-          <div class="case-top">
-            <div class="project-head"><img class="project-logo" src="/assets/logos/novapro.png" alt="NovaPro" width="624" height="113" /><h3 class="project-name">Production ERP</h3><span class="verified" role="img" aria-label="Verified client project" title="Verified client project"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1D9BF0" d="M12.0 0.3 13.1 0.8 14.0 1.8 14.8 2.9 15.5 3.5 16.5 3.6 17.8 3.4 19.2 3.3 20.2 3.8 20.7 4.8 20.6 6.2 20.4 7.5 20.5 8.5 21.1 9.2 22.2 10.0 23.2 10.9 23.6 12.0 23.2 13.1 22.2 14.0 21.1 14.8 20.5 15.5 20.4 16.5 20.6 17.8 20.7 19.2 20.2 20.2 19.2 20.7 17.8 20.6 16.5 20.4 15.5 20.5 14.8 21.1 14.0 22.2 13.1 23.2 12.0 23.6 10.9 23.2 10.0 22.2 9.2 21.1 8.5 20.5 7.5 20.4 6.2 20.6 4.8 20.7 3.8 20.2 3.3 19.2 3.4 17.8 3.6 16.5 3.5 15.5 2.9 14.8 1.8 14.0 0.8 13.1 0.3 12.0 0.8 10.9 1.8 10.0 2.9 9.2 3.5 8.5 3.6 7.5 3.4 6.2 3.3 4.8 3.8 3.8 4.8 3.3 6.2 3.4 7.5 3.6 8.5 3.5 9.2 2.9 10.0 1.8 10.9 0.8Z"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-            <div class="chips"><span class="chip f">Production</span><span class="chip">In daily use</span><span class="chip w">Still maintained</span></div>
+  <section class="sec">
+    <div class="wrap">
+      <!-- ===== EDIT: real work (the production ERP; same tile as on the home page). Screens open larger (lightbox in /assets/site.js). ===== -->
+      <article class="tile tile-erp proof-erp reveal">
+        <div class="tile-copy">
+          <div class="project-head"><img class="project-logo" src="/assets/logos/novapro.png" alt="NovaPro" width="624" height="113" /><h3 class="project-name">Production ERP</h3><span class="verified" role="img" aria-label="Verified client project" title="Verified client project"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1D9BF0" d="M12.0 0.3 13.1 0.8 14.0 1.8 14.8 2.9 15.5 3.5 16.5 3.6 17.8 3.4 19.2 3.3 20.2 3.8 20.7 4.8 20.6 6.2 20.4 7.5 20.5 8.5 21.1 9.2 22.2 10.0 23.2 10.9 23.6 12.0 23.2 13.1 22.2 14.0 21.1 14.8 20.5 15.5 20.4 16.5 20.6 17.8 20.7 19.2 20.2 20.2 19.2 20.7 17.8 20.6 16.5 20.4 15.5 20.5 14.8 21.1 14.0 22.2 13.1 23.2 12.0 23.6 10.9 23.2 10.0 22.2 9.2 21.1 8.5 20.5 7.5 20.4 6.2 20.6 4.8 20.7 3.8 20.2 3.3 19.2 3.4 17.8 3.6 16.5 3.5 15.5 2.9 14.8 1.8 14.0 0.8 13.1 0.3 12.0 0.8 10.9 1.8 10.0 2.9 9.2 3.5 8.5 3.6 7.5 3.4 6.2 3.3 4.8 3.8 3.8 4.8 3.3 6.2 3.4 7.5 3.6 8.5 3.5 9.2 2.9 10.0 1.8 10.9 0.8Z"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <p class="tile-line">Inventory, jobs and quality for a machine shop. Your first tool will be much smaller, built the same way.</p>
+          <div class="tile-metric"><b>5,600+</b><span>of my commits · in daily use</span></div>
+          <a class="tile-btn" href="/demo/erp/" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="tile-media media-erp shots">
+          <button type="button" class="shot shot-main" aria-haspopup="dialog"><img src="/assets/work/landing/01-material-list.webp" alt="ERP inventory screen: searchable list of materials on hand" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Inventory</span><span>Material on hand</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>This is the inventory screen: a searchable list of materials on hand. I built it so the shop can look up stock in one place instead of hunting through a spreadsheet. Counts stay in the same system as the jobs that use them.</span></button>
+          <div class="shot-row">
+            <button type="button" class="shot shot-sm" aria-haspopup="dialog"><img src="/assets/work/landing/03-current-jobs.webp" alt="ERP jobs screen: active jobs with due dates, parts and material" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Jobs</span><span>Active job board</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>The active job board shows jobs in work, with due dates, parts and material. I coded it so the floor can see what is in progress without someone updating a shared sheet by hand. It is the same production ERP, not a separate app.</span></button>
+            <button type="button" class="shot shot-sm" aria-haspopup="dialog"><img src="/assets/work/landing/08-tooling.webp" alt="ERP tooling screen: tool stock with deduct and receive buttons" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Tooling</span><span>Deduct and receive</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Tooling stock, with deduct and receive on one screen. I built it so a tool taken out or put back is recorded immediately and the count stays current. It sits next to inventory and jobs in the same system.</span></button>
+            <button type="button" class="shot shot-sm" aria-haspopup="dialog"><img src="/assets/work/landing/05b-quality-nav.webp" alt="ERP quality screen: non-conformance reports and corrective actions" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Quality</span><span>NCR and CAPA</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Quality follows the work: non-conformance reports and corrective actions, in the same ERP as the jobs they belong to. I coded this so follow-up is not a separate pile of paperwork. NCR and CAPA live beside the job record.</span></button>
           </div>
-          <p class="case-pitch">The business software a working company <em>runs on every day.</em> I built it and I still run it, with <span class="flame">5,600+</span> of my commits.</p>
-        </article>
-        <!-- Screens from the ERP above. Images live in /assets/work/landing/ (customer and supplier names blurred).
-             Each tile opens a larger view (lightbox in /assets/site.js); the hidden .shot-desc text is what it says. -->
-        <div class="shots" data-project="Production ERP">
-          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/01-material-list.webp" alt="ERP inventory screen: searchable list of materials on hand" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Inventory</span><span>Material on hand</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>This is the inventory screen: a searchable list of materials on hand. I built it so the shop can look up stock in one place instead of hunting through a spreadsheet. Counts stay in the same system as the jobs that use them.</span></button>
-          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/03-current-jobs.webp" alt="ERP jobs screen: active jobs with due dates, parts and material" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Jobs</span><span>Active job board</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>The active job board shows jobs in work, with due dates, parts and material. I coded it so the floor can see what is in progress without someone updating a shared sheet by hand. It is the same production ERP, not a separate app.</span></button>
-          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/08-tooling.webp" alt="ERP tooling screen: tool stock with deduct and receive buttons" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Tooling</span><span>Deduct and receive</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Tooling stock, with deduct and receive on one screen. I built it so a tool taken out or put back is recorded immediately and the count stays current. It sits next to inventory and jobs in the same system.</span></button>
-          <button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/05b-quality-nav.webp" alt="ERP quality screen: non-conformance reports and corrective actions" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Quality</span><span>NCR and CAPA</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Quality follows the work: non-conformance reports and corrective actions, in the same ERP as the jobs they belong to. I coded this so follow-up is not a separate pile of paperwork. NCR and CAPA live beside the job record.</span></button>
         </div>
-        <p class="figcap reveal"><b>Fig. 1</b>Your tool will be smaller. Most start as one screen that replaces one spreadsheet everybody fights over.</p>
-      </div>
+      </article>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
-
-  <section class="sec" id="proof">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 04 (proof; keep it to real work only, no testimonials or invented numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who <em>builds it</em></h2><span class="label">Independent developer</span></div>
-      <div class="sec-body">
-        <p class="big reveal">The production ERP below is mine: built and still run by me, with <span class="flame">5,600+</span> of my commits. Your first tool will be much smaller, built the same way.</p>
-        <div class="shots shots-one" data-project="Production ERP"><button type="button" class="shot reveal" aria-haspopup="dialog"><img src="/assets/work/landing/08-tooling.webp" alt="Production ERP tooling screen: tool stock with deduct and receive buttons" width="1600" height="1000" loading="lazy" decoding="async" /><span class="shot-cap label"><span>Production ERP</span><span>Tooling inventory</span></span><span class="shot-open">View larger</span><span class="shot-desc" hidden>Tooling stock, with deduct and receive on one screen. I built it so a tool taken out or put back is recorded immediately and the count stays current. It sits next to inventory and jobs in the same system.</span></button></div>
-        <p class="figcap reveal">An internal tool in daily use: a manufacturing business's tooling stock, deducted and received from one screen.</p>
-        <div class="author reveal">
-          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" />
-          <div><div class="display" style="font-size:1.8rem">Andrija Kolenda</div><div class="label" style="margin-top:.35rem">No team, no account manager. You deal with me directly.</div></div>
-        </div>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
   <section class="sec" id="faq">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 05 (questions; one <details> per question) ===== -->
-      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair <em>questions</em></h2></div>
-      <div class="sec-body"><div class="faq reveal"><details><summary>How big is a first project? <span class="pm">+</span></summary><p>Usually one screen that replaces one spreadsheet or one manual process, quoted up front.</p></details><details><summary>Will my team actually use it? <span class="pm">+</span></summary><p>It's built around how they already work, and they use it daily before anything else gets added.</p></details><details><summary>Can it work with QuickBooks? <span class="pm">+</span></summary><p>Yes. Desktop and Online both work.</p></details><details><summary>Who keeps it running? <span class="pm">+</span></summary><p>Me, with optional monthly support for fixes and small changes.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div></div>
+    <div class="wrap">
+      <!-- ===== EDIT: who builds it (real work only, no testimonials or invented numbers) + questions (one <details> each) ===== -->
+      <div class="duo">
+        <div class="me reveal">
+          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" loading="lazy" decoding="async" />
+          <p class="me-n">Andrija Kolenda</p>
+          <p class="me-r">Independent developer, Calgary</p>
+          <p class="me-p">The production ERP above is mine: built and still run by me, with <b>5,600+</b> of my commits. Your first tool will be much smaller, built the same way.</p>
+          <p class="me-s">No team, no account manager. You deal with me directly.</p>
+        </div>
+        <div class="faq reveal"><details open><summary>How big is a first project? <span class="pm">+</span></summary><p>Usually one screen that replaces one spreadsheet or one manual process, quoted up front.</p></details><details><summary>Will my team actually use it? <span class="pm">+</span></summary><p>It's built around how they already work, and they use it daily before anything else gets added.</p></details><details><summary>Can it work with QuickBooks? <span class="pm">+</span></summary><p>Yes. Desktop and Online both work.</p></details><details><summary>Who keeps it running? <span class="pm">+</span></summary><p>Me, with optional monthly support for fixes and small changes.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div>
+      </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="audit">
-    <div class="wrap sec-grid">
-      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
-      <div class="sec-body">
-        <!-- ===== EDIT: audit pitch line + form questions ===== -->
-        <p class="say reveal">Is part of your business run out of <em>one shared spreadsheet</em>? <span class="flame">Let's look at it.</span></p>
-        <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
-        <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
-          <input type="hidden" name="usecase" value="tools" />
-          <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
-          <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
-          <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
-          <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
-            <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">What you use now</legend>
-            <div class="checks" style="clear:both"><label><input type="checkbox" name="current" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="current" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="current" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="current" value="Whiteboard" /><span>Whiteboard</span></label><label><input type="checkbox" name="current" value="Other" /><span>Other</span></label></div>
-          </fieldset>
-          <label class="field full"><span class="label">What would the tool replace?</span><textarea name="task" rows="3" placeholder="We track every order in one shared sheet and..."></textarea></label>
-          <div class="submit-row">
-            <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
-            <span class="label">Takes a minute / I reply myself</span>
+    <div class="wrap">
+      <div class="bk">
+        <div>
+          <h2 class="display reveal">Book the <em>audit<span class="flame">.</span></em></h2>
+          <!-- ===== EDIT: audit pitch line + form questions ===== -->
+          <p class="say reveal">Is part of your business run out of <em>one shared spreadsheet</em>? <span class="flame">Let's look at it.</span></p>
+          <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
+          <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
+            <input type="hidden" name="usecase" value="tools" />
+            <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
+            <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
+            <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
+              <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">What you use now</legend>
+              <div class="checks" style="clear:both"><label><input type="checkbox" name="current" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="current" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="current" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="current" value="Whiteboard" /><span>Whiteboard</span></label><label><input type="checkbox" name="current" value="Other" /><span>Other</span></label></div>
+            </fieldset>
+            <label class="field full"><span class="label">What would the tool replace?</span><textarea name="task" rows="3" placeholder="We track every order in one shared sheet and..."></textarea></label>
+            <div class="submit-row">
+              <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <!-- ===== /EDIT ===== -->
+          <div class="booked" id="booked" aria-live="polite">
+            <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
+            <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
+            <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
           </div>
-        </form>
-        <!-- ===== /EDIT ===== -->
-        <div class="booked" id="booked" aria-live="polite">
-          <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
-          <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
-          <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
         </div>
-        <div style="margin-top:4.5rem" class="reveal"><span class="label">Other things I automate</span></div>
-        <div class="more"><a class="card reveal" href="/ocr/"><span class="label">No. 01 / Paperwork into data</span><h3>Paper becomes rows</h3><span class="go">andrija.ca/ocr →</span></a><a class="card reveal" href="/sync/"><span class="label">No. 02 / Integrations</span><h3>Glue between your tools</h3><span class="go">andrija.ca/sync →</span></a><a class="card reveal" href="/reports/"><span class="label">No. 03 / Reports and dashboards</span><h3>Reports that build themselves</h3><span class="go">andrija.ca/reports →</span></a></div>
+        <!-- What happens next: three small drawn cards (decorative); the text under each is what screen readers get. -->
+        <ol class="next reveal" aria-label="What happens next">
+          <li><span class="nd" aria-hidden="true">1</span><div class="nx" aria-hidden="true"><div class="nx-k">Pick a time</div><div class="slots"><span>Tue 2:00</span><span class="on">Thu 10:00</span><span>Fri 11:30</span></div><div class="who"><img src="/assets/headshot.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /><span>30-minute call with Andrija</span></div></div><p>Free 30-minute audit. You keep the list either way.</p></li>
+          <li><span class="nd" aria-hidden="true">2</span><div class="nx" aria-hidden="true"><div class="nx-k">First project</div><div class="amt"><small>from </small>$1,500</div><div class="ql"><i></i><i style="width:82%"></i><i style="width:58%"></i></div><div class="qf"><span>Fixed price</span><span>Quoted up front</span></div></div><p>Fixed-price first project from $1,500, built in your accounts.</p></li>
+          <li><span class="nd" aria-hidden="true">3</span><div class="nx" aria-hidden="true"><div class="tgrow"><span>Monthly support</span><span class="tg"></span></div><div class="amt"><small>from </small>$300<small> a month</small></div></div><p>Optional monthly support from $300 a month. Cancel anytime.</p></li>
+        </ol>
       </div>
+      <!-- The other use-case pages, as picture tiles. -->
+      <div class="oth"><a class="ot reveal" href="/ocr/"><div class="ot-art"><img src="/assets/cases/uc-ocr.webp" alt="" width="640" height="602" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Paper becomes rows</b><span>/ocr <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/sync/"><div class="ot-art"><img src="/assets/cases/uc-sync.webp" alt="" width="640" height="488" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Your tools, in step</b><span>/sync <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/reports/"><div class="ot-art"><img src="/assets/cases/uc-reports.webp" alt="" width="640" height="521" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Reports that build themselves</b><span>/reports <span aria-hidden="true">→</span></span></div></a></div>
     </div>
   </section>
 </main>

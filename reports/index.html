@@ -95,15 +95,18 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475082351420294&ev=PageView&noscript=1" alt="" /></noscript>
 <!--
   USE-CASE PAGE: /reports/
+  Reports and dashboards.
   How to edit: change only the text inside the "EDIT:" blocks below. Styles live in /assets/site.css and behaviour
-  in /assets/site.js, shared by every page. To add a new use case, copy this folder, rename it, edit the EDIT blocks,
-  set the hidden usecase value, and add a card for it on / and in the "Other things I automate" lists.
+  in /assets/site.js, shared by every page. Layout: the headline, one demo with a tab per kind of work, four drawn
+  steps, the author beside the questions, then the audit form. Only two headings: the headline and "Book the audit."
+  To add a new use case, copy this folder, rename it, edit the EDIT blocks, set the hidden usecase value, and add a
+  tile for it on / and in the picture tiles at the bottom of the other use-case pages.
 -->
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="brand">Andrija Kolenda</a>
     <div class="nav-r">
-      <ul class="links"><li><a class="link-x" href="#what">What it builds</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#example">Example</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
+      <ul class="links"><li><a class="link-x" href="#try">See one</a></li><li><a class="link-x" href="#how">How it works</a></li><li><a class="link-x" href="#faq">Questions</a></li><li><a class="link-x" href="/">All automation <span aria-hidden="true">↗</span></a></li></ul>
       <a class="nav-cta" href="#audit">Free audit</a>
     </div>
   </div>
@@ -113,165 +116,121 @@
   <header class="hero">
     <div class="aurora" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
-      <!-- ===== EDIT: hero (status line, headline, intro, note) ===== -->
       <div class="hero-grid">
+        <!-- ===== EDIT: hero (headline, intro, buttons) ===== -->
         <div class="hero-copy">
           <h1 class="display reveal">Monday, 7 am. <em>The numbers are done<span class="flame">.</span></em></h1>
           <p class="lede reveal">The weekly report, the dashboard and the end-of-month sheet someone puts together by hand, built automatically from QuickBooks, your sheets and your other tools. <span class="serif-i">Nobody opens a spreadsheet.</span></p>
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point at the booking page if you skip the form. For now it scrolls to the form. -->
             <a class="btn" href="#audit" data-cta="reports-hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#example">See one weekly report</a>
+            <a class="btn btn-ghost" href="#try">See one report</a>
           </div>
-          <p class="hero-note label reveal">Free. On a call. Bring the report you rebuild every week.</p>
-          <p class="status label">
-            <span class="live">Use case 03</span><span class="sep">/</span>
-            <span>Reports and dashboards</span><span class="sep">/</span>
-            <span>andrija.ca/reports</span>
-          </p>
         </div>
         <!-- ===== /EDIT ===== -->
-        <!-- ===== EDIT: hero visual (made-up example, HTML mock) ===== -->
-        <aside class="hero-side demo reveal">
-          <div class="card pane mail">
-            <div class="mail-h mono"><div><span class="k">From</span>reports@yourcompany</div><div><span class="k">Subject</span>Weekly numbers, Nov 16 to 22</div><div><span class="k">When</span>Mon 7:00 am, automatic</div></div>
-            <div class="bars" aria-label="Jobs completed per week, made-up numbers">
-              <div><span style="height:58%"></span><em>Oct 26</em></div><div><span style="height:66%"></span><em>Nov 2</em></div><div><span style="height:61%"></span><em>Nov 9</em></div><div class="now"><span style="height:78%"></span><em>Nov 16</em></div>
+        <!-- ===== EDIT: the demo. One tab and one panel per kind of work (made-up names and numbers).
+             data-box on a tab ticks that box in the audit form when the tab is picked. Buttons on an .ask card settle the
+             .is-flag value in their panel: data-set is the new value, data-done the new status, data-note what the card says. ===== -->
+        <div class="stage uc" id="try" data-uc-stage>
+          <div class="stage-bar">
+            <div class="stage-tabs" role="tablist" aria-label="Kinds of report">
+              <button type="button" role="tab" id="t-week" aria-controls="p-week" aria-selected="true">Weekly email</button>
+              <button type="button" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1">Live dashboard</button>
+              <button type="button" role="tab" id="t-month" aria-controls="p-month" aria-selected="false" tabindex="-1">Month-end sheet</button>
             </div>
-            <table class="t">
-              <thead><tr><th>this week</th><th class="r">count</th><th class="r">vs last</th></tr></thead>
-              <tbody>
-                <tr><td>jobs completed</td><td class="r">31</td><td class="r auto">+3</td></tr>
-                <tr><td>new requests</td><td class="r">44</td><td class="r hand">-2</td></tr>
-                <tr><td>hours logged</td><td class="r">412</td><td class="r auto">+18</td></tr>
-              </tbody>
-            </table>
-            <p class="label" style="margin-top:.8rem">Made-up numbers / built from your own sheets</p>
+            <span class="stage-hint label">Made-up numbers. Pick the report you rebuild.</span>
           </div>
-        </aside>
+          <div class="uc-body">
+            <div class="uc-pnl" id="p-week" role="tabpanel" aria-labelledby="t-week">
+              <div class="uc-src"><div class="stack"><div class="win"><div class="win-bar"><b>Sales by week</b><span>QuickBooks</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Week</td><td class="ra">Invoiced</td></tr><tr><td>Nov 9 to 15</td><td class="ra">38,120.00</td></tr><tr><td>Nov 16 to 22</td><td class="ra">41,560.00</td></tr></table></div></div><div class="win"><div class="win-bar"><b>Jobs</b><span>Google Sheets</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Job</td><td>Status</td><td class="ra">Hours</td></tr><tr><td>2288</td><td>done</td><td class="ra">112</td></tr><tr><td>2291</td><td>done</td><td class="ra">62</td></tr></table></div></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Mon 7:00 am</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Weekly numbers, Nov 16 to 22</b><span>Email</span></div><div class="mail"><div class="mail-h"><div><span class="p-k">From</span>reports@yourcompany</div><div><span class="p-k">To</span>office, crew leads</div><div><span class="p-k">When</span><span>Mon 7:00 am, <span class="st-check" data-done="scheduled">waiting on 1 check</span></span></div></div><div class="bars" aria-hidden="true"><div><span style="height:58%"></span><em>Oct 26</em></div><div><span style="height:64%"></span><em>Nov 2</em></div><div><span style="height:55%"></span><em>Nov 9</em></div><div class="now"><span style="height:78%"></span><em>Nov 16</em></div></div><div class="win-scroll"><table class="sheet lines"><tr class="hd"><td>this week</td><td class="ra">count</td><td class="ra">vs last</td></tr><tr><td>jobs completed</td><td class="ra">31</td><td class="ra">+3</td></tr><tr><td>new requests</td><td class="ra">44</td><td class="ra">-2</td></tr><tr><td>hours logged</td><td class="ra is-flag">412?</td><td class="ra">+18</td></tr></table></div></div></div><div class="ask"><p class="ask-q">Hours logged, job 2291</p><p class="ask-d">62 hours this week, 18 last week. Send it as is?</p><div class="ask-opts"><button type="button" data-set="412">Looks right</button><button type="button" data-set="412" data-done="held for you" data-note="Held. You get it first.">Hold it</button></div><p class="ask-done" role="status">Done. It goes out at 7:00 am.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-dash" role="tabpanel" aria-labelledby="t-dash" hidden>
+              <div class="uc-src"><div class="stack"><div class="win"><div class="win-bar"><b>Invoices</b><span>QuickBooks</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Customer</td><td class="ra">Age</td><td class="ra">Amount</td></tr><tr><td>Mesa Supply</td><td class="ra">62 days</td><td class="ra">1,860.00</td></tr><tr><td>Cedar Fork Lumber</td><td class="ra">61 days</td><td class="ra">1,420.00</td></tr><tr><td>Two Mile Freight</td><td class="ra">60 days</td><td class="ra">930.00</td></tr></table></div></div><div class="win"><div class="win-bar"><b>Jobs</b><span>Google Sheets</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Status</td><td class="ra">Jobs</td></tr><tr><td>open</td><td class="ra">18</td></tr></table></div></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span><span>Always current</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>Numbers</b><span>Dashboard</span></div><div class="kpi3"><div>Open jobs<b>18</b></div><div>Invoiced, Nov<b>$48,210</b></div><div>Over 60 days<b class="is-flag">$4,210</b></div></div><svg class="trend" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="g" d="M0 30H300M0 60H300M0 90H300"/><path class="a" d="M0 92L37 84 75 88 112 70 150 74 187 58 225 62 262 44 300 38V120H0Z"/><path class="l" d="M0 92L37 84 75 88 112 70 150 74 187 58 225 62 262 44 300 38"/></svg><p class="app-foot pad"><span class="st-check" data-done="checked">Over 60 days: 1 to check</span></p></div><div class="ask"><p class="ask-q">Over 60 days jumped</p><p class="ask-d">$1,180 last week, $4,210 now. Three invoices crossed 60 days.</p><div class="ask-opts"><button type="button" data-note="Noted. It stays on the dashboard.">Looks right</button><button type="button" data-done="sent to the office" data-note="Sent to the office to check.">Check it</button></div><p class="ask-done" role="status">Noted.</p></div></div>
+            </div>
+            <div class="uc-pnl" id="p-month" role="tabpanel" aria-labelledby="t-month" hidden>
+              <div class="uc-src"><div class="stack"><div class="win"><div class="win-bar"><b>Profit and loss by job</b><span>QuickBooks</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Job</td><td class="ra">Income</td><td class="ra">Cost</td></tr><tr><td>2288</td><td class="ra">12,400</td><td class="ra">8,930</td></tr><tr><td>2291</td><td class="ra">9,860</td><td class="ra">7,020</td></tr><tr><td>2294</td><td class="ra">6,150</td><td class="ra">5,880</td></tr></table></div></div><div class="win"><div class="win-bar"><b>Hours</b><span>Google Sheets</span></div><div class="win-scroll"><table class="sheet"><tr class="hd"><td>Job</td><td class="ra">Hours</td></tr><tr><td>2288</td><td class="ra">112</td></tr><tr><td>2291</td><td class="ra">96</td></tr></table></div></div></div></div>
+              <div class="uc-via"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span>1st of the month</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+              <div class="uc-dst"><div class="win"><div class="win-bar"><b>November</b><span>Excel</span></div><div class="win-scroll"><table class="sheet"><tr class="cl"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr class="hd"><td class="rn">1</td><td>job</td><td class="ra">income</td><td class="ra">cost</td><td class="ra">hours</td><td class="ra">margin</td></tr><tr class="new"><td class="rn">2</td><td>2288</td><td class="ra">12,400</td><td class="ra">8,930</td><td class="ra">112</td><td class="ra">28%</td></tr><tr class="new"><td class="rn">3</td><td>2291</td><td class="ra">9,860</td><td class="ra">7,020</td><td class="ra">96</td><td class="ra">29%</td></tr><tr class="new"><td class="rn">4</td><td>2294</td><td class="ra">6,150</td><td class="ra">5,880</td><td class="ra is-flag">none?</td><td class="ra">4%</td></tr><tr class="new"><td class="rn">5</td><td><b style="font-weight:600">total</b></td><td class="ra">28,410</td><td class="ra">21,830</td><td class="ra">208</td><td class="ra">23%</td></tr><tr class="blank"><td class="rn">6</td><td></td><td></td><td></td><td></td><td></td></tr></table></div><p class="app-foot pad"><span class="st-check" data-done="Ready for Dec 1">1 to check before Dec 1</span></p></div><div class="ask"><p class="ask-q">Job 2294 has no hours</p><p class="ask-d">Nothing logged in November, so the margin is off.</p><div class="ask-opts"><button type="button" data-set="none">Leave blank</button><button type="button" data-set="asked" data-done="waiting on hours" data-note="The crew lead gets a note.">Ask the crew lead</button></div><p class="ask-done" role="status">Done. The sheet is ready.</p></div></div>
+            </div>
+          </div>
+        </div>
         <!-- ===== /EDIT ===== -->
       </div>
     </div>
   </header>
 
-  <section class="sec" id="what">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 01 (what it covers: cards + tool tags) ===== -->
-      <div class="rail reveal"><div class="num">/ 01</div><h2 class="display">What it <em>builds</em></h2><span class="label">Reports and dashboards</span></div>
-      <div class="sec-body">
-        <p class="big reveal">If someone exports, copies and pastes to make the same report every week, that report can <span class="serif-i">build itself.</span></p>
-        <div class="reads"><div class="card reveal"><span class="label">Weekly</span><h3>The Monday summary</h3><p>Last week's numbers, compared to the week before, in your inbox.</p></div><div class="card reveal"><span class="label">Live</span><h3>A dashboard you can open anytime</h3><p>One screen with the numbers you check most, always current.</p></div><div class="card reveal"><span class="label">Monthly</span><h3>End-of-month sheets</h3><p>The recurring spreadsheet, filled in and formatted for you.</p></div><div class="card reveal"><span class="label">Alerts</span><h3>Heads-ups when something is off</h3><p>A note when a number moves more than it should.</p></div><div class="card reveal"><span class="label">Teams</span><h3>The right view for each person</h3><p>The office, the crew lead and the owner each see what they need.</p></div>
-          <a href="#audit" class="card svc ex reveal" style="min-height:0"><span class="label">Something else?</span><h3 style="font-size:1.6rem">Bring it to the audit.</h3><p>I'll tell you on the call if it's worth automating <span aria-hidden="true">→</span></p></a>
-        </div>
-        <div class="tools reveal"><span class="label">Built from what you already have</span><div class="tags" style="margin-top:.85rem"><span class="tag">quickbooks online</span><span class="tag">quickbooks desktop</span><span class="tag">google sheets</span><span class="tag">excel</span><span class="tag">your crm</span><span class="tag">looker studio</span><span class="tag">email</span><span class="tag">postgres</span></div></div>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 02 (how it works, 4 steps) ===== -->
-      <div class="rail reveal"><div class="num">/ 02</div><h2 class="display">How it <em>works</em></h2><span class="label">Same numbers, no busywork</span></div>
-      <div class="sec-body"><div class="flow"><div class="card reveal"><div class="n">1</div><h3>Show me the report</h3><p>The one you rebuild today, and where each number comes from.</p></div><div class="card reveal"><div class="n">2</div><h3>Connect the sources</h3><p>Read-only where possible, straight from your own tools.</p></div><div class="card reveal"><div class="n">3</div><h3>Build it once</h3><p>Same layout you know, or a cleaner one if you want it.</p></div><div class="card reveal"><div class="n">4</div><h3>It runs on schedule</h3><p>Weekly, daily or live. Odd numbers are flagged, not hidden.</p></div></div></div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="example">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 03 (one worked example, made-up names and numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 03</div><h2 class="display">One <em>report</em></h2><span class="label">Made-up names and numbers</span></div>
-      <div class="sec-body">
-        <div class="fig-grid">
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label">Before</div><div class="display">Friday afternoon</div></div><div class="count">5<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>step</th><th class="r">who</th></tr></thead>
-              <tbody>
-                <tr><td>export from QuickBooks</td><td class="r hand">by hand</td></tr>
-                <tr><td>copy the jobs sheet</td><td class="r hand">by hand</td></tr>
-                <tr><td>paste into the template</td><td class="r hand">by hand</td></tr>
-                <tr><td>fix the formulas</td><td class="r hand">by hand</td></tr>
-                <tr><td>email it around</td><td class="r hand">by hand</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label flame">After</div><div class="display">Monday, 7:00 am</div></div><div class="count">0<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>step</th><th class="r">who</th></tr></thead>
-              <tbody>
-                <tr><td>pull from QuickBooks + sheets</td><td class="r auto">automatic</td></tr>
-                <tr><td>total and compare to last week</td><td class="r auto">automatic</td></tr>
-                <tr><td>update the dashboard</td><td class="r auto">automatic</td></tr>
-                <tr><td>email the summary</td><td class="r auto">automatic</td></tr>
-                <tr><td>flag anything odd</td><td class="r auto">automatic</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p class="figcap reveal"><b>Fig. 1</b>The same weekly report. Nobody opens a spreadsheet, and when a number looks off, it's flagged instead of buried.</p>
-      </div>
-      <!-- ===== /EDIT ===== -->
-    </div>
-  </section>
-
-  <section class="sec" id="proof">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 04 (proof; keep it to real work only, no testimonials or invented numbers) ===== -->
-      <div class="rail reveal"><div class="num">/ 04</div><h2 class="display">Who <em>builds it</em></h2><span class="label">Independent developer</span></div>
-      <div class="sec-body">
-        <p class="big reveal">I've built reporting into the business software a working company runs on every day: <span class="flame">5,600+</span> of my commits, still in daily use.</p>
-        <div class="author reveal">
-          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" />
-          <div><div class="display" style="font-size:1.8rem">Andrija Kolenda</div><div class="label" style="margin-top:.35rem">No team, no account manager. You deal with me directly.</div></div>
-        </div>
+  <section class="sec how-sec" id="how">
+    <div class="wrap">
+      <!-- ===== EDIT: how it works, four drawn steps (one caption each) ===== -->
+      <div class="how4">
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="mw wide"><b>Weekly_FINAL_v3.xlsx</b><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></div><span class="sticky">Paste QuickBooks first, then fix the totals</span></div><figcaption><b>1</b>Show me the report you rebuild today.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="hub rev"><span class="hub-c">Report</span><svg class="hub-l" viewBox="0 0 56 120" aria-hidden="true"><path d="M0 60C28 60 28 13 56 13M0 60h56M0 60c28 0 28 47 56 47"/></svg><div class="hub-r"><span>QuickBooks</span><span>Google Sheets</span><span>Your CRM</span></div></div></div><figcaption><b>2</b>Your tools are connected, read-only where possible.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="mw wide"><b>This week</b><div class="bars"><div><span style="height:58%"></span><em>Oct 26</em></div><div><span style="height:64%"></span><em>Nov 2</em></div><div><span style="height:55%"></span><em>Nov 9</em></div><div class="now"><span style="height:78%"></span><em>Nov 16</em></div></div></div></div><figcaption><b>3</b>It's built once, in the layout you know.</figcaption></figure>
+        <figure class="reveal"><div class="ill" aria-hidden="true"><div class="sched"><span class="tag-s">Mon 7:00 am</span><span class="ar"></span><div class="mw"><b>Weekly numbers</b><span class="hit">Sent to 3 people</span></div><span class="tag-s flag">1 number flagged</span></div></div><figcaption><b>4</b>It runs on schedule. Odd numbers are flagged, not hidden.</figcaption></figure>
       </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="faq">
-    <div class="wrap sec-grid">
-      <!-- ===== EDIT: section 05 (questions; one <details> per question) ===== -->
-      <div class="rail reveal"><div class="num">/ 05</div><h2 class="display">Fair <em>questions</em></h2></div>
-      <div class="sec-body"><div class="faq reveal"><details><summary>Can it keep the layout we already use? <span class="pm">+</span></summary><p>Yes. If your team is used to a report, it can look the same, just without the busywork.</p></details><details><summary>Where do the numbers come from? <span class="pm">+</span></summary><p>Straight from your own tools, read-only where possible. Nothing is typed in.</p></details><details><summary>Do I need new software? <span class="pm">+</span></summary><p>No. It usually lands in email, Google Sheets or a simple dashboard.</p></details><details><summary>What if a number looks wrong? <span class="pm">+</span></summary><p>It's flagged so a person can check, instead of buried in a total.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div></div>
+    <div class="wrap">
+      <!-- ===== EDIT: who builds it (real work only, no testimonials or invented numbers) + questions (one <details> each) ===== -->
+      <div class="duo">
+        <div class="me reveal">
+          <img src="/assets/headshot.jpg" alt="Andrija Kolenda" width="400" height="400" loading="lazy" decoding="async" />
+          <p class="me-n">Andrija Kolenda</p>
+          <p class="me-r">Independent developer, Calgary</p>
+          <p class="me-p">I've built reporting into the business software a working company runs on every day: <b>5,600+</b> of my commits, still in daily use.</p>
+          <p class="me-s">No team, no account manager. You deal with me directly.</p>
+        </div>
+        <div class="faq reveal"><details open><summary>Can it keep the layout we already use? <span class="pm">+</span></summary><p>Yes. If your team is used to a report, it can look the same, just without the busywork.</p></details><details><summary>Where do the numbers come from? <span class="pm">+</span></summary><p>Straight from your own tools, read-only where possible. Nothing is typed in.</p></details><details><summary>Do I need new software? <span class="pm">+</span></summary><p>No. It usually lands in email, Google Sheets or a simple dashboard.</p></details><details><summary>What if a number looks wrong? <span class="pm">+</span></summary><p>It's flagged so a person can check, instead of buried in a total.</p></details><details><summary>What happens to my data? <span class="pm">+</span></summary><p>It stays in your accounts. Happy to sign your NDA.</p></details></div>
+      </div>
       <!-- ===== /EDIT ===== -->
     </div>
   </section>
 
   <section class="sec" id="audit">
-    <div class="wrap sec-grid">
-      <div class="rail reveal"><div class="num">/ 06</div><h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2><span class="label">Free / 30 minutes</span></div>
-      <div class="sec-body">
-        <!-- ===== EDIT: audit pitch line + form questions ===== -->
-        <p class="say reveal">Is there a report someone rebuilds <em>every single week</em>? <span class="flame">Let's look at it.</span></p>
-        <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
-        <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
-          <input type="hidden" name="usecase" value="reports" />
-          <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
-          <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
-          <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
-          <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
-            <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Where your numbers live</legend>
-            <div class="checks" style="clear:both"><label><input type="checkbox" name="sources" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="sources" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="sources" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="sources" value="CRM" /><span>CRM</span></label><label><input type="checkbox" name="sources" value="Other" /><span>Other</span></label></div>
-          </fieldset>
-          <label class="field full"><span class="label">Which report takes the longest to put together?</span><textarea name="task" rows="3" placeholder="Every Friday someone exports from QuickBooks and..."></textarea></label>
-          <div class="submit-row">
-            <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
-            <span class="label">Takes a minute / I reply myself</span>
+    <div class="wrap">
+      <div class="bk">
+        <div>
+          <h2 class="display reveal">Book the <em>audit<span class="flame">.</span></em></h2>
+          <!-- ===== EDIT: audit pitch line + form questions ===== -->
+          <p class="say reveal">Is there a report someone rebuilds <em>every single week</em>? <span class="flame">Let's look at it.</span></p>
+          <!-- TODO(FORM_ENDPOINT): set action to the real endpoint. Nothing is sent anywhere until this is set. -->
+          <form class="f reveal" id="audit-form" action="FORM_ENDPOINT" method="post" novalidate>
+            <input type="hidden" name="usecase" value="reports" />
+            <label class="field first"><span class="label">Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field first"><span class="label">Work email</span><input type="email" name="email" autocomplete="email" placeholder="jane@company.com" required /></label>
+            <label class="field"><span class="label">Company</span><input type="text" name="company" autocomplete="organization" placeholder="Company name" /></label>
+            <fieldset class="field" style="border-left:0;border-right:0;border-bottom:0">
+              <legend class="label" style="float:left;width:100%;margin-bottom:.35rem">Where your numbers live</legend>
+              <div class="checks" style="clear:both"><label><input type="checkbox" name="sources" value="QuickBooks" /><span>QuickBooks</span></label><label><input type="checkbox" name="sources" value="Sheets" /><span>Sheets</span></label><label><input type="checkbox" name="sources" value="Excel" /><span>Excel</span></label><label><input type="checkbox" name="sources" value="CRM" /><span>CRM</span></label><label><input type="checkbox" name="sources" value="Other" /><span>Other</span></label></div>
+            </fieldset>
+            <label class="field full"><span class="label">Which report takes the longest to put together?</span><textarea name="task" rows="3" placeholder="Every Friday someone exports from QuickBooks and..."></textarea></label>
+            <div class="submit-row">
+              <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <!-- ===== /EDIT ===== -->
+          <div class="booked" id="booked" aria-live="polite">
+            <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
+            <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
+            <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
           </div>
-        </form>
-        <!-- ===== /EDIT ===== -->
-        <div class="booked" id="booked" aria-live="polite">
-          <div class="display" style="font-size:2.2rem">Thanks. <em>Pick a time below.</em></div>
-          <!-- TODO(BOOKING_URL): embed the Cal.com / Calendly inline widget here -->
-          <p class="label" style="margin-top:1rem">Booking calendar goes here (BOOKING_URL)</p>
         </div>
-        <div style="margin-top:4.5rem" class="reveal"><span class="label">Other things I automate</span></div>
-        <div class="more"><a class="card reveal" href="/ocr/"><span class="label">No. 01 / Paperwork into data</span><h3>Paper becomes rows</h3><span class="go">andrija.ca/ocr →</span></a><a class="card reveal" href="/sync/"><span class="label">No. 02 / Integrations</span><h3>Glue between your tools</h3><span class="go">andrija.ca/sync →</span></a><a class="card reveal" href="/tools/"><span class="label">No. 04 / Internal tools</span><h3>Software shaped like your office</h3><span class="go">andrija.ca/tools →</span></a></div>
+        <!-- What happens next: three small drawn cards (decorative); the text under each is what screen readers get. -->
+        <ol class="next reveal" aria-label="What happens next">
+          <li><span class="nd" aria-hidden="true">1</span><div class="nx" aria-hidden="true"><div class="nx-k">Pick a time</div><div class="slots"><span>Tue 2:00</span><span class="on">Thu 10:00</span><span>Fri 11:30</span></div><div class="who"><img src="/assets/headshot.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /><span>30-minute call with Andrija</span></div></div><p>Free 30-minute audit. You keep the list either way.</p></li>
+          <li><span class="nd" aria-hidden="true">2</span><div class="nx" aria-hidden="true"><div class="nx-k">First project</div><div class="amt"><small>from </small>$1,500</div><div class="ql"><i></i><i style="width:82%"></i><i style="width:58%"></i></div><div class="qf"><span>Fixed price</span><span>Quoted up front</span></div></div><p>Fixed-price first project from $1,500, built in your accounts.</p></li>
+          <li><span class="nd" aria-hidden="true">3</span><div class="nx" aria-hidden="true"><div class="tgrow"><span>Monthly support</span><span class="tg"></span></div><div class="amt"><small>from </small>$300<small> a month</small></div></div><p>Optional monthly support from $300 a month. Cancel anytime.</p></li>
+        </ol>
       </div>
+      <!-- The other use-case pages, as picture tiles. -->
+      <div class="oth"><a class="ot reveal" href="/ocr/"><div class="ot-art"><img src="/assets/cases/uc-ocr.webp" alt="" width="640" height="602" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Paper becomes rows</b><span>/ocr <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/sync/"><div class="ot-art"><img src="/assets/cases/uc-sync.webp" alt="" width="640" height="488" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Your tools, in step</b><span>/sync <span aria-hidden="true">→</span></span></div></a><a class="ot reveal" href="/tools/"><div class="ot-art"><img src="/assets/cases/uc-tools.webp" alt="" width="640" height="261" loading="lazy" decoding="async" /></div><div class="ot-t"><b>Tools shaped like your office</b><span>/tools <span aria-hidden="true">→</span></span></div></a></div>
     </div>
   </section>
 </main>

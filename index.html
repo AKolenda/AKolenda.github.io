@@ -104,7 +104,6 @@
         <li><a class="link-x" href="#demos">Live demo</a></li>
         <li><a class="link-x" href="#proof">Work</a></li>
         <li><a class="link-x" href="#automate">What I automate</a></li>
-        <li><a class="link-x" href="#example">Example</a></li>
         <li><a class="link-x" href="#how">How it works</a></li>
         <li><a class="link-x" href="#faq">Questions</a></li>
       </ul>
@@ -126,7 +125,7 @@
           <div class="hero-ctas reveal">
             <!-- TODO(BOOKING_URL): point this at the booking page if you skip the form. For now it scrolls to the form. -->
             <a class="btn" href="#audit" data-cta="hero">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#example">See an example</a>
+            <a class="btn btn-ghost" href="#automate">See what I automate</a>
           </div>
           <p class="hero-note label reveal">Free. On a call. You keep the list either way.</p>
           <p class="status label">
@@ -254,89 +253,44 @@
       </div>
       <div class="uc-grid">
         <a href="/ocr/" class="uc-tile reveal">
-          <div class="uc-art"><img src="/assets/cases/uc-ocr.webp" alt="A bill of lading turned into rows in a Google Sheet (made-up example)" width="640" height="367" loading="lazy" decoding="async" /></div>
+          <div class="uc-art"><img src="/assets/cases/uc-ocr.webp" alt="A bill of lading, the paper that becomes rows in a Google Sheet (made-up example)" width="640" height="602" loading="lazy" decoding="async" /></div>
           <h3>Paper becomes rows</h3><span class="go">/ocr <span aria-hidden="true">→</span></span>
         </a>
         <a href="/sync/" class="uc-tile reveal">
-          <div class="uc-art"><img src="/assets/cases/uc-sync.webp" alt="One job entered once and synced to QuickBooks, Sheets and email (made-up example)" width="640" height="489" loading="lazy" decoding="async" /></div>
+          <div class="uc-art"><img src="/assets/cases/uc-sync.webp" alt="A won deal that became a QuickBooks estimate on its own (made-up example)" width="640" height="488" loading="lazy" decoding="async" /></div>
           <h3>Your tools, in step</h3><span class="go">/sync <span aria-hidden="true">→</span></span>
         </a>
         <a href="/reports/" class="uc-tile reveal">
-          <div class="uc-art"><img src="/assets/cases/uc-reports.webp" alt="A weekly numbers email with a chart, sent automatically (made-up example)" width="640" height="470" loading="lazy" decoding="async" /></div>
+          <div class="uc-art"><img src="/assets/cases/uc-reports.webp" alt="A weekly numbers email with a chart, sent automatically (made-up example)" width="640" height="521" loading="lazy" decoding="async" /></div>
           <h3>Reports that build themselves</h3><span class="go">/reports <span aria-hidden="true">→</span></span>
         </a>
         <a href="/tools/" class="uc-tile reveal">
-          <div class="uc-art"><img src="/assets/cases/uc-tools.webp" alt="A small internal orders tool (made-up example)" width="640" height="320" loading="lazy" decoding="async" /></div>
+          <div class="uc-art"><img src="/assets/cases/uc-tools.webp" alt="A small internal orders tool (made-up example)" width="640" height="261" loading="lazy" decoding="async" /></div>
           <h3>Tools shaped like your office</h3><span class="go">/tools <span aria-hidden="true">→</span></span>
         </a>
       </div>
-      <div class="tools reveal">
-        <div class="tags">
-          <span class="tag">quickbooks online</span><span class="tag">quickbooks desktop</span><span class="tag">google sheets</span><span class="tag">excel</span><span class="tag">your crm</span><span class="tag">gmail · outlook</span><span class="tag">web forms</span><span class="tag">erpnext</span><span class="tag">postgres</span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 03 EXAMPLE -->
-  <!-- ===== EDIT: section 03 (example, made-up names and numbers) ===== -->
-  <section class="sec" id="example">
-    <div class="wrap">
-      <div class="hd reveal">
-        <span class="eyebrow">One example · made-up numbers</span>
-        <h2 class="display">Typed four times. <em>Now typed once.</em></h2>
-      </div>
-      <div class="sec-body">
-        <div class="fig-grid">
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label">Before</div><div class="display">Typed by hand</div></div><div class="count">4<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>where</th><th>load</th><th class="hide-s">date</th><th class="r">wt_lb</th></tr></thead>
-              <tbody>
-                <tr><td>paper ticket</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-                <tr><td>email to dispatch</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-                <tr><td>load sheet</td><td>41126</td><td class="hide-s">11/18/26</td><td class="r bad">12,040</td></tr>
-                <tr><td>quickbooks invoice</td><td class="bad">41162</td><td class="hide-s">11/18/26</td><td class="r">12,400</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card pane reveal">
-            <div class="pane-h"><div><div class="label flame">After</div><div class="display">Entered once</div></div><div class="count">1<span class="flame">×</span></div></div>
-            <table class="t">
-              <thead><tr><th>where</th><th>load</th><th class="hide-s">wt_lb</th><th class="r">entry</th></tr></thead>
-              <tbody>
-                <tr><td>load sheet</td><td>41126</td><td class="hide-s">12,400</td><td class="r hand">by hand</td></tr>
-                <tr><td>quickbooks invoice</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-                <tr><td>dispatch email</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-                <tr><td>weekly report</td><td>41126</td><td class="hide-s">12,400</td><td class="r auto">automatic</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <a class="card pointer reveal" href="/ocr/"><span class="label">Paperwork into data</span><span class="serif-big">Drivers bring in paper? <em>See a photo become rows</em> <span class="flame">→</span></span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 HOW -->
-  <!-- ===== EDIT: section 04 (how it works + price line) ===== -->
+  <!-- 03 HOW -->
+  <!-- ===== EDIT: section 03 (how it works: three drawn steps, prices in the line under each) ===== -->
   <section class="sec" id="how">
     <div class="wrap">
       <div class="hd reveal">
         <span class="eyebrow">How it works</span>
         <h2 class="display">Three steps. <em>Stop after any.</em></h2>
       </div>
-      <ol class="how3">
-        <li class="reveal"><span class="n">01</span><h3>Free 30-minute audit</h3><p>You keep the list either way.</p></li>
-        <li class="reveal"><span class="n">02</span><h3>Fixed-price first project</h3><p>Quoted up front, in your accounts.</p></li>
-        <li class="reveal"><span class="n">03</span><h3>Optional monthly support</h3><p>Cancel anytime.</p></li>
+      <!-- Three drawn steps (decorative pictures; the heading and line under each carry the words). -->
+      <ol class="steps3">
+        <li class="reveal"><div class="ill" aria-hidden="true"><div class="nx"><div class="nx-k">Pick a time</div><div class="slots"><span>Tue 2:00</span><span class="on">Thu 10:00</span><span>Fri 11:30</span></div><div class="who"><img src="/assets/headshot.jpg" alt="" width="400" height="400" loading="lazy" decoding="async" /><span>30-minute call with Andrija</span></div></div></div><h3><b>1</b>Free 30-minute audit</h3><p>You keep the list either way.</p></li>
+        <li class="reveal"><div class="ill" aria-hidden="true"><div class="nx"><div class="nx-k">First project</div><div class="amt"><small>from </small>$1,500</div><div class="ql"><i></i><i style="width:82%"></i><i style="width:58%"></i></div><div class="qf"><span>Fixed price</span><span>Quoted up front</span></div></div></div><h3><b>2</b>Fixed-price first project</h3><p>From $1,500, quoted up front, in your accounts.</p></li>
+        <li class="reveal"><div class="ill" aria-hidden="true"><div class="nx"><div class="tgrow"><span>Monthly support</span><span class="tg"></span></div><div class="amt"><small>from </small>$300<small> a month</small></div></div></div><h3><b>3</b>Optional monthly support</h3><p>From $300 a month. Cancel anytime.</p></li>
       </ol>
-      <p class="price label reveal">Projects from $1,500 · support from $300 a month</p>
     </div>
   </section>
 
-  <!-- 05 FAQ -->
-  <!-- ===== EDIT: section 05 (questions) ===== -->
+  <!-- 04 FAQ -->
+  <!-- ===== EDIT: section 04 (questions) ===== -->
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="hd reveal">
@@ -356,12 +310,11 @@
     </div>
   </section>
 
-  <!-- 06 AUDIT -->
-  <!-- ===== EDIT: section 06 (audit pitch + form) ===== -->
+  <!-- 05 AUDIT -->
+  <!-- ===== EDIT: section 05 (audit pitch + form) ===== -->
   <section class="sec" id="audit">
     <div class="wrap">
       <div class="hd reveal">
-        <span class="eyebrow">Free · 30 minutes</span>
         <h2 class="display">Book the <em>audit<span class="flame">.</span></em></h2>
       </div>
       <div class="sec-body">
@@ -386,7 +339,6 @@
           <label class="field full"><span class="label">The most annoying manual task in your week</span><textarea name="task" rows="3" placeholder="Every Friday someone copies..."></textarea></label>
           <div class="submit-row">
             <button class="btn" type="submit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></button>
-            <span class="label">Takes a minute / I reply myself</span>
           </div>
         </form>
 

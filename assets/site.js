@@ -1,4 +1,4 @@
-/* Shared behaviour: header surface on scroll, scroll reveal, CTA tracking, screenshot lightbox, audit form. The hero aurora lives in /assets/aurora.js. */
+/* Shared behaviour: header surface on scroll, scroll reveal, CTA tracking, home live demos, use-case demo tabs and "check this" cards, screenshot lightbox, audit form. The hero aurora lives in /assets/aurora.js. */
   // header: transparent over the hero, opaque white once the page scrolls
   (function () {
     var nav = document.querySelector(".nav");
@@ -62,6 +62,56 @@
       });
     });
   })();
+
+  // use-case pages: the demo under the headline. Tabs switch panels; a tab with data-box also ticks that box in the
+  // audit form (and unticks the one it ticked before, unless the visitor has touched it since).
+  (function () {
+    var stage = document.querySelector("[data-uc-stage]");
+    if (!stage) return;
+    var tabs = [].slice.call(stage.querySelectorAll('[role="tab"]'));
+    var form = document.getElementById("audit-form");
+    var auto = null;
+    if (form) form.addEventListener("change", function (e) { if (e.target === auto) auto = null; });
+    function tick(box) {
+      if (!form) return;
+      if (auto) { auto.checked = false; auto = null; }
+      if (!box) return;
+      var c = form.querySelector('input[type="checkbox"][value="' + box + '"]');
+      if (c && !c.checked) { c.checked = true; auto = c; }
+    }
+    function pick(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      tick(tab.dataset.box);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { if (t.getAttribute("aria-selected") === "true") tick(t.dataset.box); else pick(t); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        pick(n); n.focus();
+      });
+    });
+  })();
+
+  // "check this one" cards: a button settles the flagged value (.is-flag) and the status (.st-check) in its panel.
+  // data-set = new value, data-done = new status (else the status's own data-done, else "ok"), data-note = what the card says after.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".ask-opts button");
+    if (!b) return;
+    var card = b.closest(".ask"), scope = card.closest(".uc-pnl") || card.parentNode;
+    [].forEach.call(scope.querySelectorAll(".is-flag"), function (c) { if (b.dataset.set) c.textContent = b.dataset.set; c.classList.remove("is-flag"); });
+    [].forEach.call(scope.querySelectorAll(".st-check"), function (c) { c.textContent = b.dataset.done || c.dataset.done || "ok"; c.classList.remove("st-check"); c.classList.add("st-ok"); });
+    var done = card.querySelector(".ask-done");
+    if (done && b.dataset.note) done.textContent = b.dataset.note;
+    card.classList.add("is-done");
+  });
 
   // lightbox: one shared native <dialog>. Two kinds of opener:
   //  - button.shot (screenshot tiles): larger image, caption and the hidden .shot-desc text
