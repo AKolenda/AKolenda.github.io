@@ -1,0 +1,65 @@
+---
+// Before and after, on top of each other, with a handle to drag between them.
+//   import before from './old.png';  import after from './new.png';
+//   <Compare before={before} after={after} caption="The jobs board before and after the redesign" />
+// Both pictures should be the same size. Works with a mouse, a finger or the arrow keys.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  beforeLabel?: string;
+  afterLabel?: string;
+  alt?: string;
+  start?: number; // where the handle starts, 0-100 (default 50)
+  size?: 'text' | 'wide' | 'xl' | 'full';
+  caption?: string;
+}
+const { before, after, beforeLabel = 'Before', afterLabel = 'After', alt = '', start = 50, size = 'wide', caption } = Astro.props;
+const widths = [640, 1120, 1680, 2240].filter((w) => w <= after.width);
+---
+<figure class:list={['cmp', `w-${size}`]}>
+  <div class="cmp-box" style={`--pos:${start}%`} data-cmp>
+    <Image src={after} alt={alt ? `${alt} (${afterLabel})` : ''} widths={widths} sizes="(min-width: 1184px) 1120px, 100vw" class="cmp-img" />
+    <div class="cmp-before"><Image src={before} alt={alt ? `${alt} (${beforeLabel})` : ''} widths={widths} sizes="(min-width: 1184px) 1120px, 100vw" class="cmp-img" /></div>
+    <span class="cmp-tag cmp-tag-l" aria-hidden="true">{beforeLabel}</span>
+    <span class="cmp-tag cmp-tag-r" aria-hidden="true">{afterLabel}</span>
+    <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 20 20"><path d="M7.5 5 2.5 10l5 5M12.5 5l5 5-5 5" /></svg></span></span>
+    <input class="cmp-range" type="range" min="0" max="100" step="0.5" value={start} aria-label={`Drag to compare ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()}`} />
+  </div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cmp]').forEach((box) => {
+    const range = box.querySelector<HTMLInputElement>('.cmp-range')!;
+    const set = () => box.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', set);
+    set();
+  });
+</script>
+
+<style>
+  .cmp { margin: 1.6em 0 2.6em; }
+  .cmp-box { position: relative; overflow: hidden; border-radius: var(--r-card); box-shadow: var(--shadow-card); background: var(--paper); touch-action: pan-y; user-select: none; }
+  .cmp-box :global(.cmp-img) { width: 100%; display: block; }
+  .cmp-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .cmp-before :global(.cmp-img) { height: 100%; object-fit: cover; }
+  .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 0 18px rgba(0, 0, 0, .25); pointer-events: none; }
+  .cmp-knob {
+    position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 6px 18px rgba(0, 0, 0, .25);
+  }
+  .cmp-knob svg { width: 18px; height: 18px; fill: none; stroke: #20232a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cmp-tag {
+    position: absolute; top: 14px; font: 500 12px/1 var(--sans); letter-spacing: .01em; color: #fff; padding: 7px 9px; border-radius: 8px;
+    background: rgba(20, 21, 24, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none;
+  }
+  .cmp-tag-l { left: 14px; }
+  .cmp-tag-r { right: 14px; }
+  .cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+  .cmp-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; }
+  .cmp-range::-moz-range-thumb { width: 44px; height: 100vh; border: 0; }
+  .cmp-box:has(.cmp-range:focus-visible) .cmp-knob { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>

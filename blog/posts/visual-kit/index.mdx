@@ -1,0 +1,169 @@
+---
+title: Visual kit
+description: Every building block a post can use, each with the lines that make it. A draft, so it only shows up in npm run dev.
+date: 2026-12-18
+cover: graphite
+draft: true
+---
+
+import light from '../open-source/openxplorer-light.png';
+import dark from '../open-source/openxplorer-dark.png';
+import clip from './type-once.mp4';
+import clipPoster from './type-once-poster.jpg';
+
+This post is a cheat sheet. It's a draft, so it only appears while `npm run dev` is running and never on andrija.ca. Copy any block below into a post. Pictures go in the post's folder, next to its `index.mdx`.
+
+## Text
+
+Plain Markdown. **Bold**, *italic*, [links](/), `inline code`, lists and quotes. Headings made with `##` get a link you can share (hover one).
+
+> A quote looks like this.
+
+---
+
+## A picture
+
+A picture on its own line becomes a card a little wider than the text.
+
+```mdx
+![What the picture shows](./screenshot.png)
+```
+
+![OpenXplorer in light mode](../open-source/openxplorer-light.png)
+
+## Figure: size and caption
+
+`size` is `text`, `wide` (default), `xl` or `full`.
+
+```mdx
+<Figure size="xl" caption="Says what to look at">
+![What the picture shows](./screenshot.png)
+</Figure>
+```
+
+<Figure size="xl" caption="A Figure at size xl">
+![Win RDP's list of saved computers](../open-source/winrdp-launcher.png)
+</Figure>
+
+## Stage: a screenshot over scenery
+
+`bg` is `aurora`, `dusk`, `storm`, `graphite`, `mist`, or your own photo (`bg={photo}` after `import photo from './photo.jpg'`). Add `bleed` for a tall screenshot that runs off the bottom, and `window` to draw a title bar on a screenshot that has none.
+
+```mdx
+<Stage bg="dusk" caption="A Windows session over UDP v2">
+![A Windows session](./session.png)
+</Stage>
+```
+
+<Stage bg="aurora" caption="aurora, the colours of the homepage">
+![OpenXplorer](../open-source/openxplorer-light.png)
+</Stage>
+
+<Stage bg="mist" bleed caption="mist, with bleed">
+![OpenXplorer in dark mode](../open-source/openxplorer-dark.png)
+</Stage>
+
+## Row: pictures side by side
+
+One picture per line. `tone` puts each one on a tile (`mist`, `dark` or `aurora`), `ratio` makes the tiles one shape, and `cols` sets the columns.
+
+```mdx
+<Row tone="dark" ratio="9/16" cols={4} caption="Four phone screens">
+![Timer](./track.png)
+![History](./history.png)
+![Calendar](./calendar.png)
+![Reports](./reports.png)
+</Row>
+```
+
+<Row caption="No tone: each picture is its own card">
+![Previous Versions](../open-source/openxplorer-previous-versions-dialog.png)
+![Split panes](../open-source/openxplorer-split-view-detail.png)
+</Row>
+
+<Row tone="aurora" ratio="1/1" cols={3} caption="aurora tone, square tiles">
+![Timer](../open-source/solidverdant-track.png)
+![History](../open-source/solidverdant-history.png)
+![Reports](../open-source/solidverdant-statistics.png)
+</Row>
+
+## Compare: before and after
+
+Import both pictures at the top of the post (they should be the same size), then drag the handle.
+
+```mdx
+import before from './before.png';
+import after from './after.png';
+
+<Compare before={before} after={after} beforeLabel="Before" afterLabel="After" caption="..." />
+```
+
+<Compare before={light} after={dark} beforeLabel="Light" afterLabel="Dark" alt="OpenXplorer" caption="Works with a mouse, a finger or the arrow keys" />
+
+## Video
+
+Export an `.mp4` (a screen recording works), put it next to the post and import it. It plays muted on a loop while it's on screen, and has a pause button.
+
+```mdx
+import clip from './clip.mp4';
+import poster from './clip-poster.jpg';
+
+<Video src={clip} poster={poster} label="What happens in the clip" caption="..." />
+```
+
+<Stage bg="storm" pad={5} caption="A Video inside a Stage">
+<Video src={clip} poster={clipPoster} label="Typing an order once and watching it reach a sheet, QuickBooks and an email" />
+</Stage>
+
+## Browser: a page in a window
+
+A screenshot in browser chrome, or a live page with `src`.
+
+```mdx
+<Browser url="andrija.ca/demo/vivian" src="/demo/vivian/" height={600} caption="The live CRM demo. Click around." />
+```
+
+<Browser url="andrija.ca/demo/vivian" src="/demo/vivian/" height={600} caption="A live page in a Browser frame" />
+
+## Interactive demos
+
+Anything you can build for the web can go in a post. Demos live in `blog/src/demos`. Add a new one to `blog/src/lib/mdx-components.ts`, then use it like any other block. This one is `TypeOnce`:
+
+```mdx
+<Stage bg="aurora">
+<TypeOnce />
+</Stage>
+```
+
+<Stage bg="aurora" caption="Change the order and press Save once">
+<TypeOnce />
+</Stage>
+
+## Note
+
+```mdx
+<Note label="Heads up">This needs QuickBooks Online, not Desktop.</Note>
+```
+
+<Note label="Heads up">This needs QuickBooks Online, not Desktop.</Note>
+
+## Code
+
+Fenced code blocks get colours automatically. Name the language after the backticks.
+
+```ts
+// Runs every Friday at 4pm
+export async function weeklyNumbers(sheet: Sheet) {
+  const rows = await sheet.read('Orders!A2:F');
+  const total = rows.reduce((sum, r) => sum + Number(r[5]), 0);
+  return send({ to: 'office@example.com', subject: `This week: $${total}` });
+}
+```
+
+## Tables
+
+| Block | What it's for |
+| --- | --- |
+| `Figure` | One picture with a caption |
+| `Stage` | A screenshot over scenery |
+| `Row` | Pictures side by side |

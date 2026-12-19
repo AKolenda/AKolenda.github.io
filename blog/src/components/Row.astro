@@ -1,0 +1,70 @@
+---
+// Several pictures side by side (a grid of up to 3 columns). Put one markdown image per line inside.
+//   <Row tone="dark" caption="Every action has a shortcut">
+//   ![Command menu](./cmdk.png)
+//   ![Status picker](./status.png)
+//   ![Shortcuts](./shortcuts.png)
+//   </Row>
+// size:  "wide" | "xl" (default) | "full"
+// cols:  1-4 (default: one per picture, up to 3; four pictures make 2 x 2)
+// tone:  "none" (default: each picture is its own card) | "mist" | "dark" | "aurora" (each picture sits on a tile)
+// ratio: tile shape, e.g. "1/1" or "4/3" (default: the pictures' own shape)
+// fit:   "contain" (default) | "cover" (fill the tile, cropping the picture)
+import { unwrapMedia, countMedia, wrapPictures } from '../lib/slot';
+
+interface Props {
+  size?: 'wide' | 'xl' | 'full';
+  cols?: number;
+  tone?: 'none' | 'mist' | 'dark' | 'aurora';
+  ratio?: string;
+  fit?: 'contain' | 'cover';
+  caption?: string;
+}
+const { size = 'xl', cols, tone = 'none', ratio, fit = 'contain', caption } = Astro.props;
+const raw = unwrapMedia(await Astro.slots.render('default'));
+const count = countMedia(raw);
+const columns = cols ?? (count === 4 ? 2 : Math.min(3, Math.max(1, count)));
+const html = wrapPictures(raw, 'row-item');
+---
+<figure class:list={['row', `w-${size}`, `tone-${tone}`, `fit-${fit}`, { ratio: !!ratio }]} data-cols={columns} data-even={count % 2 === 0 ? '' : undefined}>
+  <div class="row-grid" style={`--cols:${columns};${ratio ? `--ratio:${ratio};` : ''}`}><Fragment set:html={html} /></div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .row { margin: 1.6em 0 2.6em; }
+  .row-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); align-items: start; }
+  @media (max-width: 640px) {
+    .row[data-cols='3'][data-even] .row-grid, .row[data-cols='4'] .row-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row[data-cols='2']:not(.ratio) .row-grid, .row[data-cols='3']:not([data-even]) .row-grid { grid-template-columns: 1fr; }
+  }
+  .row-grid > :global(*) { min-width: 0; margin: 0; }
+  .row-grid :global(img) { width: 100%; }
+
+  /* no tone: every picture is a card */
+  .tone-none .row-grid > :global(.row-item) :global(img), .tone-none .row-grid > :global(.vid) :global(video) {
+    border-radius: clamp(12px, 1.4vw, 16px); box-shadow: var(--shadow-card); background: var(--paper);
+  }
+  /* tones: every picture sits on a tile */
+  :is(.tone-mist, .tone-dark, .tone-aurora) .row-grid > :global(*) {
+    position: relative; overflow: hidden; border-radius: clamp(14px, 1.6vw, 20px); box-shadow: var(--shadow-card);
+    padding: clamp(14px, 2.4vw, 28px); display: flex; align-items: center; justify-content: center;
+  }
+  .tone-mist .row-grid > :global(*) { background: linear-gradient(180deg, #f1f2f4, #e8e9ec); }
+  .tone-dark .row-grid > :global(*) { background: radial-gradient(90% 80% at 30% 0%, #26272b 0%, #121315 70%); }
+  .tone-aurora .row-grid > :global(*) {
+    background:
+      radial-gradient(60% 70% at 0% 100%, rgba(252, 206, 132, .9) 0%, rgba(252, 206, 132, 0) 70%),
+      radial-gradient(70% 80% at 100% 60%, #8db3f7 0%, rgba(141, 179, 247, 0) 72%),
+      linear-gradient(180deg, #dce8fd, #e8effe);
+  }
+  :is(.tone-mist, .tone-dark, .tone-aurora) .row-grid :global(img) {
+    border-radius: clamp(6px, .8vw, 10px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 18px 36px -18px rgba(0, 0, 0, .45);
+    max-height: 100%; width: auto; max-width: 100%;
+  }
+  .ratio .row-grid > :global(*) { aspect-ratio: var(--ratio); }
+  .ratio.tone-none .row-grid > :global(*) { border-radius: clamp(12px, 1.4vw, 16px); overflow: hidden; box-shadow: var(--shadow-card); }
+  .ratio .row-grid :global(img) { height: 100%; object-fit: contain; }
+  .ratio.fit-cover .row-grid :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .ratio.tone-none .row-grid :global(img) { border-radius: 0; box-shadow: none; }
+</style>

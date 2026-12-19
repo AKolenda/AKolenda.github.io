@@ -1,0 +1,62 @@
+---
+// A screenshot (or video, or live demo) floating over scenery, the way product shots look on performance.dev.
+//   <Stage bg="storm" caption="The whole app is cached after the first load">
+//   ![Issue list](./issues.png)
+//   </Stage>
+// bg:     "aurora" (default) | "dusk" | "storm" | "graphite" | "mist" | an imported photo
+// size:   "wide" | "xl" (default) | "full"
+// pad:    space around the shot, in % of the width (default 6)
+// bleed:  true = the shot runs off the bottom edge (good for tall screenshots)
+// window: true = draw a plain window title bar above a screenshot that has none
+import Backdrop, { type BackdropName } from './Backdrop.astro';
+import type { ImageMetadata } from 'astro';
+import { unwrapMedia } from '../lib/slot';
+
+interface Props {
+  bg?: BackdropName | ImageMetadata;
+  size?: 'wide' | 'xl' | 'full';
+  caption?: string;
+  pad?: number;
+  bleed?: boolean;
+  window?: boolean;
+  ratio?: string; // e.g. "16/10" to fix the box shape; with bleed the default is 16/9
+}
+const { bg = 'aurora', size = 'xl', caption, pad = 6, bleed = false, window: win = false, ratio } = Astro.props;
+const html = unwrapMedia(await Astro.slots.render('default'));
+const boxRatio = ratio ?? (bleed ? '16/9' : undefined);
+---
+<figure class:list={['stage', `w-${size}`, { bleed }]}>
+  <div class="stage-box" style={`--pad:${pad}%;${boxRatio ? `aspect-ratio:${boxRatio};` : ''}`}>
+    <Backdrop bg={bg} />
+    <div class="stage-in">
+      {win ? (
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div><Fragment set:html={html} /></div>
+      ) : (
+        <Fragment set:html={html} />
+      )}
+    </div>
+  </div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .stage { margin: 1.6em 0 2.6em; }
+  .stage-box { position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(14px, 2vw, 24px); box-shadow: var(--shadow-card); }
+  .w-full .stage-box { border-radius: 0; }
+  .stage-in {
+    position: relative; z-index: 1; height: 100%;
+    padding: var(--pad); display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .bleed .stage-in { padding-bottom: 0; justify-content: flex-start; }
+  .stage-in > :global(img), .stage-in > :global(picture), .stage-in > :global(video), .stage-in > :global(.vid), .win {
+    width: 100%; border-radius: clamp(8px, 1.1vw, 13px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .12), 0 40px 80px -28px rgba(0, 0, 0, .55);
+  }
+  .stage-in > :global(picture img) { border-radius: inherit; }
+  .stage-in > :global(.vid) { margin: 0; }
+  .bleed .stage-in > :global(img), .bleed .stage-in > :global(video), .bleed .win { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .win { overflow: hidden; background: #1b1c20; }
+  .win-bar { display: flex; gap: 7px; padding: 11px 13px; background: #1f2024; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a4b50; }
+  .win > :global(img) { width: 100%; border-radius: 0; }
+</style>

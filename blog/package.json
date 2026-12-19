@@ -1,0 +1,17 @@
+{
+  "name": "andrija-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "new": "node scripts/new-post.mjs",
+    "site": "astro build && node scripts/assemble-site.mjs && node scripts/serve-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

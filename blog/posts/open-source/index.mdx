@@ -1,0 +1,97 @@
+---
+title: Four open-source projects I work on
+description: OpenXplorer and Win RDP, which I build, and IronRDP and SolidVerdant, which I contribute to. All four are free.
+date: 2026-12-19
+hero: ./hero.jpg
+heroAlt: OpenXplorer, the Win RDP launcher and SolidVerdant on a phone
+---
+
+import light from './openxplorer-light.png';
+import dark from './openxplorer-dark.png';
+
+Most of my client work is private. It's the ERP or CRM a company runs on, and it stays inside that company. These four projects are public. Two are mine and two are projects I contribute to. All four are free to use.
+
+## OpenXplorer
+
+[OpenXplorer](https://openxplorer.app) is a file manager for Linux that works like the Windows 11 File Explorer. I built it for Zorin OS first, and it runs on Ubuntu, Debian, Fedora, openSUSE, Arch and anywhere Flatpak runs. It's written in Rust as a native GTK 4 app.
+
+<Stage bg="storm" caption="OpenXplorer, shown with made-up sample files">
+![OpenXplorer showing a Documents folder in the Details view](./openxplorer-light.png)
+</Stage>
+
+If you're moving from Windows, nothing has to be relearned:
+
+- The command bar, tabs you can drag out into their own window, split panes and the folder tree.
+- SMB shares, SFTP, FTP, WebDAV and NFS in one window, with Previous Versions read from your NAS's snapshots.
+- ZIP, TAR and 7z archives that open like folders.
+- Undo for file operations, a real Recycle Bin, and previews in separate processes, so a damaged file can't freeze the window.
+
+<Row tone="mist" ratio="3/2" caption="Previous Versions read from NAS snapshots, and two folders side by side">
+![The Previous Versions tab of a file's properties, listing two snapshots](./openxplorer-previous-versions-dialog.png)
+![Two panes side by side showing the same folder](./openxplorer-split-view-detail.png)
+</Row>
+
+It has light and dark themes. Drag the handle to compare them:
+
+<Compare before={light} after={dark} beforeLabel="Light" afterLabel="Dark" alt="OpenXplorer in light and dark mode" />
+
+It's AGPL-3.0, has over 400 stars on GitHub, and ships a new release most weeks. [Download it](https://github.com/AKolenda/openxplorer/releases/latest), take [the tour](https://openxplorer.app/tour/), or read [the code](https://github.com/AKolenda/openxplorer).
+
+## Win RDP
+
+[Win RDP](https://winrdp.app) is a remote desktop client for reaching Windows from Linux, also in Rust. Its engine is IronRDP (more on that below), through a fork that adds Microsoft's reliable UDP transport. It offers UDP v1, v2 and v3, falls back to TCP on its own when UDP can't connect, and carries the clipboard, audio, microphone and printers across.
+
+<Stage bg="dusk" caption="A Windows session in Win RDP, connected over UDP v2">
+![A Windows 11 Settings window inside a Win RDP session window](./winrdp-session.png)
+</Stage>
+
+I measured UDP v2 against TCP on a clean local network: a local Windows test host at 1280×720, with Task Manager open, 60 seconds per run.
+
+|  | UDP v2 | TCP |
+| --- | --- | --- |
+| Frames decoded | 426 | 449 |
+| Mean fps while the screen changes | 20.3 | 21.3 |
+| Peak fps | 31.5 | 34.8 |
+| Decode time per frame | 3.9 ms | 4.1 ms |
+
+On a clean network the two are level, because the frame rate is set by how often the remote screen changes. UDP is meant for lossy, high-latency links, and I haven't measured an advantage there yet. It's early software, so the [release notes](https://github.com/AKolenda/winrdp/releases) list what's been tested.
+
+<Figure caption="The launcher: saved computers, and the transport each session is using">
+![Win RDP's list of saved computers, one connected over UDP v2](./winrdp-launcher.png)
+</Figure>
+
+## IronRDP
+
+[IronRDP](https://github.com/Devolutions/IronRDP) is Devolutions' Rust implementation of Microsoft's Remote Desktop Protocol, and the engine under Win RDP. Eighteen of my pull requests have been merged so far. The first one, in September, added reliable UDP data transfer (MS-RDPEUDP versions 1 and 2). Since then I've added a Linux clipboard backend and printer redirection on Linux and macOS, fixed sessions that Windows moves onto the UDP tunnel, and made graphics decoding faster.
+
+<Stage bg="graphite" pad={5} caption="Some of my merged IronRDP pull requests">
+<MergedPRs
+  repo="Devolutions/IronRDP"
+  total={18}
+  items={[
+    { n: 2772, title: 'fix(rdpsnd): restore playback after a failed switch', date: '2026-12-15' },
+    { n: 2761, title: 'perf(graphics): decode Planar directly to RGBA', date: '2026-12-15' },
+    { n: 2759, title: 'fix(rdpeudp): recover lost acknowledgments', date: '2026-12-15' },
+    { n: 2012, title: 'feat(session)!: answer bandwidth measurements during the session', date: '2026-10-20' },
+    { n: 2016, title: 'feat(cliprdr): add a Linux clipboard backend', date: '2026-10-19' },
+    { n: 2017, title: 'feat(rdpdr): redirect a printer on Linux and macOS', date: '2026-10-01' },
+    { n: 2008, title: 'fix(session)!: serve channels and graphics that Windows moves onto a tunnel', date: '2026-09-29' },
+    { n: 1919, title: 'feat(rdpeudp): MS-RDPEUDP version 1/2 reliable data transfer', date: '2026-09-10' },
+  ]}
+/>
+</Stage>
+
+## SolidVerdant
+
+[SolidVerdant](https://github.com/Tricked-dev/SolidVerdant) is an Android app for [solidtime](https://www.solidtime.io/), the open-source time tracker. You can start and stop timers from a Quick Settings tile, a notification or a home-screen widget without opening the app. Thirteen of my pull requests have been merged. They include a mobile redesign, fixes for sync and lost entries, searchable project and tag pickers, and correct time zones while offline.
+
+<Row cols={4} tone="dark" ratio="9/16" caption="Tracking, history, the week calendar and reports">
+![The timer screen with today's entries](./solidverdant-track.png)
+![Time entry history grouped by day](./solidverdant-history.png)
+![A week of entries on a calendar](./solidverdant-calendar-week.png)
+![A weekly report with hours by day and by project](./solidverdant-statistics.png)
+</Row>
+
+---
+
+Pull requests are welcome on all four. If you use one of them at work, I'd like to hear how it's going.
