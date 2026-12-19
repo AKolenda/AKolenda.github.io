@@ -1,0 +1,52 @@
+---
+// Diagram: harvest now, decrypt later, in three steps.
+---
+<div class="hn">
+  <div class="hn-step">
+    <span class="hn-k">Now</span>
+    <div class="hn-art">
+      <div class="pk"><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" /></svg>
+    </div>
+    <b>Copy the encrypted traffic</b>
+    <span>A tapped router or a compromised telecom sees it all. It can't be read, yet.</span>
+  </div>
+  <span class="hn-arrow" aria-hidden="true">→</span>
+  <div class="hn-step">
+    <span class="hn-k">For years</span>
+    <div class="hn-art">
+      <div class="disks"><i></i><i></i><i></i></div>
+    </div>
+    <b>Keep it</b>
+    <span>Storage is cheap. SINs, health numbers and messages stay valuable for decades.</span>
+  </div>
+  <span class="hn-arrow" aria-hidden="true">→</span>
+  <div class="hn-step hot">
+    <span class="hn-k">Q-day</span>
+    <div class="hn-art">
+      <svg class="lock open" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V7.8a4 4 0 0 1 7.6-1.7" /></svg>
+    </div>
+    <b>Decrypt it</b>
+    <span>A quantum computer breaks the key exchange that protected it. Everything recorded opens.</span>
+  </div>
+</div>
+
+<style>
+  .hn { width: min(100%, 980px); display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 12px; text-align: left; font-family: var(--sans); color: #0b0d12; }
+  .hn-step { display: grid; align-content: start; gap: 8px; padding: 20px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 30px 60px -34px rgba(0, 0, 0, .4); }
+  .hn-k { font: 600 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #6a707b; }
+  .hot .hn-k { color: #c2391b; }
+  .hn-art { height: 96px; display: grid; place-items: center; border-radius: 12px; background: #f4f5f7; margin: 4px 0 6px; position: relative; overflow: hidden; }
+  .hot .hn-art { background: #fff1ec; }
+  b { font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .hn-step > span:last-child { font-size: 14px; line-height: 1.45; color: #4a4f59; }
+  .hn-arrow { align-self: center; font-size: 22px; color: #9aa0a9; }
+  .lock { width: 40px; height: 40px; fill: none; stroke: #0b0d12; stroke-width: 1.6; stroke-linecap: round; position: relative; z-index: 1; background: #f4f5f7; border-radius: 10px; padding: 4px; }
+  .lock.open { stroke: #c2391b; background: transparent; }
+  .pk { position: absolute; inset: 0; display: grid; align-content: center; gap: 9px; }
+  .pk i { height: 6px; margin: 0 16px; border-radius: 3px; background: repeating-linear-gradient(90deg, #2547d0 0 10px, transparent 10px 16px); opacity: .35; }
+  .disks { display: grid; gap: 6px; }
+  .disks i { width: 120px; height: 18px; border-radius: 6px; background: linear-gradient(90deg, #d7dae0, #eceef1); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); position: relative; }
+  .disks i::after { content: ""; position: absolute; right: 8px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: #1f9d63; }
+  @media (max-width: 720px) { .hn { grid-template-columns: 1fr; } .hn-arrow { transform: rotate(90deg); justify-self: center; } }
+</style>

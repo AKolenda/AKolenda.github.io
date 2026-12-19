@@ -1,0 +1,51 @@
+---
+// Illustration: a made-up network rack, and what each box needs to get post-quantum crypto.
+const gear = [
+  { name: 'Core switch', year: '2014', state: 'eol', note: 'End of support. No more firmware, so no post-quantum.' },
+  { name: 'VPN concentrator', year: '2017', state: 'eol', note: 'End of support. Every remote session depends on it.' },
+  { name: 'Edge firewall', year: '2020', state: 'update', note: 'Still supported: post-quantum VPN and SSH by software update.' },
+  { name: 'Wi-Fi access points ×24', year: '2016', state: 'eol', note: 'End of support. Replaced one ceiling at a time.' },
+  { name: 'Router', year: '2026', state: 'new', note: 'New hardware: quantum-safe secure boot and keys.' },
+];
+const label = { eol: 'Replace', update: 'Software update', new: 'Ready' } as const;
+---
+<div class="rack">
+  <div class="rack-rail" aria-hidden="true"></div>
+  <ul>
+    {gear.map((g, i) => (
+      <li class={g.state}>
+        <span class="u">U{i * 2 + 1}</span>
+        <div class="dev">
+          <span class="leds" aria-hidden="true"><i></i><i></i><i></i></span>
+          <b>{g.name}</b>
+          <span class="yr">{g.year}</span>
+        </div>
+        <span class="pill">{label[g.state]}</span>
+        <span class="note">{g.note}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .rack { position: relative; width: min(100%, 980px); padding: 18px 18px 18px 30px; border-radius: 16px; background: #15161a; text-align: left; font-family: var(--sans); color: #e8eaee; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -30px rgba(0, 0, 0, .7); }
+  .rack-rail { position: absolute; left: 12px; top: 14px; bottom: 14px; width: 6px; border-radius: 3px; background: repeating-linear-gradient(180deg, #3a3d44 0 4px, transparent 4px 12px); }
+  ul { list-style: none; display: grid; gap: 8px; }
+  li { display: grid; grid-template-columns: 34px minmax(0, 1.2fr) auto minmax(0, 1.4fr); align-items: center; gap: 14px; padding: 10px 14px 10px 8px; border-radius: 10px; background: linear-gradient(180deg, #24262c, #1d1f24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .u { font: 500 11px/1 var(--mono); color: #6f7682; }
+  .dev { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .dev b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yr { font: 500 12px/1 var(--mono); color: #8b929e; }
+  .leds { display: flex; gap: 4px; }
+  .leds i { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 6px rgba(61, 220, 132, .7); }
+  .eol .leds i:nth-child(2) { background: #ffb020; box-shadow: 0 0 6px rgba(255, 176, 32, .7); }
+  .pill { justify-self: start; font: 600 12px/1 var(--sans); padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+  .eol .pill { color: #ffb4a8; background: rgba(255, 107, 74, .16); }
+  .update .pill { color: #9fe3c2; background: rgba(61, 220, 132, .14); }
+  .new .pill { color: #b8c7ff; background: rgba(147, 169, 255, .16); }
+  .note { font-size: 13px; line-height: 1.4; color: #a9aeb7; }
+  @media (max-width: 720px) {
+    li { grid-template-columns: 30px minmax(0, 1fr) auto; } .note { grid-column: 2 / -1; }
+    .leds { display: none; } .dev { flex-wrap: wrap; gap: 2px 8px; } .dev b { white-space: normal; }
+  }
+</style>
