@@ -1,21 +1,40 @@
 ---
-// A grid of <Source> cards, a little wider than the text.
-//   <Sources caption="What happened in December">
+// The articles behind a claim, shown as browser windows floating over a landscape, like a picture.
+// Each <Source> is one window and links to the article.
+//   <Sources caption="What happened in December" bg="valley">
 //   <Source .../>
 //   <Source .../>
 //   </Sources>
-interface Props { caption?: string; size?: 'text' | 'wide' | 'xl' }
-const { caption, size = 'wide' } = Astro.props;
+// bg:   any Backdrop name (default "fog")
+// size: "wide" | "xl" (default)
+import Backdrop, { type BackdropName } from './Backdrop.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props { caption?: string; size?: 'wide' | 'xl'; bg?: BackdropName | ImageMetadata }
+const { caption, size = 'xl', bg = 'fog' } = Astro.props;
 ---
 <figure class:list={['srcs', `w-${size}`]}>
-  <div class="srcs-grid"><slot /></div>
+  <div class="srcs-box light-scope">
+    <Backdrop bg={bg} />
+    <div class="srcs-grid"><slot /></div>
+  </div>
   {caption && <figcaption class="cap">{caption}</figcaption>}
 </figure>
 
 <style>
-  .srcs { margin: 1.4em 0 2.4em; }
-  .srcs-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .srcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .w-text .srcs-grid { grid-template-columns: 1fr; }
+  .srcs { margin: 1.6em 0 2.6em; }
+  .srcs-box { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-tile); box-shadow: 0 1px 2px rgba(15, 18, 25, .06), 0 28px 60px -32px rgba(15, 18, 25, .5); }
+  .srcs-grid {
+    position: relative; z-index: 1; display: grid; gap: clamp(14px, 2.2vw, 28px); align-items: start;
+    grid-template-columns: 1fr; padding: clamp(18px, 6%, 76px) clamp(16px, 6.5%, 84px);
+  }
   .srcs-grid :global(p) { display: contents; }
+  @media (min-width: 720px) {
+    .srcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* stagger the second column a little, like windows dropped on a desk */
+    .srcs-grid :global(.src:nth-of-type(even)) { margin-top: clamp(20px, 3.4vw, 44px); }
+    .srcs-grid :global(.src:nth-of-type(odd)) { margin-bottom: clamp(20px, 3.4vw, 44px); }
+    .srcs-grid:has(> :global(.src:only-of-type)), .srcs-grid:has(> :global(p > .src:only-of-type)) { grid-template-columns: minmax(0, 560px); justify-content: center; }
+    .srcs-grid :global(.src:only-of-type) { margin: 0; }
+  }
 </style>

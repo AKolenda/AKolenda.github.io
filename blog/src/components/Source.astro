@@ -1,5 +1,6 @@
 ---
-// A link card for an article, report or advisory. Put several inside <Sources> to lay them out in a grid.
+// One article, drawn as a small browser window: the site's address on top, then the outlet, the headline and the date.
+// Put one or more inside <Sources>.
 //   <Source href="https://..." publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching">
 //   One line on what it says.
 //   </Source>
@@ -9,24 +10,33 @@ const host = new URL(href).hostname.replace(/^www\./, '');
 const summary = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
 ---
 <a class="src" href={href} target="_blank" rel="noopener">
-  <span class="src-meta"><b>{publisher}</b>{date && <span>{date}</span>}</span>
-  <span class="src-title">{title}</span>
-  {summary && <span class="src-sum" set:html={summary.replace(/<\/?p>/g, '')} />}
-  <span class="src-host">{host} <span aria-hidden="true">↗</span></span>
+  <span class="src-bar" aria-hidden="true"><i></i><i></i><i></i><span class="src-url">{host}</span></span>
+  <span class="src-body">
+    <span class="src-pub">{publisher}</span>
+    <span class="src-title">{title}</span>
+    {summary && <span class="src-sum" set:html={summary.replace(/<\/?p>/g, '')} />}
+    <span class="src-foot">{date && <span>{date}</span>}<span class="src-go">Read <span aria-hidden="true">↗</span></span></span>
+  </span>
 </a>
 
 <style>
   .src {
-    display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; background: var(--paper);
-    box-shadow: 0 0 0 1px var(--line), 0 10px 24px -18px rgba(15, 18, 25, .35); text-decoration: none; color: var(--ink);
-    transition: box-shadow .2s ease, transform .25s var(--ease);
-    font-family: var(--sans);
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none;
+    background: #fff; color: #0b0d12; border-radius: clamp(10px, 1.2vw, 14px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 2px 6px rgba(0, 0, 0, .1), 0 40px 80px -30px rgba(0, 0, 0, .6);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
   }
-  .src:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-2), 0 18px 36px -20px rgba(15, 18, 25, .4); }
-  .src-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
-  .src-meta b { font-weight: 600; color: var(--accent); }
-  .src-title { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-  .src-sum { font: 400 15.5px/1.5 var(--serif); color: var(--soft); }
-  .src-host { margin-top: auto; padding-top: 4px; font-size: 12.5px; color: var(--faint); }
-  .src:hover .src-host { color: var(--accent); }
+  .src:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 4px 10px rgba(0, 0, 0, .12), 0 48px 90px -30px rgba(0, 0, 0, .65); }
+  .src-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #f4f5f7; border-bottom: 1px solid #e6e7ea; }
+  .src-bar i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #d3d6dc; }
+  .src-url {
+    flex: 1; min-width: 0; margin: 0 22px 0 12px; padding: 5px 10px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px #e6e7ea;
+    font: 500 11.5px/1.1 var(--sans); color: #6a707b; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .src-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: clamp(16px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px) clamp(16px, 2vw, 22px); }
+  .src-pub { font: 700 11.5px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #0b0d12; }
+  .src-title { font: 600 clamp(19px, 1.9vw, 24px)/1.22 var(--serif); letter-spacing: -.012em; color: #0b0d12; text-wrap: balance; }
+  .src-sum { font: 400 15.5px/1.5 var(--serif); color: #4a4f59; text-wrap: pretty; }
+  .src-foot { margin-top: 6px; display: flex; justify-content: space-between; gap: 12px; font: 400 12.5px/1.4 var(--sans); color: #7a808a; }
+  .src-go { margin-left: auto; color: #2547d0; font-weight: 500; }
 </style>

@@ -47,7 +47,7 @@ const html = wrapPictures(raw, 'row-item');
   }
   /* tones: every picture sits on a tile */
   :is(.tone-mist, .tone-dark, .tone-aurora) .row-grid > :global(*) {
-    position: relative; overflow: hidden; border-radius: clamp(14px, 1.6vw, 20px); box-shadow: var(--shadow-card);
+    position: relative; overflow: hidden; border-radius: clamp(16px, 2.2vw, 30px); box-shadow: 0 1px 2px rgba(15, 18, 25, .06), 0 22px 50px -30px rgba(15, 18, 25, .45);
     padding: clamp(14px, 2.4vw, 28px); display: flex; align-items: center; justify-content: center;
   }
   .tone-mist .row-grid > :global(*) { background: linear-gradient(180deg, #f1f2f4, #e8e9ec); }

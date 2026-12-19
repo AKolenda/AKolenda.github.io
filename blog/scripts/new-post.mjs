@@ -38,7 +38,7 @@ draft: true
 
 Start writing here. Put pictures in this folder and add one on its own line with \`![what it shows](./picture.png)\`.
 
-Every block (Stage, Row, Figure, Compare, Video, Browser, Note) is in the Visual kit post with the lines that make it:
+Every block (Stage, Row, Figure, Compare, Video, Browser, Note, Sources, Quote) is in the Visual kit post with the lines that make it:
 http://localhost:4321/blog/visual-kit/
 
 When the post is ready, delete the draft line and push.
