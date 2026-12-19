@@ -1,0 +1,25 @@
+---
+// andrija.ca/blog/ : every post, newest first. Every third post (starting with the newest) gets a full-width card.
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+<Base title="Blog | Andrija Kolenda" description="Notes from building software that real teams run on, and the open-source projects I work on.">
+  <main class="list">
+    <div class="list-in">
+      <header class="list-head">
+        <h1>Blog</h1>
+        <p>Notes from building software that real teams run on, and the open-source projects I work on.</p>
+      </header>
+      {posts.length > 0 ? (
+        <div class="list-grid">
+          {posts.map((post, i) => <PostCard post={post} big={i % 3 === 0} />)}
+        </div>
+      ) : (
+        <div class="empty"><b>First post soon.</b>Until then, see <a href="/">what I build</a>.</div>
+      )}
+    </div>
+  </main>
+</Base>

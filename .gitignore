@@ -1,3 +1,6 @@
 node_modules/
 instructions.txt
 resume_documents/
+_site/
+blog/dist/
+blog/.astro/

@@ -1,0 +1,67 @@
+---
+// One post: andrija.ca/blog/<folder name>/
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { mdxComponents } from '../lib/mdx-components';
+import { getPosts, formatDate } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, updated, hero, heroAlt, draft } = post.data;
+const og = hero ? await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 }) : null;
+const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 2);
+---
+<Base title={`${title} | Andrija Kolenda`} description={description} image={og ? new URL(og.src, Astro.site).href : undefined} imageAlt={heroAlt} type="article" published={date}>
+  <main class="post">
+    <article class="flow prose">
+      <header class="post-head" style={hero ? '' : 'margin-bottom:40px'}>
+        <p class="meta byline">
+          <a href="/" class="byline-a"><img src="/assets/headshot.jpg" alt="" width="22" height="22" /></a>
+          <a href="/">Andrija Kolenda</a>
+          <span aria-hidden="true">·</span>
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+          {updated && <span>· updated {formatDate(updated)}</span>}
+          {draft && <span class="draft-tag">Draft</span>}
+        </p>
+        <h1 class="post-title">{title}</h1>
+      </header>
+      {hero && (
+        <figure class="post-hero w-xl">
+          <Image src={hero} alt={heroAlt ?? ''} widths={[640, 1120, 1680, 2240].filter((w) => w <= hero.width)} sizes="(min-width: 1184px) 1120px, 100vw" loading="eager" fetchpriority="high" class="media-card" />
+        </figure>
+      )}
+      <Content components={mdxComponents} />
+
+      <div class="post-end w-wide">
+        <div class="pitch">
+          <p>Got a job your office does by hand <em>every single week</em>? I’ll look at it with you.</p>
+          <a class="btn" href="/#audit">Book a free 30-minute automation audit <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {more.length > 0 && (
+        <section class="more">
+          <h2>More from the blog</h2>
+          <div class="more-grid">{more.map((p) => <PostCard post={p} />)}</div>
+        </section>
+      )}
+    </article>
+  </main>
+  <script>
+    // "#" link next to each section heading, for sharing a direct link.
+    document.querySelectorAll<HTMLElement>('.prose > :is(h2, h3)[id]').forEach((h) => {
+      const a = document.createElement('a');
+      a.className = 'anchor';
+      a.href = `#${h.id}`;
+      a.textContent = '#';
+      a.setAttribute('aria-label', `Link to “${h.textContent}”`);
+      h.prepend(a);
+    });
+  </script>
+</Base>

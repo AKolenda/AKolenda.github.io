@@ -1,0 +1,25 @@
+---
+// One picture (or anything else) as a card, optionally wider than the text, with a caption.
+//   <Figure size="wide" caption="The jobs board, one week in">
+//   ![Jobs board](./jobs.png)
+//   </Figure>
+// size: "text" | "wide" (default) | "xl" | "full"
+import { unwrapMedia } from '../lib/slot';
+
+interface Props { size?: 'text' | 'wide' | 'xl' | 'full'; caption?: string; plain?: boolean }
+const { size = 'wide', caption, plain = false } = Astro.props;
+const html = unwrapMedia(await Astro.slots.render('default'));
+---
+<figure class:list={['fig', `w-${size}`, { plain }]}>
+  <div class="fig-media"><Fragment set:html={html} /></div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .fig { margin: 1.4em 0 2.2em; }
+  .fig-media > :global(img), .fig-media > :global(picture img), .fig-media > :global(video) {
+    width: 100%; border-radius: var(--r-card); box-shadow: var(--shadow-card); background: var(--paper);
+  }
+  .w-full .fig-media > :global(img) { border-radius: 0; box-shadow: none; }
+  .plain .fig-media > :global(img) { box-shadow: none; background: none; border-radius: 0; }
+</style>

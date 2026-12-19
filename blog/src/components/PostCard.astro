@@ -1,0 +1,33 @@
+---
+// A post in the list: date, title, and its hero picture (or a drawn cover when it has none).
+import { Image } from 'astro:assets';
+import Backdrop from './Backdrop.astro';
+import { formatDate, postUrl, type Post } from '../lib/posts';
+
+interface Props { post: Post; big?: boolean; describe?: boolean }
+const { post, big = false, describe = false } = Astro.props;
+const { title, date, hero, heroAlt, cover, draft, description } = post.data;
+const light = cover === 'aurora' || cover === 'mist';
+---
+<a class:list={['card', { 'card-big': big }]} href={postUrl(post)}>
+  <span class="date">{formatDate(date)}{draft && <span class="draft-tag">Draft</span>}</span>
+  <h2 class="card-title">{title}</h2>
+  <div class="card-art media-card">
+    {hero ? (
+      <Image src={hero} alt={heroAlt ?? ''} widths={big ? [600, 900, 1400, 1800] : [440, 700, 1000]} sizes={big ? '(min-width: 944px) 880px, 100vw' : '(min-width: 944px) 426px, (min-width: 720px) 50vw, 100vw'} />
+    ) : (
+      <div class:list={['cover', { 'cover-light': light }]}>
+        <Backdrop bg={cover} />
+        <span class="cover-title">{title}</span>
+      </div>
+    )}
+  </div>
+  {describe && <p class="card-desc">{description}</p>}
+</a>
+
+<style>
+  .cover { position: relative; isolation: isolate; height: 100%; display: flex; align-items: flex-end; padding: clamp(18px, 3.4vw, 36px); }
+  .cover-title { position: relative; z-index: 1; font: 600 clamp(20px, 3.4vw, 34px)/1.1 var(--sans); letter-spacing: -.03em; color: #fff; max-width: 18ch; text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, .25); }
+  .cover-light .cover-title { color: var(--ink); text-shadow: none; }
+  :global(.card:not(.card-big)) .cover-title { font-size: clamp(18px, 2.2vw, 24px); }
+</style>

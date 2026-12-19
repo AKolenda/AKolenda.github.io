@@ -1,0 +1,56 @@
+---
+// A browser window. Put a screenshot inside, or point it at a live page with src (it loads when scrolled near).
+//   <Browser url="andrija.ca/demo/erp" src="/demo/erp/" height={620} caption="The live ERP demo. Click around." />
+//   <Browser url="app.example.com/orders">
+//   ![Orders](./orders.png)
+//   </Browser>
+import { unwrapMedia } from '../lib/slot';
+
+interface Props {
+  url?: string;        // what the address bar shows
+  src?: string;        // a live page to embed instead of a picture
+  title?: string;      // describes the embedded page, for screen readers
+  height?: number;     // height of an embedded page in px (default 620)
+  size?: 'wide' | 'xl' | 'full';
+  caption?: string;
+  dark?: boolean;
+}
+const { url = '', src, title, height = 620, size = 'xl', caption, dark = false } = Astro.props;
+const html = src ? '' : unwrapMedia(await Astro.slots.render('default'));
+---
+<figure class:list={['brw', `w-${size}`, { dark }]}>
+  <div class="brw-win">
+    <div class="brw-bar">
+      <span class="brw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brw-url">{url}</span>
+      {src ? <a class="brw-open" href={src} target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a> : <span class="brw-open" aria-hidden="true"></span>}
+    </div>
+    {src ? (
+      <iframe src={src} title={title ?? url} loading="lazy" style={`height:${height}px`}></iframe>
+    ) : (
+      <div class="brw-body"><Fragment set:html={html} /></div>
+    )}
+  </div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .brw { margin: 1.6em 0 2.6em; }
+  .brw-win { border-radius: clamp(12px, 1.4vw, 16px); overflow: hidden; background: #fff; box-shadow: var(--shadow-card); }
+  .brw-bar {
+    display: grid; grid-template-columns: 1fr minmax(0, 2.2fr) 1fr; align-items: center; gap: 12px;
+    height: 42px; padding: 0 14px; background: #f3f4f6; border-bottom: 1px solid #e4e6ea; font: 400 12.5px/1 var(--sans); color: #5f6570;
+  }
+  .brw-dots { display: flex; gap: 7px; }
+  .brw-dots i { width: 11px; height: 11px; border-radius: 50%; background: #d4d7dc; }
+  .brw-url { justify-self: stretch; text-align: center; background: #fff; border-radius: 8px; padding: 7px 12px; box-shadow: inset 0 0 0 1px #e4e6ea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brw-open { justify-self: end; color: #5f6570; }
+  a.brw-open:hover { color: var(--accent); }
+  iframe { display: block; width: 100%; border: 0; background: #fff; }
+  .brw-body > :global(img) { width: 100%; }
+  .dark .brw-win { background: #141518; }
+  .dark .brw-bar { background: #1c1d21; border-bottom-color: #2a2c31; color: #9aa0a9; }
+  .dark .brw-dots i { background: #3a3c42; }
+  .dark .brw-url { background: #26282d; box-shadow: none; }
+  @media (max-width: 640px) { .brw-bar { grid-template-columns: auto minmax(0, 1fr) auto; } iframe { max-height: 72vh; } }
+</style>

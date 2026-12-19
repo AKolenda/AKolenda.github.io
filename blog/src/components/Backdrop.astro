@@ -1,0 +1,111 @@
+---
+// The scenery behind a Stage or a drawn post cover. Fills its parent (which needs position: relative).
+//   bg="aurora"   the site's blue and peach sky
+//   bg="dusk"     warm dunes at sunset (drawn)
+//   bg="storm"    grey-green hills under cloud (drawn)
+//   bg="graphite" near-black with a light sweep and grain
+//   bg="mist"     plain soft grey, for light UI close-ups
+//   bg={photo}    any imported picture, e.g. import field from './field.jpg'
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export type BackdropName = 'aurora' | 'dusk' | 'storm' | 'graphite' | 'mist';
+interface Props { bg?: BackdropName | ImageMetadata }
+
+const { bg = 'aurora' } = Astro.props;
+const photo = typeof bg === 'object' ? bg : null;
+const name = photo ? 'photo' : bg;
+// Gradient ids repeat when a page has two of the same backdrop; the definitions are identical, so that's harmless.
+const uid = `bd-${name}`;
+---
+<div class:list={['bd', `bd-${name}`]} aria-hidden="true">
+  {photo && <Image src={photo} alt="" widths={[800, 1400, 2200]} sizes="(min-width: 1184px) 1120px, 100vw" class="bd-photo" />}
+  {name === 'dusk' && (
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a2d48" />
+          <stop offset=".32" stop-color="#6a4f73" />
+          <stop offset=".55" stop-color="#d98b6f" />
+          <stop offset=".66" stop-color="#f4c08f" />
+        </linearGradient>
+        <radialGradient id={`sun-${uid}`} cx=".64" cy=".6" r=".42">
+          <stop offset="0" stop-color="#ffe4b8" stop-opacity=".95" />
+          <stop offset=".35" stop-color="#ffc58e" stop-opacity=".45" />
+          <stop offset="1" stop-color="#ffc58e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id={`haze-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4c08f" stop-opacity=".55" />
+          <stop offset="1" stop-color="#f4c08f" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill={`url(#sky-${uid})`} />
+      <rect width="1600" height="1000" fill={`url(#sun-${uid})`} />
+      <path d="M0 612C190 574 360 600 540 584S880 536 1090 566 1450 600 1600 578V1000H0Z" fill="#d39274" />
+      <path d="M0 690C230 640 430 690 650 662S1010 612 1230 652 1490 700 1600 684V1000H0Z" fill="#b06b55" />
+      <rect y="600" width="1600" height="160" fill={`url(#haze-${uid})`} />
+      <path d="M0 792C250 736 520 800 770 768S1170 716 1370 764 1560 796 1600 788V1000H0Z" fill="#7c4337" />
+      <path d="M0 900C280 846 610 902 910 878S1400 834 1600 866V1000H0Z" fill="#432628" />
+    </svg>
+  )}
+  {name === 'storm' && (
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5e666b" />
+          <stop offset=".45" stop-color="#9aa29f" />
+          <stop offset=".66" stop-color="#cfd3c9" />
+        </linearGradient>
+        <radialGradient id={`cloud-${uid}`} cx=".18" cy=".05" r=".6">
+          <stop offset="0" stop-color="#3b4246" stop-opacity=".85" />
+          <stop offset="1" stop-color="#3b4246" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id={`break-${uid}`} cx=".78" cy=".42" r=".35">
+          <stop offset="0" stop-color="#eef0e8" stop-opacity=".7" />
+          <stop offset="1" stop-color="#eef0e8" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id={`haze-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfd3c9" stop-opacity=".6" />
+          <stop offset="1" stop-color="#cfd3c9" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill={`url(#sky-${uid})`} />
+      <rect width="1600" height="1000" fill={`url(#cloud-${uid})`} />
+      <rect width="1600" height="1000" fill={`url(#break-${uid})`} />
+      <path d="M0 640C160 600 300 560 470 590S760 640 940 590 1300 520 1600 600V1000H0Z" fill="#8f9890" />
+      <rect y="600" width="1600" height="140" fill={`url(#haze-${uid})`} />
+      <path d="M0 720C220 680 420 720 640 700S1020 650 1240 690 1500 730 1600 712V1000H0Z" fill="#6d786c" />
+      <path d="M0 820C260 770 540 830 800 800S1200 752 1400 792 1570 820 1600 812V1000H0Z" fill="#4d5849" />
+      <path d="M0 920C300 870 620 924 920 902S1420 860 1600 890V1000H0Z" fill="#2f372d" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .bd { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .bd > svg, .bd :global(.bd-photo) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  /* film grain on everything except the plain grey */
+  .bd::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .42; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .bd-mist::after { opacity: .16; }
+  .bd-aurora {
+    background:
+      linear-gradient(118deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .55) 58%, rgba(255, 255, 255, 0) 64%),
+      radial-gradient(42% 55% at 6% 82%, rgba(252, 206, 132, .95) 0%, rgba(252, 206, 132, 0) 72%),
+      radial-gradient(65% 75% at 96% 66%, #78a6f6 0%, rgba(120, 166, 246, 0) 72%),
+      radial-gradient(55% 60% at 14% 8%, #b4d0fb 0%, rgba(180, 208, 251, 0) 72%),
+      radial-gradient(75% 60% at 62% 18%, #c3d7fc 0%, rgba(195, 215, 252, 0) 75%),
+      linear-gradient(180deg, #dce8fd 0%, #e8effe 100%);
+  }
+  .bd-graphite {
+    background:
+      linear-gradient(112deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, .16) 30%, rgba(255, 255, 255, 0) 44%),
+      radial-gradient(70% 90% at 100% 100%, rgba(150, 150, 150, .35) 0%, rgba(150, 150, 150, 0) 60%),
+      radial-gradient(60% 70% at 0% 0%, rgba(120, 120, 120, .35) 0%, rgba(120, 120, 120, 0) 70%),
+      #0e0e10;
+  }
+  .bd-graphite::after { opacity: .6; mix-blend-mode: overlay; }
+  .bd-mist { background: radial-gradient(80% 70% at 30% 0%, #f7f7f8 0%, rgba(247, 247, 248, 0) 70%), linear-gradient(180deg, #eeeff1, #e7e8eb); }
+</style>

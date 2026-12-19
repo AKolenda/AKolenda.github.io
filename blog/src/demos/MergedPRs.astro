@@ -1,0 +1,49 @@
+---
+// A drawn (not screenshotted) list of merged pull requests. Looks sharp at any size and the text stays selectable.
+//   <Stage bg="graphite"><MergedPRs repo="Devolutions/IronRDP" items={[{ n: 1919, title: '...', date: '2026-09-10' }]} /></Stage>
+interface Item { n: number; title: string; date: string }
+interface Props { repo: string; items: Item[]; total?: number }
+const { repo, items, total } = Astro.props;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<div class="prs">
+  <div class="prs-head">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.25 2.25 0 1 0 1.5 0V5.372ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm7.5-1.372V7A2.75 2.75 0 0 0 9 4.25H7.81l1.22-1.22a.75.75 0 0 0-1.06-1.06l-2.5 2.5a.75.75 0 0 0 0 1.06l2.5 2.5a.75.75 0 0 0 1.06-1.06L7.81 5.75H9c.69 0 1.25.56 1.25 1.25v3.628a2.25 2.25 0 1 0 1.5 0ZM11 12a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z" /></svg>
+    <span class="prs-repo">{repo}</span>
+    {total && <span class="prs-count">{total} merged</span>}
+  </div>
+  <ul>
+    {items.map((it) => {
+      const m = it.title.match(/^(\w+)(\([^)]*\))?(!)?:\s*(.*)$/);
+      return (
+        <li>
+          <svg class="merged" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z" /></svg>
+          <span class="t">
+            {m ? <><span class="kind">{m[1]}{m[2]}{m[3]}</span> {m[4]}</> : it.title}
+          </span>
+          <span class="meta">#{it.n} · {fmt(it.date)}</span>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .prs {
+    width: min(100%, 760px); border-radius: 14px; overflow: hidden; text-align: left;
+    background: #16171a; color: #e6e7ea; font: 400 14px/1.45 var(--sans);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -28px rgba(0, 0, 0, .7);
+  }
+  .prs-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #a8adb6; font-size: 13px; }
+  .prs-head svg { width: 15px; height: 15px; fill: currentColor; }
+  .prs-repo { color: #e6e7ea; font-weight: 500; }
+  .prs-count { margin-left: auto; color: #b69cf6; background: rgba(137, 87, 229, .16); padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 11px 18px; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+  li:last-child { border-bottom: 0; }
+  .merged { width: 15px; height: 15px; fill: #a371f7; transform: translateY(2px); }
+  .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kind { color: #8b919b; font-family: var(--mono); font-size: 12.5px; }
+  .meta { color: #7d838d; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 560px) { li { grid-template-columns: 16px minmax(0, 1fr); } .meta { grid-column: 2; } .t { white-space: normal; } }
+</style>
