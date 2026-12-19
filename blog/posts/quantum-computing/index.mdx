@@ -60,6 +60,11 @@ Since then, progress has been real but gradual. Quantinuum's Helios (98 qubits, 
 
 Meanwhile, the estimates of what it takes to break RSA keep falling:
 
+<Row cols={2} caption="Google's Willow error-correction milestone (Dec 2024) and Craig Gidney's May 2025 paper cutting RSA-2048 below a million noisy qubits">
+![Google blog: Meet Willow, our state-of-the-art quantum chip](./google-willow.png)
+![arXiv 2505.15917: Craig Gidney — How to factor 2048 bit RSA integers with less than a million noisy qubits](./arxiv-gidney.png)
+</Row>
+
 <Stage bg="lake" pad={5} caption="Physical qubits needed to break 2048-bit RSA, against machines built so far. Each step on the axis is 100× more qubits.">
 <QubitGap />
 </Stage>
@@ -92,6 +97,11 @@ The alarm this month came from somewhere else:
 - **December 2:** the NSA advised an immediate move to post-quantum cryptography.
 - **December 3:** NIST said it will "soon release a revised and more aggressive deprecation timeline" ([NIST](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)).
 - **December 5:** Anthropic and OpenAI explained why. While testing unreleased models, researchers at both companies "found weaknesses in some of the cryptography that protects the internet." The weaknesses are "in the underlying mathematics and have always existed" ([joint statement](https://www.anthropic.com/news/joint-statement-cryptography)). The details are being withheld.
+
+<Row cols={2} caption="December 2 (NSA, CISA & White House) and December 5 (Anthropic & OpenAI)">
+![CISA press release: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](./cisa-nsa-dec2.png)
+![Anthropic and OpenAI: Joint statement on recent advances in cryptography](./anthropic-openai-dec5.png)
+</Row>
 
 Two things in the statements are clear. The weaknesses don't affect NIST's post-quantum standards, which "rely on different math principles that do not share the same weaknesses." And the fix is the same one quantum computers already called for.
 
