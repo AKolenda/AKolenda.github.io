@@ -1,0 +1,111 @@
+---
+// Drawn chart: my guess for a crypto-breaking quantum computer, next to the expert survey and the official deadlines.
+// Sources are in the post's footnotes.
+const from = 2026, to = 2041;
+const x = (year: number) => `${((year - from) / (to - from)) * 100}%`;
+const w = (a: number, b: number) => `${((b - a) / (to - from)) * 100}%`;
+const ticks = [2026, 2028, 2030, 2032, 2034, 2036, 2038, 2040];
+const today = 2026.97;
+
+type Bar = { from: number; to: number; label: string; tone: string };
+type Mark = { at: number; label: string; up?: boolean };
+const rows: { name: string; sub: string; bars?: Bar[]; marks?: Mark[] }[] = [
+  {
+    name: 'My guess',
+    sub: '5–9 years to an AI breakthrough, then up to 2 more',
+    bars: [
+      { from: 2031, to: 2035, label: 'AI breakthrough', tone: 'me' },
+      { from: 2035, to: 2037, label: '+2 yrs', tone: 'me-2' },
+    ],
+  },
+  {
+    name: 'Experts',
+    sub: 'Global Risk Institute survey, 26 experts',
+    bars: [
+      { from: 2026, to: 2035, label: '28–49% chance by ~2035', tone: 'ex-1' },
+      { from: 2035, to: 2040, label: '51–70% by ~2040', tone: 'ex-2' },
+    ],
+  },
+  {
+    name: 'Canada',
+    sub: 'Federal departments',
+    marks: [
+      { at: 2032, label: 'High-priority systems done' },
+      { at: 2036, label: 'Everything else done', up: true },
+    ],
+  },
+  {
+    name: 'NSA',
+    sub: 'US national security systems',
+    marks: [
+      { at: 2027, label: 'All new purchases' },
+      { at: 2031, label: 'Gear that can’t, retired', up: true },
+      { at: 2032, label: 'Required' },
+    ],
+  },
+  {
+    name: 'NIST',
+    sub: 'RSA and elliptic curves, for everyone',
+    marks: [
+      { at: 2030.99, label: 'Deprecated after 2030' },
+      { at: 2035.99, label: 'Disallowed after 2035', up: true },
+    ],
+  },
+];
+---
+<div class="qd">
+  <p class="qd-hint" aria-hidden="true">Swipe sideways to see the whole timeline →</p>
+  <div class="qd-scroll">
+    <div class="qd-chart">
+      <div class="qd-over" aria-hidden="true">
+        {ticks.map((t) => <span class="qd-tick" style={`left:${x(t)}`}>{t}</span>)}
+        <div class="qd-today" style={`left:${x(today)}`}><span>Today</span></div>
+      </div>
+      {rows.map((r) => (
+        <div class="qd-row">
+          <div class="qd-name"><b>{r.name}</b><span>{r.sub}</span></div>
+          <div class="qd-track">
+            {ticks.map((t) => <i class="qd-grid" style={`left:${x(t)}`} aria-hidden="true"></i>)}
+            {r.bars?.map((b) => (
+              <span class:list={['qd-bar', b.tone]} style={`left:${x(b.from)};width:${w(b.from, b.to)}`}>{b.label}</span>
+            ))}
+            {r.marks?.map((m) => (
+              <span class:list={['qd-mark', { up: m.up }]} style={`left:${x(m.at)}`}><i></i><em>{m.label}</em></span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .qd { width: 100%; font: 400 13px/1.35 var(--sans); color: var(--ink); text-align: left; background: rgba(255, 255, 255, .95); border-radius: 16px; box-shadow: 0 0 0 1px rgba(15, 18, 25, .07), 0 30px 60px -30px rgba(15, 18, 25, .45); }
+  .qd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .qd-hint { display: none; padding: 12px 16px 0; font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) { .qd-hint { display: block; } }
+  .qd-chart { position: relative; min-width: 720px; padding: 34px 20px 14px; --name: 170px; }
+  .qd-over { position: absolute; top: 12px; bottom: 10px; left: calc(20px + var(--name)); right: 20px; pointer-events: none; z-index: 2; }
+  .qd-tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .qd-today { position: absolute; top: 18px; bottom: 0; width: 0; border-left: 2px solid var(--accent); }
+  .qd-today span { position: absolute; top: -2px; left: 5px; font-size: 11px; font-weight: 600; color: var(--accent); background: rgba(255, 255, 255, .9); padding: 0 3px; border-radius: 3px; }
+  .qd-row { display: grid; grid-template-columns: var(--name) 1fr; align-items: center; min-height: 58px; border-top: 1px solid var(--line); }
+  .qd-row:first-of-type { border-top: 0; }
+  .qd-name { display: grid; padding-right: 14px; }
+  .qd-name b { font-size: 13.5px; font-weight: 600; }
+  .qd-name span { font-size: 11.5px; color: var(--muted); }
+  .qd-track { position: relative; height: 58px; }
+  .qd-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: #eef0f3; }
+  .qd-bar {
+    position: absolute; top: 17px; height: 24px; padding: 0 8px; border-radius: 7px; display: flex; align-items: center;
+    font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .me { background: #2547d0; color: #fff; }
+  .me-2 { background: repeating-linear-gradient(135deg, #c9d4fa 0 6px, #dde4fc 6px 12px); color: #1e3aa8; }
+  .ex-1 { background: linear-gradient(90deg, rgba(219, 112, 54, .12), rgba(219, 112, 54, .45)); color: #8a3d12; }
+  .ex-2 { background: linear-gradient(90deg, rgba(219, 112, 54, .45), rgba(219, 112, 54, .75)); color: #fff; }
+  .qd-mark { position: absolute; top: 0; bottom: 0; }
+  .qd-mark i { position: absolute; top: 24px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #fff; }
+  .qd-mark em { position: absolute; top: 37px; left: 0; transform: translateX(-50%); font-style: normal; font-size: 11.5px; color: #3a3f49; white-space: nowrap; }
+  .qd-mark.up em { top: 6px; }
+</style>

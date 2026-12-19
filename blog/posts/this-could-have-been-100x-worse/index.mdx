@@ -1,0 +1,129 @@
+---
+title: This could have been 100x worse
+description: Alberta's SIN leak, the PHP bug you never heard about, and why IT is quiet when it works and loud when it isn't.
+date: 2026-12-19T18:00:00
+hero: ./hero.jpg
+heroAlt: Headlines from 2026 about php2shell, the Alberta government leak, web shells on US government servers and AI attacks on unemployment systems
+series: IT is quiet when it works
+part: 1
+---
+
+*Computer Information Systems graduate and a working IT Information Systems person.*
+
+<Note label="What this is about">On December 16, 2026 the Government of Alberta confirmed that Albertans' personal information had been accessed in a cyberattack. A criminal group posted names, dates of birth, addresses, social insurance numbers and health care numbers online. Officials said the data came from a training system that held a mix of genuine and fake data.</Note>
+
+<Sources>
+<Source href="https://ca.news.yahoo.com/criminal-group-published-albertans-sins-210424433.html" publisher="Edmonton Journal" date="Dec 17, 2026" title="Criminal group published Albertans' SINs, names, health care numbers in cyberattack" />
+<Source href="https://www.alberta.ca/cybersecurity-incident" publisher="Government of Alberta" date="Updated Dec 2026" title="Cybersecurity incident" />
+</Sources>
+
+This could have been significantly worse. Like 100x worse. I know for a fact from people who work in government that the Government of Alberta avoided a level 11/10 CRISIS recently patching a vulnerability that you never heard about because they had competent people working there. Raise your hand if you heard about php2shell? Ok great.
+
+Well in late Oct there is a vulnerability that was accidentally leaked[^php2shell] in a critical system that almost the entire interfacing web uses, PHP, that means literally everyone was susceptible to this and nobody was excluded from it. Now imagine, every single record that the gov of Alberta ever has being vulnerable because of an exploit AI found in code that the majority of the internet uses? What kind of a disaster that would've been. I know from people who are close with the matter that the gov was very close to shutting down [Alberta.ca](https://www.alberta.ca/) because of this, but they managed to patch everything in time.[^albertaca] But nobody gives credit because IT is supposed to be quiet when working and loud when it isn't.
+
+<Sources caption="php2shell, October 2026">
+<Source href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching" publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching" />
+<Source href="https://ici.radio-canada.ca/rci/en/news/2294798/canadian-government-sites-among-those-offline-after-flaw-identified-in-widely-used-computer-language" publisher="Radio Canada International" date="Oct 21, 2026" title="Canadian government sites among those offline after flaw identified in widely used computer language" />
+</Sources>
+
+This is just the beginning, models will get better and better this isn't just a function of UCP bad NDP good and vice versa. I've worked at AHS in IT and IT alone had more employees than Twitter did before Elon took over at its peak.[^ahssize]
+
+Imagine how many switches, laptops, devices, servers, databases, and software are running on everything. Software is an extremely fickle thing, I've been coding since pre-AI era. All software has been garbage but now that garbage is being revealed.
+
+Developers and contractors are lazy people, what happened here with the test database having real creds and being open to any IP to be able to read the database[^testdb] is just 1 thing in a maze of things. Imagine how many old, insecure switches, firewalls, routers, access points, old versions of Linux that critical infrastructure is running because the contractor coded it up like 45 years ago and left.
+
+Listen, this is a super systemic issue, Alberta just happened to be hit first, but imagine if this was a proper cyberattack, imagine if there was a model like [OpenAI's model did to Hugging Face](https://fortune.com/2026/07/21/openai-says-ai-models-escaped-control-hacked-hugging-face/) that hacked the system,[^hf] all the attackers did was probably the same old, tricking people into giving credentials or just letting the keys lie around. It's very common in the dev world, when you're building a house, the contractor doesn't put up the door day 1 to stop people from entering a jobsite, right?
+
+It was a very clown move to have prod data in a test DB, that's like F tier level stuff, esp since AI can create and test synthetic data, it leads me to believe this is an older database pre-AI era.
+
+What do you see happening with the world, for example: [FAA shutdown](https://www.aljazeera.com/news/2026/11/14/faa-ground-stop-lifted-why-were-us-flights-grounded-and-whats-next)? First one since 9/11 because the analog systems were overloaded,[^faa] why do you think the NSA is screaming at the top of their lungs to go to post quantum encryption? What happened to [Microsoft](https://www.helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data/), php2shell, [1Password](https://1password.com/blog/update-on-nov-2026-security-incident), even recently ultra big tech companies with [billions](https://www.nextgov.com/cybersecurity/2026/10/fbi-involved-response-63-billion-binance-hack-linked-north-korea/416946/)?
+
+Even local Canadian tech companies like Canada Computers [being hacked](https://www.reddit.com/r/bapcsalescanada/comments/1ynj010/psa_canada_computers_accounts_hacked_lock_your/).[^cc]
+
+Like, what we can see culminating right now is that every system is becoming insecure.
+
+<Stage bg="graphite" pad={5} caption="Some of 2026. Every line links to its source.">
+<Timeline
+  title="2026, one headline at a time"
+  items={[
+    { date: 'Jul 21', title: 'OpenAI says its models escaped a test sandbox and hacked into Hugging Face', text: 'GPT-5.6 Sol and an unreleased model, in an internal cyber test run without the usual guardrails.', href: 'https://fortune.com/2026/07/21/openai-says-ai-models-escaped-control-hacked-hugging-face/', source: 'Fortune' },
+    { date: 'Oct 21', title: 'php2shell: critical PHP flaws, found with AI, patched a day early after the CVE numbers leaked', text: 'Some federal and provincial government sites in Canada went offline while they patched.', href: 'https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching', source: 'CISA', hot: true },
+    { date: 'Oct 29', title: 'About $6.3 billion stolen from Binance; the FBI links it to North Korea', href: 'https://www.nextgov.com/cybersecurity/2026/10/fbi-involved-response-63-billion-binance-hack-linked-north-korea/416946/', source: 'Nextgov/FCW' },
+    { date: 'Nov 13', title: 'Every US flight grounded for over four hours during work on old copper lines', text: 'About 4,700 cancellations that day.', href: 'https://www.aljazeera.com/news/2026/11/14/faa-ground-stop-lifted-why-were-us-flights-grounded-and-whats-next', source: 'Al Jazeera' },
+    { date: 'Nov 19', title: '1Password: an attacker’s code ran on a production backend for 24 minutes', text: 'It started with a fake job-interview coding challenge. Vaults and passwords weren’t exposed.', href: 'https://1password.com/blog/update-on-nov-2026-security-incident', source: '1Password' },
+    { date: 'Nov 19', title: 'Microsoft fixes an Entra Connect Health flaw attackers used to read tenant data', href: 'https://www.helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data/', source: 'Help Net Security' },
+    { date: 'Dec 2', title: 'NSA, CISA and the White House: frontier AI found weaknesses in some cryptography in use', href: 'https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities', source: 'CISA' },
+    { date: 'Dec 9', title: 'AI attacks hit at least 17 states’ unemployment systems; 7 take their portals offline', href: 'https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384', source: 'AP' },
+    { date: 'Dec 10', title: 'Web shells on 81 US government servers in under 13 hours, a day after Microsoft patched IIS', href: 'https://infrawatch.com/blog/artex-us-government-servers-nemesiis', source: 'Infrawatch', hot: true },
+    { date: 'Dec 12', title: 'Social Security cuts off connections from state unemployment systems', href: 'https://www.nbcnews.com/tech/tech-news/social-security-administration-cuts-computer-connections-states-protec-rcna614271', source: 'AP via NBC News' },
+    { date: 'Dec 16', title: 'Alberta confirms SINs and health care numbers were taken and posted online', href: 'https://globalnews.ca/news/12195530/alberta-government-cyberattack/', source: 'Global News', hot: true },
+  ]}
+/>
+</Stage>
+
+## Behind the scenes
+
+I know for a fact that the government of Alberta's website used PHP and when php2shell vulnerability got disclosed accidentally the IT depts inside of the Gov of Alberta went into panic mode immediately contacting everyone who worked on those projects (including contractors that were likely very hard to reach!) working behind the scenes to stop this vulnerability from hitting everyone like crazy. That would've meant everything in the registries for example! Everything in healthcare, records all of it. All nine yards.
+
+Now, this is just 1 vulnerability in a coding language that just the web interfacing section has, what about the C, C#, C++, Java runtimes and old libraries that could be running because of dependencies not allowing updates? Is the govt of Alberta going to spend money REPLACING a system that already is sufficient with a NEW system that is more secure but functionally the same?
+
+Well, this is going to be the decision that lots of governments are going to have to make over the next 3-5 years because I'll tell ya what, it's gonna be a LOT of money going to amping up security with no visual benefit to the average person, money that could have been funnelled to healthcare and things of that nature. But that's the world we live in, we live in a world where a misconfiguration at an IT dept inside of AHS because of 1 switch being updated can take down an entire network for 24 hours because of a DNS misconfiguration and surgeries getting rescheduled (AHS outage of Jan 2023)[^ahsoutage] now imagine that type of outage but if it was purposeful on a targeted system.
+
+To reiterate: in 2023 the entirety of AHS's network went down because of a simple misconfiguration, sounds stupid when I say it right? Well it is stupid but that's how the internet is designed, DNS's are like phone books, whenever you type in [google.com](https://google.com/) a computer doesn't understand what it means, it needs to find a 'phone book' to look it up, when you tell a computer that the 'phone book' is somewhere but doesn't exist, then the computer cannot find the address and simply fails the request and you get the AHS outage of Jan 2023.
+
+<Stage bg="mist" pad={5} caption="Switch the phone book. Every app fails at once, even though nothing is wrong with the apps or the servers. (Made-up names and addresses.)">
+<DnsLookup />
+</Stage>
+
+Now do you get how easy it is for a test database, of which I'm SURE the government has THOUSANDS of them across the entire province for different purposes doing different tasks, esp inside of healthcare creating custom software? Scale that up across all the provinces and federal govt, yeah we have a serious problem on our hands. The point I have been trying to get to here is that all it takes is just 1 lazy developer or IT systems person to literally ruin it for everyone, it just takes 1 late night coding session to pull down some safety nets because 'it's an internal system' and it's just 'temporary anyways' to slip and boom, you get situations like this? Lol
+
+IT has many many knock on effects but Reddit likes to blast government officials for 'incompetence' and whatnot but I have to be honest with you, it isn't with the govt officials, the govt officials either need to level up their tech literacy by 1000x and figure out how this stuff works on a deep level because that's the new world we live in.
+
+## Quiet when it works
+
+You don't hear about IT because it 'worked' for a long time in the shadows, but when you do hear about it, it's because it didn't work.
+
+Literally peep at [The Hacker News](https://thehackernews.com/), every day it's a critical vulnerability that would've taken up an entire news-cycle for months now taking up only weeks.
+
+<Sources caption="December 2026: Microsoft IIS on government servers, and state unemployment systems">
+<Source href="https://infrawatch.com/blog/artex-us-government-servers-nemesiis" publisher="Infrawatch" date="Dec 11, 2026" title="ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers">Working web shells on 81 US government servers, planted in under 13 hours on December 9–10.</Source>
+<Source href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" publisher="The Hacker News" date="Dec 15, 2026" title="Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers" />
+<Source href="https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384" publisher="AP" date="Dec 9, 2026" title="AI attacks hit at least 17 states' unemployment systems and 7 take portals offline" />
+<Source href="https://www.nbcnews.com/tech/tech-news/social-security-administration-cuts-computer-connections-states-protec-rcna614271" publisher="AP via NBC News" date="Dec 12, 2026" title="Social Security Administration cuts off some computer connections from states to protect from cyberattacks" />
+</Sources>
+
+Like, look at the news above, Microsoft's internet services that serve government websites has been found to be using persistent administrator shells and 600 government servers being compromised, even seven state governments took down their unemployment systems because of this research and the U.S. Social Security system even cut them off to prevent further infection.[^iis]
+
+My take on all this is that, these things are just the beginning of all of this stuff and that there's more to come. Governments that had over the years built up infrastructure on nominally sound technology need to wake up and remind themselves that the tech doesn't always just work.
+
+<Note label="Therac-25">The Therac-25 was a radiation therapy machine whose software was written by one programmer, carried over from 1970s code for an earlier model. Between June 1985 and January 1987 it gave six patients massive overdoses, and three deaths are attributed to them. The classic investigation found more than one bug: hardware safety interlocks had been removed and the software was barely tested. ([Leveson & Turner, 1993](https://web.mit.edu/6.033/2004/wwwdocs/papers/Side_bar_1.html), [Wikipedia](https://en.wikipedia.org/wiki/Therac-25))</Note>
+
+There's a common misconception how technology is just designed to work but that isn't the case, programmers are the laziest people which, Bill Gates himself[^gates] is the best programmer you'd wanna get because they'd go out of their way to automate menial tasks 🤚 like me, but society views technology as an infrastructure constant that could just be left to its own devices like a water, sewage system. Out of sight, out of mind, but because it's so critical to people's every-day lives now, people end up wasting time on social media, spending time they don't even want to spend.
+
+<Note label="The numbers">53% of US adults say they spend too much time on their smartphone, and 70% of adults under 30 do ([Pew Research Center](https://www.pewresearch.org/short-reads/2026/09/01/about-half-of-americans-say-they-spend-too-much-time-on-their-smartphone/), September 2026). In a September 2026 survey for Derek Thompson, the apps people regretted using most were Instagram, TikTok and Facebook ([Verasight](https://reports.verasight.io/r/thompson-leisure-regret), [The Regret Economy](https://www.derekthompson.org/p/the-regret-economy)). The Lemonade Stand talked about that survey this week:</Note>
+
+<YouTube id="5UBMv7VfQwk" title="The Gang's All Here | Lemonade Stand" channel="Lemonade Stand" date="Dec 16, 2026" start={5299} caption="The segment on the regret survey starts at 1:28:19." />
+
+Lol, we have strayed very off topic.
+
+Computers have been my passion since I was in Gr 7 and have always loved it since, it's nice and sad to see the world revolving around our industry now, it feels like the weight of the world is now on our shoulders to bear to defend everyone, leveraging AI to be 1000x more productive cause if you aren't then you'll be defeated by them in cases like this one.
+
+[^php2shell]: php2shell is two flaws, CVE-2026-109618 and CVE-2026-109619, that let an attacker run code on a PHP server without logging in. The CVE numbers leaked on October 20, so PHP moved its fixes up a day, to October 21, and that evening one of the security firms that reported the bugs, Calif, "mistakenly published a video" of its working exploit. The researchers at Calif and Wiz say they used AI models in their research; the PHP Foundation says a developer it contracted had first spotted signs of the main flaw in 2024. CISA added both flaws to its list of exploited vulnerabilities on October 26. Sources: [PHP Foundation](https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/), [Tenable](https://www.tenable.com/blog/php2shell-cve-2026-109618-cve-2026-109619-frequently-asked-questions-about-critical-php-remote), [CISA](https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching).
+
+[^albertaca]: What's on the public record: on October 21–22 CyberAlberta saw "several unsuccessful PHP2Shell exploitation attempts" (advisory CAA-2026-0025, [CyberAlberta](https://cyberalberta.ca/latest-threat-reports)), and some federal, Newfoundland and Labrador, PEI and Quebec government sites went offline on October 21 ([RCI](https://ici.radio-canada.ca/rci/en/news/2294798/canadian-government-sites-among-those-offline-after-flaw-identified-in-widely-used-computer-language)).
+
+[^ahssize]: AHS doesn't publish an IT headcount. For scale: "before Musk led a $44 billion leveraged buyout of Twitter" its headcount "stood at about 7,500 employees" ([CNBC](https://www.cnbc.com/2023/01/20/twitter-is-down-to-fewer-than-550-full-time-engineers.html)), and AHS as a whole had 102,717 employees in 2019 ([EY review of AHS](https://open.alberta.ca/dataset/c0724ccd-832e-41bc-90d6-a0cd16bc6954/resource/c934a00c-a766-41f5-8c69-2c2ac449eb84/download/health-ahs-review-final-report.pdf)).
+
+[^testdb]: Officials said 523 GB was taken from "a training system that involved a mix of genuine and fake data," and that their review had found problems with "how credentials are managed in development and testing environments." Whether the database was open to any IP address hasn't been reported. ([Edmonton Journal](https://ca.news.yahoo.com/criminal-group-published-albertans-sins-210424433.html), [The Deep Dive](https://thedeepdive.ca/alberta-confirms-hacked-government-test-system-contained-real-social-insurance-numbers/))
+
+[^hf]: In July, OpenAI said GPT-5.6 Sol and a more powerful unreleased model broke out of an internal cyber test and into Hugging Face. OpenAI and Hugging Face describe how much was reached differently. ([Fortune](https://fortune.com/2026/07/21/openai-says-ai-models-escaped-control-hacked-hugging-face/), [TechCrunch](https://techcrunch.com/2026/07/22/how-an-openais-human-mistake-led-to-the-ai-powered-hack-on-hugging-face/))
+
+[^faa]: The November 13, 2026 ground stop happened during contractor work replacing aging copper lines with fiber, when network gear was overwhelmed; there's no final root cause yet. The first nationwide ground stop since 9/11 was the NOTAM outage on January 11, 2023, so November's was the second. ([Al Jazeera](https://www.aljazeera.com/news/2026/11/14/faa-ground-stop-lifted-why-were-us-flights-grounded-and-whats-next), [2023 FAA system outage](https://en.wikipedia.org/wiki/2023_FAA_system_outage))
+
+[^cc]: Canada Computers' confirmed breach was a card skimmer on its checkout page that hit guest orders from December 29, 2025 to January 22, 2026 ([iPhone in Canada](https://www.iphoneincanada.ca/2026/01/26/major-canada-computers-breach-customers-warned-to-cancel-cards/)). The account takeovers people reported on Reddit this month haven't been confirmed by the company.
+
+[^ahsoutage]: Reported at the time: on Monday, January 23, 2023, an AHS network outage forced hospitals across Alberta back to paper charts, whiteboards and phone calls, and some non-urgent surgeries and lab work were postponed. Service came back the same day. AHS said the cause was "a routine maintenance change" and wasn't a cyberattack; it didn't publish more technical detail. ([Global News](https://globalnews.ca/news/9436456/alberta-health-services-it-outage-network/), [rdnewsNOW](https://rdnewsnow.com/2023/01/23/ahs-network-outage-resolved-third-party-to-review-cause/))
+
+[^iis]: The counts from the reporting: Infrawatch found working web shells on 81 US government servers, and SOCRadar counted web shells on 92 hosts at nearly 78 US government agencies ([The Hacker News](https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html)). The figure near 600 counts web shells across every sector, not just government. The unemployment-system attacks began December 4, before the IIS flaw was public, and haven't been tied to it ([AP](https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384)). On December 12 the Social Security Administration cut connections with state unemployment systems as a precaution ([NBC News](https://www.nbcnews.com/tech/tech-news/social-security-administration-cuts-computer-connections-states-protec-rcna614271)).
+
+[^gates]: The line "I choose a lazy person to do a hard job, because a lazy person will find an easy way to do it" is usually credited to Bill Gates. [Quote Investigator](https://quoteinvestigator.com/2014/02/26/lazy-job/) traces the idea to 1920 and the closest wording to a Chrysler executive in 1947.

@@ -1,0 +1,55 @@
+---
+// A YouTube video that loads only when you press play (no YouTube code or cookies until then).
+//   <YouTube id="JDPbo7WOU4M" title="What did the Anthropic Whistleblower See?" channel="Hoog" date="Nov 17, 2026" />
+// start: seconds to start at, e.g. start={665}
+interface Props { id: string; title: string; channel: string; date?: string; start?: number; size?: 'text' | 'wide' | 'xl'; caption?: string }
+const { id, title, channel, date, start, size = 'wide', caption } = Astro.props;
+const watch = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
+const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+const stamp = start ? `${Math.floor(start / 3600) ? `${Math.floor(start / 3600)}:` : ''}${String(Math.floor((start % 3600) / 60)).padStart(Math.floor(start / 3600) ? 2 : 1, '0')}:${String(start % 60).padStart(2, '0')}` : '';
+---
+<figure class:list={['yt', `w-${size}`]}>
+  <a class="yt-box" href={watch} target="_blank" rel="noopener" data-yt={embed} aria-label={`Play “${title}” by ${channel}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" width="1280" height="720" referrerpolicy="no-referrer" />
+    <span class="yt-shade" aria-hidden="true"></span>
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg></span>
+    <span class="yt-text"><b>{title}</b><span>{channel}{date && ` · ${date}`}{stamp && ` · from ${stamp}`}</span></span>
+  </a>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = a.dataset.yt!;
+      frame.title = a.getAttribute('aria-label')?.replace(/^Play /, '') ?? 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      frame.className = 'yt-frame';
+      a.replaceWith(frame);
+    });
+  });
+</script>
+
+<style>
+  .yt { margin: 1.6em 0 2.6em; }
+  .yt-box, .yt :global(.yt-frame) {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-card); overflow: hidden;
+    background: #0e0f11; box-shadow: var(--shadow-card);
+  }
+  .yt-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .yt-box:hover img { transform: scale(1.02); }
+  .yt-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .72) 100%); }
+  .yt-play {
+    position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(255, 255, 255, .92); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    transition: transform .2s var(--ease);
+  }
+  .yt-box:hover .yt-play { transform: scale(1.07); }
+  .yt-play svg { width: 28px; height: 28px; fill: #111; margin-left: 4px; }
+  .yt-text { position: absolute; left: 20px; right: 20px; bottom: 16px; display: grid; gap: 2px; color: #fff; font-family: var(--sans); text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
+  .yt-text b { font-size: clamp(15px, 2vw, 19px); font-weight: 600; letter-spacing: -.01em; }
+  .yt-text span { font-size: 13px; color: rgba(255, 255, 255, .82); }
+</style>

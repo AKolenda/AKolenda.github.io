@@ -1,0 +1,178 @@
+---
+// Interactive: sail west from Lisbon. A few degrees at the start decide where you land,
+// and turning for Canada late costs more than aiming there from the start.
+// A flat map and straight lines on it: it's a picture of the idea, not a navigation chart.
+---
+<div class="boat" data-boat>
+  <svg class="boat-map" viewBox="0 0 800 380" role="img" aria-label="Map of the North Atlantic from Lisbon to the east coast of North America, with the boat's course drawn on it">
+    <defs>
+      <linearGradient id="boat-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a44" /><stop offset="1" stop-color="#132036" /></linearGradient>
+      <pattern id="boat-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.04)" /></pattern>
+    </defs>
+    <rect width="800" height="380" fill="url(#boat-sea)" />
+    <rect width="800" height="380" fill="url(#boat-grid)" />
+    <g class="land" data-land></g>
+    <path class="course-late" data-late d="" />
+    <path class="course-direct" data-direct d="" />
+    <path class="course" data-course d="" />
+    <circle class="landfall" data-landfall r="6" cx="-20" cy="-20" />
+    <g data-labels></g>
+  </svg>
+  <div class="boat-ui">
+    <label class="boat-slide">
+      <span>Nudge the starting heading <output data-deg>0°</output></span>
+      <input type="range" min="-4" max="24" step="0.5" value="0" data-heading aria-label="Starting heading change in degrees" />
+    </label>
+    <p class="boat-read" aria-live="polite"><b data-where>Bahamas</b><span data-shift></span></p>
+    <label class="boat-check"><input type="checkbox" data-showlate /> Show the late turn for Canada</label>
+    <p class="boat-late" data-latetext hidden></p>
+  </div>
+</div>
+
+<script>
+  type P = [number, number];
+  // lon/lat, roughly traced
+  const americas: P[] = [[-84.9, 29.8], [-83.2, 29.0], [-82.6, 27.6], [-81.8, 26.1], [-81.0, 25.1], [-80.4, 25.2], [-80.1, 26.7], [-80.6, 28.4], [-81.3, 29.9], [-81.4, 30.7], [-80.9, 32.0], [-79.9, 32.8], [-78.9, 33.7], [-77.9, 34.2], [-76.5, 34.7], [-75.5, 35.3], [-75.9, 36.6], [-75.6, 37.7], [-75.1, 38.4], [-74.1, 39.6], [-74.0, 40.5], [-72.0, 40.9], [-70.6, 41.5], [-70.0, 41.8], [-70.6, 42.6], [-70.2, 43.6], [-68.8, 44.3], [-67.0, 44.8], [-66.1, 43.8], [-65.3, 43.5], [-63.6, 44.6], [-61.0, 45.3], [-60.0, 46.0], [-59.4, 47.5], [-56.5, 46.9], [-53.0, 46.7], [-52.7, 47.6], [-53.5, 49.5], [-55.6, 51.6], [-56.5, 52.0]];
+  const cuba: P[] = [[-84.9, 21.9], [-83.0, 23.0], [-80.9, 23.2], [-79.0, 22.4], [-77.2, 21.6], [-75.6, 21.0], [-74.2, 20.2], [-75.5, 20.0], [-77.7, 19.9], [-80.0, 21.8], [-82.5, 22.0], [-84.9, 21.9]];
+  const bahamas: P[][] = [
+    [[-79.0, 26.8], [-77.9, 26.8], [-77.0, 26.5], [-77.6, 26.4], [-78.7, 26.5]],
+    [[-78.2, 25.2], [-77.4, 25.1], [-77.6, 24.2], [-78.3, 24.4]],
+    [[-76.8, 25.6], [-76.1, 25.2], [-75.6, 24.3], [-76.3, 24.6]],
+    [[-75.5, 23.7], [-74.8, 23.2], [-75.2, 22.9]],
+    [[-73.8, 22.4], [-73.0, 22.2], [-73.4, 21.2], [-74.0, 21.6]],
+  ];
+  const europe: P[] = [[0, 52], [0, 49.4], [-1.6, 49.6], [-4.7, 48.5], [-4.5, 47.8], [-2.2, 47.1], [-1.2, 46.0], [-1.5, 43.4], [-4.0, 43.5], [-8.0, 43.7], [-9.3, 43.0], [-8.9, 42.0], [-8.8, 40.5], [-9.5, 38.8], [-8.8, 37.9], [-8.9, 37.0], [-7.4, 37.2], [-6.0, 36.1], [-5.6, 36.0], [-5.9, 35.8], [-6.9, 34.1], [-8.6, 33.2], [-9.8, 30.6], [-11.5, 28.3], [-13.2, 27.6], [-14.9, 25.0], [-16.5, 22.3], [-17.1, 20.8], [0, 20.8]];
+  const britain: P[] = [[-5.7, 50.0], [-3.0, 50.6], [0, 50.8], [0, 52], [-4.2, 52], [-5.3, 51.7], [-4.0, 51.2]];
+  const ireland: P[] = [[-10.4, 51.6], [-9.0, 51.5], [-6.2, 52.1], [-6.0, 52], [-10.2, 52]];
+
+  const places: [string, number, number][] = [['Cuba', -79.0, 22.0], ['Key West', -81.8, 24.6], ['Miami', -80.2, 25.8], ['the Bahamas', -77.3, 25.0], ['Cape Canaveral', -80.6, 28.4], ['Jacksonville', -81.4, 30.3], ['Charleston', -79.9, 32.8], ['Cape Hatteras', -75.5, 35.3], ['Norfolk', -76.0, 36.9], ['New Jersey', -74.1, 39.6], ['New York', -74.0, 40.6], ['Cape Cod', -70.0, 41.7], ['Maine', -68.8, 44.3], ['Nova Scotia', -65.5, 43.7], ['Halifax', -63.6, 44.6], ['Cape Breton', -60.2, 46.0], ['Newfoundland', -53.5, 47.5]];
+  const lisbon: P = [-9.14, 38.72], nassau: P = [-77.35, 25.06], halifax: P = [-63.57, 44.65];
+
+  const K = Math.cos((35 * Math.PI) / 180), S = 11.49;
+  const proj = ([lon, lat]: P): P => [(lon + 85) * K * S, (52 - lat) * S];
+  const unproj = ([x, y]: P): P => [x / (K * S) - 85, 52 - y / S];
+  const path = (pts: P[], close = true) => pts.map((p, i) => `${i ? 'L' : 'M'}${proj(p)[0].toFixed(1)} ${proj(p)[1].toFixed(1)}`).join('') + (close ? 'Z' : '');
+  const km = (a: P, b: P) => {
+    const r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  };
+  const fmt = (n: number) => `${Math.round(n / 10) * 10}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  // every coastline segment the course can hit
+  const segs: [P, P][] = [];
+  const addSegs = (pts: P[], closed: boolean) => { const q = pts.map(proj); for (let i = 0; i < q.length - (closed ? 0 : 1); i++) segs.push([q[i], q[(i + 1) % q.length]]); };
+  addSegs(americas, false); addSegs(cuba, true); bahamas.forEach((b) => addSegs(b, true));
+
+  const hit = (o: P, d: P): P | null => {
+    let best: P | null = null, bestT = Infinity;
+    for (const [a, b] of segs) {
+      const ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((a[0] - o[0]) * ey - (a[1] - o[1]) * ex) / den;
+      const u = ((a[0] - o[0]) * d[1] - (a[1] - o[1]) * d[0]) / den;
+      if (t > 1 && u >= 0 && u <= 1 && t < bestT) { bestT = t; best = [o[0] + d[0] * t, o[1] + d[1] * t]; }
+    }
+    return best;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-boat]').forEach((root) => {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const land = $('[data-land]');
+    const ns = 'http://www.w3.org/2000/svg';
+    const shape = (d: string, cls = '') => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); if (cls) p.setAttribute('class', cls); land.appendChild(p); };
+    shape(path([...americas, [-85, 52], [-85, 29.8]]));
+    shape(path(cuba)); bahamas.forEach((b) => shape(path(b)));
+    shape(path(europe)); shape(path(britain)); shape(path(ireland));
+
+    const labels = $('[data-labels]');
+    const label = (p: P, text: string, cls: string, dx = 8, dy = 4) => {
+      const [x, y] = proj(p);
+      const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', String(x)); c.setAttribute('cy', String(y)); c.setAttribute('r', '3.5'); c.setAttribute('class', `pin ${cls}`);
+      const t = document.createElementNS(ns, 'text'); t.setAttribute('x', String(x + dx)); t.setAttribute('y', String(y + dy)); t.setAttribute('class', `lbl ${cls}`); t.textContent = text;
+      labels.append(c, t);
+    };
+    label(lisbon, 'Lisbon', 'home', -46, -8);
+    label(halifax, 'Halifax', 'goal', 8, -6);
+
+    const o = proj(lisbon), base = proj(nassau);
+    const baseAng = Math.atan2(base[1] - o[1], base[0] - o[0]);
+    const input = $<HTMLInputElement>('[data-heading]');
+    const lateBox = $<HTMLInputElement>('[data-showlate]');
+    const baseHit = hit(o, [Math.cos(baseAng), Math.sin(baseAng)])!;
+
+    const draw = () => {
+      const deg = Number(input.value);
+      // positive = turn north: heading west on a map whose y grows downward, a larger angle points further up
+      const ang = baseAng + (deg * Math.PI) / 180;
+      const p = hit(o, [Math.cos(ang), Math.sin(ang)]);
+      $('[data-deg]').textContent = `${deg > 0 ? '+' : ''}${deg}°${deg > 0 ? ' north' : deg < 0 ? ' south' : ''}`;
+      if (!p) {
+        $('[data-course]').setAttribute('d', `M${o[0]} ${o[1]}L${o[0] + Math.cos(ang) * 900} ${o[1] + Math.sin(ang) * 900}`);
+        $('[data-landfall]').setAttribute('cx', '-20');
+        $('[data-where]').textContent = 'Misses everything on this map';
+        $('[data-shift]').textContent = '';
+        return;
+      }
+      $('[data-course]').setAttribute('d', `M${o[0]} ${o[1]}L${p[0]} ${p[1]}`);
+      const lf = $('[data-landfall]'); lf.setAttribute('cx', String(p[0])); lf.setAttribute('cy', String(p[1]));
+      const ll = unproj(p);
+      const near = places.reduce((a, b) => (km(ll, [b[1], b[2]]) < km(ll, [a[1], a[2]]) ? b : a));
+      $('[data-where]').textContent = `Lands near ${near[0]}`;
+      const off = km(ll, unproj(baseHit));
+      $('[data-shift]').textContent = deg === 0 ? 'Aimed straight at the Bahamas.' : `${fmt(off)} km from where the straight course lands.`;
+
+      // the late turn: three quarters of the way to the Bahamas, then north to Halifax
+      const show = lateBox.checked;
+      const mid: P = [o[0] + (baseHit[0] - o[0]) * 0.75, o[1] + (baseHit[1] - o[1]) * 0.75];
+      const h = proj(halifax);
+      $('[data-late]').setAttribute('d', show ? `M${o[0]} ${o[1]}L${mid[0]} ${mid[1]}L${h[0]} ${h[1]}` : '');
+      $('[data-direct]').setAttribute('d', show ? `M${o[0]} ${o[1]}L${h[0]} ${h[1]}` : '');
+      const lt = $<HTMLElement>('[data-latetext]');
+      lt.hidden = !show;
+      if (show) {
+        const midLL = unproj(mid);
+        const direct = km(lisbon, halifax), late = km(lisbon, midLL) + km(midLL, halifax);
+        lt.innerHTML = `Aim for Halifax from the start: <b>${fmt(direct)} km</b>. Head for the Bahamas, then turn north three-quarters of the way: <b>${fmt(late)} km</b> in all, about ${Math.round((late / direct - 1) * 100)}% farther.`;
+      }
+    };
+    input.addEventListener('input', draw);
+    lateBox.addEventListener('change', draw);
+    draw();
+  });
+</script>
+
+<style>
+  .boat { width: 100%; text-align: left; font: 400 14px/1.45 var(--sans); color: #e8eaef; background: #101a2c; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -30px rgba(0, 0, 0, .7); }
+  .boat-map { display: block; width: 100%; height: auto; }
+  .boat-map :global(.land path) { fill: #2c3a52; stroke: #3d4e6b; stroke-width: 1; }
+  .course { fill: none; stroke: #ffb36b; stroke-width: 2.5; stroke-dasharray: 6 5; animation: boat-sail 1s linear infinite; }
+  .course-direct { fill: none; stroke: #7ee0b5; stroke-width: 2; }
+  .course-late { fill: none; stroke: #ff7a7a; stroke-width: 2; stroke-dasharray: 3 4; }
+  .landfall { fill: #ffb36b; stroke: #fff; stroke-width: 2; }
+  .boat-map :global(.pin) { fill: #fff; }
+  .boat-map :global(.pin.goal) { fill: #7ee0b5; }
+  .boat-map :global(.lbl) { font: 600 12px var(--sans); fill: #dfe4ee; paint-order: stroke; stroke: #101a2c; stroke-width: 3px; }
+  .boat-map :global(.lbl.goal) { fill: #7ee0b5; }
+  @keyframes boat-sail { to { stroke-dashoffset: -22; } }
+  .boat-ui { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 24px; padding: 14px 18px 16px; border-top: 1px solid rgba(255, 255, 255, .07); align-items: center; }
+  .boat-slide { display: grid; gap: 6px; font-size: 13px; color: #b9c0cc; }
+  .boat-slide output { color: #ffb36b; font-weight: 600; margin-left: 6px; }
+  .boat-slide input { width: 100%; accent-color: #ffb36b; }
+  .boat-read { display: grid; gap: 2px; font-size: 13px; color: #b9c0cc; }
+  .boat-read b { font-size: 16px; color: #fff; }
+  .boat-check { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #dfe4ee; cursor: pointer; }
+  .boat-check input { accent-color: #7ee0b5; width: 16px; height: 16px; }
+  .boat-late { grid-column: 1 / -1; font-size: 13.5px; color: #c9cfda; }
+  .boat-late :global(b) { color: #fff; }
+  @media (max-width: 640px) {
+    .boat-ui { grid-template-columns: 1fr; }
+    /* the map shrinks to about half size on a phone, so draw labels and pins bigger */
+    .boat-map :global(.lbl) { font-size: 24px; stroke-width: 5px; }
+    .boat-map :global(.pin) { r: 7px; }
+    .landfall { r: 10px; }
+    .course { stroke-width: 4; }
+    .course-direct, .course-late { stroke-width: 3.5; }
+  }
+  @media (prefers-reduced-motion: reduce) { .course { animation: none; } }
+</style>
