@@ -8,11 +8,11 @@ series: IT is quiet when it works
 part: 1
 ---
 
-*Computer Information Systems graduate and a working IT Information Systems person.*
+Computer Information Systems graduate and a working IT Information Systems person.
 
 <Note label="What this is about">On December 16, 2026 the Government of Alberta confirmed that Albertans' personal information had been accessed in a cyberattack. A criminal group posted names, dates of birth, addresses, social insurance numbers and health care numbers online. Officials said the data came from a training system that held a mix of genuine and fake data.</Note>
 
-<Sources>
+<Sources bg="valley">
 <Source href="https://ca.news.yahoo.com/criminal-group-published-albertans-sins-210424433.html" publisher="Edmonton Journal" date="Dec 17, 2026" title="Criminal group published Albertans' SINs, names, health care numbers in cyberattack" />
 <Source href="https://www.alberta.ca/cybersecurity-incident" publisher="Government of Alberta" date="Updated Dec 2026" title="Cybersecurity incident" />
 </Sources>
@@ -21,7 +21,7 @@ This could have been significantly worse. Like 100x worse. I know for a fact fro
 
 Well in late Oct there is a vulnerability that was accidentally leaked[^php2shell] in a critical system that almost the entire interfacing web uses, PHP, that means literally everyone was susceptible to this and nobody was excluded from it. Now imagine, every single record that the gov of Alberta ever has being vulnerable because of an exploit AI found in code that the majority of the internet uses? What kind of a disaster that would've been. I know from people who are close with the matter that the gov was very close to shutting down [Alberta.ca](https://www.alberta.ca/) because of this, but they managed to patch everything in time.[^albertaca] But nobody gives credit because IT is supposed to be quiet when working and loud when it isn't.
 
-<Sources caption="php2shell, October 2026">
+<Sources bg="peaks" caption="php2shell, October 2026">
 <Source href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching" publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching" />
 <Source href="https://ici.radio-canada.ca/rci/en/news/2294798/canadian-government-sites-among-those-offline-after-flaw-identified-in-widely-used-computer-language" publisher="Radio Canada International" date="Oct 21, 2026" title="Canadian government sites among those offline after flaw identified in widely used computer language" />
 </Sources>
@@ -45,7 +45,7 @@ Listen, this is a super systemic issue, Alberta just happened to be hit first, b
 
 It was a very clown move to have prod data in a test DB, that's like F tier level stuff, esp since AI can create and test synthetic data, it leads me to believe this is an older database pre-AI era.
 
-<Stage bg="graphite" pad={5} caption="Illustration with made-up rows: generated test records sitting next to rows copied from production, behind a shared login.">
+<Stage bg="ridge" pad={5} caption="Illustration with made-up rows: generated test records sitting next to rows copied from production, behind a shared login.">
 <TrainingTable />
 </Stage>
 
@@ -55,7 +55,7 @@ Even local Canadian tech companies like Canada Computers [being hacked](https://
 
 Like, what we can see culminating right now is that every system is becoming insecure.
 
-<Stage bg="graphite" pad={5} caption="Some of 2026. Every line links to its source.">
+<Stage bg="lake" pad={5} caption="Some of 2026. Every line links to its source.">
 <Timeline
   title="2026, one headline at a time"
   items={[
@@ -84,7 +84,7 @@ Well, this is going to be the decision that lots of governments are going to hav
 
 To reiterate: in 2023 the entirety of AHS's network went down because of a simple misconfiguration, sounds stupid when I say it right? Well it is stupid but that's how the internet is designed, DNS's are like phone books, whenever you type in [google.com](https://google.com/) a computer doesn't understand what it means, it needs to find a 'phone book' to look it up, when you tell a computer that the 'phone book' is somewhere but doesn't exist, then the computer cannot find the address and simply fails the request and you get the AHS outage of Jan 2023.
 
-<Stage bg="mist" pad={5} caption="Switch the phone book. Every app fails at once, even though nothing is wrong with the apps or the servers. (Made-up names and addresses.)">
+<Stage bg="snowfield" pad={5} caption="Switch the phone book. Every app fails at once, even though nothing is wrong with the apps or the servers. (Made-up names and addresses.)">
 <DnsLookup />
 </Stage>
 
@@ -98,7 +98,7 @@ You don't hear about IT because it 'worked' for a long time in the shadows, but 
 
 Literally peep at [The Hacker News](https://thehackernews.com/), every day it's a critical vulnerability that would've taken up an entire news-cycle for months now taking up only weeks.
 
-<Sources caption="December 2026: Microsoft IIS on government servers, and state unemployment systems">
+<Sources bg="dunes" caption="December 2026: Microsoft IIS on government servers, and state unemployment systems">
 <Source href="https://infrawatch.com/blog/artex-us-government-servers-nemesiis" publisher="Infrawatch" date="Dec 11, 2026" title="ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers">Working web shells on 81 US government servers, planted in under 13 hours on December 9–10.</Source>
 <Source href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" publisher="The Hacker News" date="Dec 15, 2026" title="Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers" />
 <Source href="https://abcnews.com/US/wireStory/ai-attacks-hit-17-states-unemployment-systems-7-138804384" publisher="AP" date="Dec 9, 2026" title="AI attacks hit at least 17 states' unemployment systems and 7 take portals offline" />

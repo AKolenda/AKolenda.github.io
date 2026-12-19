@@ -1,10 +1,10 @@
 ---
-// A pull quote from a source, set large.
+// A pull quote from a source, set large, with no box.
 //   <Quote by="Canadian Centre for Cyber Security" source="National Cyber Threat Assessment 2027–2028" href="https://...">
 //   Advanced state actors will almost certainly continue collecting encrypted information...
 //   </Quote>
 interface Props { by: string; source?: string; href?: string; size?: 'text' | 'wide' }
-const { by, source, href, size = 'wide' } = Astro.props;
+const { by, source, href, size = 'text' } = Astro.props;
 ---
 <figure class:list={['qt', `w-${size}`]}>
   <blockquote><slot /></blockquote>
@@ -15,12 +15,17 @@ const { by, source, href, size = 'wide' } = Astro.props;
 </figure>
 
 <style>
-  .qt { margin: 1.6em 0 2.4em; padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 40px); border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); position: relative; }
-  .qt::before { content: "“"; position: absolute; top: -6px; left: 18px; font: 400 92px/1 var(--serif); color: rgba(37, 71, 208, .18); }
-  blockquote { position: relative; font: 400 clamp(20px, 2.4vw, 25px)/1.45 var(--serif); color: var(--ink); text-wrap: pretty; }
+  .qt { margin: 1.9em 0 2.4em; position: relative; }
+  .qt::before {
+    content: "“"; position: absolute; top: -.02em; right: calc(100% + .12em);
+    font: 400 clamp(56px, 6vw, 84px)/1 var(--serif); color: var(--accent); opacity: .35;
+  }
+  @media (max-width: 899px) { .qt::before { position: static; display: block; height: .5em; margin-bottom: .05em; } }
+  blockquote { font: 500 clamp(21px, 2.1vw, 26px)/1.42 var(--serif); letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
   blockquote :global(p + p) { margin-top: .7em; }
-  figcaption { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 13.5px/1.4 var(--sans); color: var(--muted); }
+  figcaption { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 2px 10px; font: 400 14px/1.45 var(--sans); color: var(--muted); }
   .qt-by { font-weight: 600; color: var(--ink); }
+  .qt-by::before { content: "— "; font-weight: 400; color: var(--faint); }
   figcaption a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
   figcaption a:hover { color: var(--accent); }
 </style>

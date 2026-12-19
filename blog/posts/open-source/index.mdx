@@ -15,7 +15,7 @@ Most of my client work is private. It's the ERP or CRM a company runs on, and it
 
 [OpenXplorer](https://openxplorer.app) is a file manager for Linux that works like the Windows 11 File Explorer. I built it for Zorin OS first, and it runs on Ubuntu, Debian, Fedora, openSUSE, Arch and anywhere Flatpak runs. It's written in Rust as a native GTK 4 app.
 
-<Stage bg="storm" caption="OpenXplorer, shown with made-up sample files">
+<Stage bg="peaks" caption="OpenXplorer, shown with made-up sample files">
 ![OpenXplorer showing a Documents folder in the Details view](./openxplorer-light.png)
 </Stage>
 
@@ -41,7 +41,7 @@ It's AGPL-3.0, has over 400 stars on GitHub, and ships a new release most weeks.
 
 [Win RDP](https://winrdp.app) is a remote desktop client for reaching Windows from Linux, also in Rust. Its engine is IronRDP (more on that below), through a fork that adds Microsoft's reliable UDP transport. It offers UDP v1, v2 and v3, falls back to TCP on its own when UDP can't connect, and carries the clipboard, audio, microphone and printers across.
 
-<Stage bg="dusk" caption="A Windows session in Win RDP, connected over UDP v2">
+<Stage bg="dunes" caption="A Windows session in Win RDP, connected over UDP v2">
 ![A Windows 11 Settings window inside a Win RDP session window](./winrdp-session.png)
 </Stage>
 
@@ -64,7 +64,7 @@ On a clean network the two are level, because the frame rate is set by how often
 
 [IronRDP](https://github.com/Devolutions/IronRDP) is Devolutions' Rust implementation of Microsoft's Remote Desktop Protocol, and the engine under Win RDP. Eighteen of my pull requests have been merged so far. The first one, in September, added reliable UDP data transfer (MS-RDPEUDP versions 1 and 2). Since then I've added a Linux clipboard backend and printer redirection on Linux and macOS, fixed sessions that Windows moves onto the UDP tunnel, and made graphics decoding faster.
 
-<Stage bg="graphite" pad={5} caption="Some of my merged IronRDP pull requests">
+<Stage bg="ridge" pad={5} caption="Some of my merged IronRDP pull requests">
 <MergedPRs
   repo="Devolutions/IronRDP"
   total={18}

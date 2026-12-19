@@ -1,5 +1,6 @@
 ---
-// A short aside set apart from the text.
+// A short aside: my context or a fact-check next to the text, set apart without a box.
+// On wide screens the label hangs in the left margin; on phones it sits above.
 //   <Note>Everything here runs on the free tier.</Note>
 //   <Note label="Heads up">This needs QuickBooks Online, not Desktop.</Note>
 interface Props { label?: string }
@@ -11,8 +12,15 @@ const { label = 'Note' } = Astro.props;
 </aside>
 
 <style>
-  .note { margin: .4em 0 1.8em; padding: 16px 20px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font: 400 15.5px/1.6 var(--sans); color: var(--soft); }
-  .note-label { display: block; font: 600 12px/1.4 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-  .note-body :global(p + p) { margin-top: .6em; }
-  .note-body :global(a) { text-decoration: underline; text-underline-offset: .2em; }
+  .note {
+    position: relative; margin: .3em 0 2em; padding: .15em 0 .15em 22px; border-left: 2px solid var(--line-2);
+    font: 400 .9em/1.7 var(--serif); color: var(--soft); text-wrap: pretty;
+  }
+  .note-label { display: block; font: 600 11.5px/1.5 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  @media (min-width: 1180px) {
+    .note-label { position: absolute; right: calc(100% + 24px); top: .55em; width: 160px; margin: 0; text-align: right; text-wrap: balance; }
+  }
+  .note-body :global(p + p) { margin-top: .7em; }
+  .note-body :global(a) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--link-line); }
+  .note-body :global(a:hover) { color: var(--accent); text-decoration-color: currentColor; }
 </style>

@@ -47,7 +47,11 @@ A picture on its own line becomes a card a little wider than the text.
 
 ## Stage: a screenshot over scenery
 
-`bg` is `aurora`, `dusk`, `storm`, `graphite`, `mist`, or your own photo (`bg={photo}` after `import photo from './photo.jpg'`). Add `bleed` for a tall screenshot that runs off the bottom, and `window` to draw a title bar on a screenshot that has none.
+`bg` is a landscape photo (`peaks`, `valley`, `fog`, `ridge`, `lake`, `dunes`, `snowfield`), a drawn backdrop (`aurora`, `dusk`, `storm`, `graphite`, `mist`), or your own photo (`bg={photo}` after `import photo from './photo.jpg'`). Add `bleed` for a tall screenshot that runs off the bottom, and `window` to draw a title bar on a screenshot that has none.
+
+<Stage bg="peaks" caption="peaks, one of the landscape photos">
+![OpenXplorer](../open-source/openxplorer-light.png)
+</Stage>
 
 ```mdx
 <Stage bg="dusk" caption="A Windows session over UDP v2">
@@ -146,6 +150,30 @@ Anything you can build for the web can go in a post. Demos live in `blog/src/dem
 ```
 
 <Note label="Heads up">This needs QuickBooks Online, not Desktop.</Note>
+
+## Sources: the articles behind a claim
+
+Each `Source` is drawn as a browser window over a landscape and links to the article. `bg` takes any Stage backdrop.
+
+```mdx
+<Sources bg="valley" caption="Where this comes from">
+<Source href="https://www.cisa.gov/..." publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching" />
+<Source href="https://..." publisher="Radio Canada International" date="Oct 21, 2026" title="Canadian government sites among those offline" />
+</Sources>
+```
+
+<Sources bg="valley" caption="Where this comes from">
+<Source href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching" publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching" />
+<Source href="https://ici.radio-canada.ca/rci/en/news/2294798/canadian-government-sites-among-those-offline-after-flaw-identified-in-widely-used-computer-language" publisher="Radio Canada International" date="Oct 21, 2026" title="Canadian government sites among those offline after flaw identified in widely used computer language" />
+</Sources>
+
+## Quote
+
+```mdx
+<Quote by="Canadian Centre for Cyber Security" source="National Cyber Threat Assessment" href="https://...">
+State actors will almost certainly continue collecting encrypted information.
+</Quote>
+```
 
 ## Code
 
