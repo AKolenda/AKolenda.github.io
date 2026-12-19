@@ -1,0 +1,77 @@
+---
+// A drawn chart, log scale: physical qubits needed to break RSA-2048 (by year of the estimate) against the
+// machines built so far. No script; the numbers are in the markup.
+//   <Stage bg="graphite"><QubitGap /></Stage>
+interface Row { label: string; sub: string; value: number; shown: string; kind: 'need' | 'have' }
+const rows: Row[] = [
+  { label: '2019 estimate', sub: 'Gidney & Ekerå · 8 hours', value: 20_000_000, shown: '20 million', kind: 'need' },
+  { label: '2025 estimate', sub: 'Gidney · under a week', value: 1_000_000, shown: 'under 1 million', kind: 'need' },
+  { label: '2026 preprint', sub: 'Pinnacle · newer error-correcting codes', value: 100_000, shown: 'under 100,000', kind: 'need' },
+  { label: 'Caltech atom array', sub: '2025 · stores qubits, no computation yet', value: 6_100, shown: '6,100', kind: 'have' },
+  { label: 'IBM Nighthawk', sub: '2025', value: 120, shown: '120', kind: 'have' },
+  { label: 'Google Willow', sub: '2024', value: 105, shown: '105', kind: 'have' },
+  { label: 'Quantinuum Helios', sub: '2025', value: 98, shown: '98', kind: 'have' },
+];
+// Axis from 10 to 100,000,000 qubits.
+const lo = 1, hi = 8;
+const pos = (v: number) => ((Math.log10(v) - lo) / (hi - lo)) * 100;
+const ticks = [
+  { v: 10, t: '10' }, { v: 1_000, t: '1,000' }, { v: 100_000, t: '100,000' }, { v: 10_000_000, t: '10 million' },
+];
+---
+<figure class="qg" aria-label="Physical qubits needed to break RSA-2048, by estimate, compared with machines built so far. Log scale.">
+  <div class="qg-legend">
+    <span class="qg-key need">Needed to break RSA-2048</span>
+    <span class="qg-key have">Machines built so far</span>
+    <span class="qg-scale">Physical qubits, log scale</span>
+  </div>
+  <div class="qg-rows">
+    {rows.map((r) => (
+      <div class:list={['qg-row', r.kind]}>
+        <div class="qg-name"><b>{r.label}</b><span>{r.sub}</span></div>
+        <div class="qg-track">
+          {ticks.map((t) => <i style={`left:${pos(t.v)}%`} />)}
+          <div class="qg-bar" style={`width:${pos(r.value)}%`}><span>{r.shown}</span></div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="qg-axis" aria-hidden="true">
+    <div></div>
+    <div class="qg-ticks">{ticks.map((t) => <span style={`left:${pos(t.v)}%`}>{t.t}</span>)}</div>
+  </div>
+</figure>
+
+<style>
+  .qg {
+    width: min(100%, 860px); padding: 20px 22px 14px; border-radius: 16px; text-align: left;
+    background: #16171a; color: #e6e7ea; font: 400 14px/1.4 var(--sans);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -28px rgba(0, 0, 0, .7);
+  }
+  .qg-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: #a8adb6; margin-bottom: 16px; }
+  .qg-key::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .qg-key.need::before { background: #f0865a; }
+  .qg-key.have::before { background: #7f9cff; }
+  .qg-scale { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: #7d838d; }
+  .qg-rows { display: grid; gap: 10px; }
+  .qg-row, .qg-axis { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .qg-row.need + .qg-row.have { margin-top: 10px; }
+  .qg-name b { display: block; font-weight: 500; font-size: 13.5px; color: #e6e7ea; }
+  .qg-name span { display: block; font-size: 11.5px; color: #8b919b; }
+  .qg-track { position: relative; height: 26px; }
+  .qg-track i { position: absolute; top: -5px; bottom: -5px; width: 1px; background: rgba(255, 255, 255, .07); }
+  .qg-bar { position: relative; height: 100%; border-radius: 5px; min-width: 4px; }
+  .need .qg-bar { background: linear-gradient(90deg, #8a3a1c, #f0865a); }
+  .have .qg-bar { background: linear-gradient(90deg, #2c3f8f, #7f9cff); }
+  .qg-bar span { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font: 500 12.5px/1 var(--mono); color: #e6e7ea; white-space: nowrap; }
+  .need .qg-bar span { left: auto; right: 8px; color: #fff; }
+  .qg-ticks { position: relative; height: 20px; margin-top: 6px; }
+  .qg-ticks span { position: absolute; transform: translateX(-50%); font: 500 11px/1 var(--mono); color: #7d838d; white-space: nowrap; top: 4px; }
+  .qg-ticks span:first-child { transform: none; }
+  @media (max-width: 620px) {
+    .qg { padding: 16px 14px 10px; }
+    .qg-row, .qg-axis { grid-template-columns: 1fr; gap: 4px; }
+    .qg-axis > div:first-child { display: none; }
+    .qg-scale { margin-left: 0; }
+  }
+</style>

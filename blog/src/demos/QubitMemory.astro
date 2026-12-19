@@ -1,0 +1,109 @@
+---
+// Interactive: drag the number of qubits and watch how many amplitudes a classical computer would have to store.
+//   <Stage bg="graphite"><QubitMemory /></Stage>
+---
+<div class="qm" data-qubit-memory>
+  <div class="qm-top">
+    <label class="qm-k" for="qm-n">Qubits</label>
+    <output class="qm-n" data-n>10</output>
+  </div>
+  <input id="qm-n" type="range" min="1" max="64" value="10" step="1" aria-describedby="qm-readout" />
+
+  <div class="qm-grid" data-grid aria-hidden="true"></div>
+  <p class="qm-big" data-toobig hidden>Too many to draw. At 20 qubits there would already be a million dots.</p>
+
+  <dl class="qm-out" id="qm-readout" aria-live="polite">
+    <div><dt>Amplitudes inside</dt><dd data-amps>1,024</dd></div>
+    <div><dt>Memory to store them</dt><dd data-mem>16 KB</dd><span class="qm-sub" data-cmp>fits in a phone</span></div>
+    <div><dt>What one measurement gives back</dt><dd class="mono" data-bits>0110100111</dd><span class="qm-sub" data-bitsub>10 bits, at random</span></div>
+  </dl>
+</div>
+
+<script>
+  const fmtInt = (n: bigint) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const units = ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+  function fmtBytes(bytes: number) {
+    let i = 0;
+    while (bytes >= 1024 && i < units.length - 1) { bytes /= 1024; i++; }
+    const v = bytes >= 100 ? Math.round(bytes) : bytes >= 10 ? Math.round(bytes) : Math.round(bytes * 10) / 10;
+    return `${v.toLocaleString('en-US')} ${units[i]}`;
+  }
+  function compare(bytes: number) {
+    const laptop = 16 * 1024 ** 3;
+    if (bytes <= 8 * 1024 ** 3) return 'fits in a phone';
+    if (bytes <= laptop) return 'fits in a laptop';
+    const n = bytes / laptop;
+    return `the memory of ${Math.round(n).toLocaleString('en-US')} laptops`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-qubit-memory]').forEach((root) => {
+    const input = root.querySelector('input')!;
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const tooBig = root.querySelector<HTMLElement>('[data-toobig]')!;
+    const set = (sel: string, text: string) => { root.querySelector(sel)!.textContent = text; };
+
+    const render = () => {
+      const n = Number(input.value);
+      const amps = 1n << BigInt(n);
+      set('[data-n]', String(n));
+      set('[data-amps]', fmtInt(amps));
+      // 16 bytes per amplitude: two 64-bit floats (a complex number).
+      const bytes = 16 * 2 ** n;
+      set('[data-mem]', fmtBytes(bytes));
+      set('[data-cmp]', compare(bytes));
+      let bits = '';
+      for (let i = 0; i < n; i++) bits += Math.random() < 0.5 ? '0' : '1';
+      set('[data-bits]', bits);
+      set('[data-bitsub]', `${n} bit${n === 1 ? '' : 's'}, at random`);
+      input.style.setProperty('--p', `${((n - 1) / 63) * 100}%`);
+
+      if (n <= 10) {
+        tooBig.hidden = true;
+        grid.hidden = false;
+        const count = 2 ** n;
+        grid.style.setProperty('--cols', String(2 ** Math.ceil(n / 2)));
+        grid.style.setProperty('--size', n <= 4 ? '18px' : n <= 6 ? '12px' : n <= 8 ? '8px' : '5px');
+        if (grid.childElementCount !== count) {
+          grid.replaceChildren(...Array.from({ length: count }, () => document.createElement('i')));
+        }
+      } else {
+        grid.hidden = true;
+        tooBig.hidden = false;
+      }
+    };
+    input.addEventListener('input', render);
+    render();
+  });
+</script>
+
+<style>
+  .qm {
+    width: min(100%, 620px); padding: 22px 22px 20px; border-radius: 16px; text-align: left;
+    background: rgba(255, 255, 255, .96); color: var(--ink); font: 400 14px/1.45 var(--sans);
+    box-shadow: 0 0 0 1px rgba(15, 18, 25, .07), 0 30px 60px -28px rgba(15, 18, 25, .45);
+  }
+  .qm-top { display: flex; align-items: baseline; justify-content: space-between; }
+  .qm-k { font-weight: 600; font-size: 13px; color: var(--muted); }
+  .qm-n { font: 600 34px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    --p: 14%;
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 14px 0 18px; border-radius: 6px; cursor: pointer;
+    background: linear-gradient(to right, var(--accent) var(--p), var(--line) var(--p));
+  }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(15, 18, 25, .2), 0 2px 6px rgba(15, 18, 25, .25); }
+  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(15, 18, 25, .2), 0 2px 6px rgba(15, 18, 25, .25); }
+  .qm-grid {
+    --cols: 32; --size: 5px;
+    display: grid; grid-template-columns: repeat(var(--cols), var(--size)); gap: 3px; justify-content: center;
+    min-height: 120px; align-content: center; padding: 10px 0 18px;
+  }
+  .qm-grid :global(i) { width: var(--size); height: var(--size); border-radius: 50%; background: var(--accent); opacity: .85; }
+  .qm-grid[hidden], .qm-big[hidden] { display: none; }
+  .qm-big { min-height: 120px; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 0 12px 18px; }
+  .qm-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .qm-out dt { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .qm-out dd { font: 600 17px/1.25 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .qm-out dd.mono { font: 500 14px/1.35 var(--mono); }
+  .qm-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  @media (max-width: 560px) { .qm-out { grid-template-columns: 1fr; } .qm { padding: 18px 16px; } }
+</style>

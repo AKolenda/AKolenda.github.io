@@ -8,5 +8,9 @@ import Browser from '../components/Browser.astro';
 import Note from '../components/Note.astro';
 import MergedPRs from '../demos/MergedPRs.astro';
 import TypeOnce from '../demos/TypeOnce.astro';
+import QubitMemory from '../demos/QubitMemory.astro';
+import Interference from '../demos/Interference.astro';
+import QubitGap from '../demos/QubitGap.astro';
+import MoscaClock from '../demos/MoscaClock.astro';
 
-export const mdxComponents = { Figure, Stage, Row, Video, Compare, Browser, Note, MergedPRs, TypeOnce };
+export const mdxComponents = { Figure, Stage, Row, Video, Compare, Browser, Note, MergedPRs, TypeOnce, QubitMemory, Interference, QubitGap, MoscaClock };
