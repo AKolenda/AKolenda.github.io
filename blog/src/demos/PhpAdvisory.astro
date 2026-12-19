@@ -1,0 +1,60 @@
+---
+// Drawn close-up of the php2shell fix: the two CVEs, the fixed versions, and the dates. Facts from Tenable's FAQ and CISA.
+const cves = ['CVE-2026-109618', 'CVE-2026-109619'];
+const fixed = ['8.5.12', '8.4.27', '8.3.36', '8.2.35'];
+---
+<div class="adv">
+  <div class="adv-head">
+    <span class="adv-badge">php2shell</span>
+    <span class="adv-title">PHP security release</span>
+    <span class="adv-date">October 21, 2026</span>
+  </div>
+  <ul class="adv-cves">
+    {cves.map((c) => (
+      <li>
+        <code>{c}</code>
+        <span class="adv-score"><b>9.2</b> Critical</span>
+        <span class="adv-what">Remote code execution, no login needed</span>
+      </li>
+    ))}
+  </ul>
+  <div class="adv-fixed">
+    <span class="adv-k">Fixed in</span>
+    {fixed.map((v) => <span class="adv-ver">PHP {v}</span>)}
+    <span class="adv-note">7.4–8.1: source backports only</span>
+  </div>
+  <ol class="adv-dates">
+    <li><b>Oct 17</b><span>First exploit attempt seen</span></li>
+    <li><b>Oct 20</b><span>CVE numbers leak; release moved up a day</span></li>
+    <li><b>Oct 21</b><span>Fixes ship</span></li>
+    <li><b>Oct 26</b><span>On CISA's exploited list</span></li>
+  </ol>
+</div>
+
+<style>
+  .adv { width: min(100%, 1180px); text-align: left; font: 400 18px/1.45 var(--sans); color: #0b0d12; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 40px 80px -36px rgba(0, 0, 0, .35); }
+  .adv-head { display: flex; align-items: center; gap: 14px; padding: 22px 28px; border-bottom: 1px solid #eceef1; }
+  .adv-badge { font: 600 15px/1 var(--mono); color: #fff; background: #b42318; padding: 7px 10px; border-radius: 8px; }
+  .adv-title { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+  .adv-date { font-size: 16px; margin-left: 8px; color: #6a707b; }
+  .adv-cves { list-style: none; }
+  .adv-cves li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 18px; padding: 22px 28px; border-bottom: 1px solid #f0f1f3; }
+  .adv-cves code { font: 500 18px/1 var(--mono); color: #0b0d12; background: #f3f4f6; padding: 8px 10px; border-radius: 8px; }
+  .adv-what { color: #4a4f59; }
+  .adv-score { display: inline-flex; align-items: baseline; gap: 6px; font-size: 15px; font-weight: 600; color: #b42318; background: #fdecea; padding: 6px 10px; border-radius: 999px; }
+  .adv-score b { font-size: 20px; }
+  .adv-fixed { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 22px 28px; background: #fafbfc; border-bottom: 1px solid #f0f1f3; }
+  .adv-k { font-size: 15px; font-weight: 600; color: #6a707b; margin-right: 4px; }
+  .adv-ver { font: 500 17px/1 var(--mono); color: #0f7a59; background: #e6f6ee; padding: 8px 10px; border-radius: 8px; }
+  .adv-note { font-size: 15px; color: #6a707b; margin-left: 6px; }
+  .adv-dates { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .adv-dates li { display: grid; gap: 4px; padding: 22px 28px; border-right: 1px solid #f0f1f3; }
+  .adv-dates li:last-child { border-right: 0; }
+  .adv-dates b { font-size: 21px; letter-spacing: -.01em; }
+  .adv-dates span { font-size: 15.5px; color: #4a4f59; }
+  @media (max-width: 640px) {
+    .adv { font-size: 15px; } .adv-cves li { grid-template-columns: auto 1fr; padding: 16px 18px; } .adv-what { grid-column: 1 / -1; }
+    .adv-cves code { font-size: 14px; } .adv-title { font-size: 19px; } .adv-dates b { font-size: 17px; }
+    .adv-dates { grid-template-columns: 1fr 1fr; } .adv-dates li:nth-child(2) { border-right: 0; }
+  }
+</style>

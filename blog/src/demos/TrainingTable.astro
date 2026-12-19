@@ -1,0 +1,51 @@
+---
+// Illustration (made-up rows): a test database where generated records sit next to rows copied from production.
+const rows = [
+  ['1042', 'Test Patient 01', '•••-•••-001', '0000-00001', 'generated'],
+  ['1043', 'Jordan M.', '•••-•••-418', '9•••-••372', 'copied from prod'],
+  ['1044', 'Test Patient 02', '•••-•••-002', '0000-00002', 'generated'],
+  ['1045', 'Priya S.', '•••-•••-906', '7•••-••105', 'copied from prod'],
+  ['1046', 'Alex R.', '•••-•••-233', '4•••-••861', 'copied from prod'],
+  ['1047', 'Test Patient 03', '•••-•••-003', '0000-00003', 'generated'],
+];
+---
+<div class="tt">
+  <div class="tt-bar">
+    <span class="tt-db">training_db</span><span class="tt-sep">/</span><span>patients</span>
+    <span class="tt-env">TEST</span>
+    <span class="tt-key">Shared login in a config file</span>
+  </div>
+  <table>
+    <thead><tr><th>id</th><th>name</th><th>SIN</th><th>health no.</th><th>where it came from</th></tr></thead>
+    <tbody>
+      {rows.map(([id, name, sin, hn, src]) => (
+        <tr class:list={{ real: src !== 'generated' }}>
+          <td>{id}</td><td>{name}</td><td>{sin}</td><td>{hn}</td>
+          <td><span class="tt-src">{src}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tt { width: min(100%, 900px); text-align: left; border-radius: 14px; overflow: hidden; background: #fff; font: 400 14px/1.4 var(--sans); color: #0b0d12; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 40px 80px -36px rgba(0, 0, 0, .55); }
+  .tt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 18px; background: #f6f7f9; border-bottom: 1px solid #eceef1; font: 500 13.5px/1 var(--mono); color: #4a4f59; }
+  .tt-db { color: #0b0d12; }
+  .tt-sep { color: #b0b5bd; }
+  .tt-env { font: 600 11px/1 var(--sans); letter-spacing: .06em; color: #7a5a00; background: #fff1cc; padding: 5px 7px; border-radius: 6px; }
+  .tt-key { margin-left: auto; font: 500 12px/1 var(--sans); color: #b42318; background: #fdecea; padding: 6px 9px; border-radius: 999px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 600 12px/1 var(--sans); color: #6a707b; padding: 12px 18px; border-bottom: 1px solid #eceef1; }
+  td { padding: 12px 18px; border-bottom: 1px solid #f2f3f5; font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+  td:nth-child(2) { font-family: var(--sans); font-size: 14.5px; }
+  tr:last-child td { border-bottom: 0; }
+  tr.real td { background: #fff6f5; }
+  .tt-src { font: 500 12px/1 var(--sans); color: #6a707b; background: #f0f1f3; padding: 5px 8px; border-radius: 999px; }
+  tr.real .tt-src { color: #b42318; background: #fdecea; }
+  @media (max-width: 640px) {
+    th:nth-child(1), td:nth-child(1), th:nth-child(4), td:nth-child(4) { display: none; }
+    td, th { padding: 10px 8px; font-size: 12.5px; } td:nth-child(2) { font-size: 13px; white-space: normal; }
+    .tt-key { margin-left: 0; }
+  }
+</style>

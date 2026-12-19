@@ -5,6 +5,8 @@ date: 2026-12-19T17:00:00
 cover: aurora
 series: IT is quiet when it works
 part: 2
+hero: ./hero.jpg
+heroAlt: Quotes and deadlines from the NSA, CISA, NIST and the Canadian Centre for Cyber Security over a dusk landscape
 ---
 
 The biggest threat in the world right now isn't AI models breaking into systems by hacking into them and finding exploits on a case-by-case basis, it's AI accelerating physics and mathematical discoveries that could lead to real working high-qubit quantum computers which can effectively break all current cryptography.
@@ -27,6 +29,10 @@ I give it 5-9 years from now before AI makes a breakthrough in a discovery over 
 
 We already see [state actors](https://www.cyber.gc.ca/sites/default/files/national-cyber-threat-assessment-2027-2028.pdf) actively collecting data that is currently encrypted under this schema, what is it called, take the data now, store it and decrypt it later? It's going to be only with enough time that these stored, encrypted messages that had been sent and collected years prior, including SIN's, SSN's, healthcare numbers and everything relevant in these government databases is collected through a [man in the middle attack](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a) that we will then see state actors be able to start decrypting each other's messages.[^hndl]
 
+<Stage bg="mist" pad={5} caption="Harvest now, decrypt later: the copy is made today, the damage happens the day the key exchange breaks.">
+<HndlFlow />
+</Stage>
+
 <Quote by="Canadian Centre for Cyber Security" source="National Cyber Threat Assessment 2027–2028" href="https://www.cyber.gc.ca/sites/default/files/national-cyber-threat-assessment-2027-2028.pdf">
 We assess that advanced state actors will almost certainly continue collecting encrypted information with long-term intelligence value to decrypt it with future quantum computing capability, a practice known as “harvest now, decrypt later.”
 </Quote>
@@ -36,6 +42,10 @@ We assess that advanced state actors will almost certainly continue collecting e
 ## The old gear
 
 Remember what I was saying about [the old switches, firewalls](/blog/this-could-have-been-100x-worse/)? Guess what, Cisco and Dell aren't going to update those because it's not profitable, they're going to sell everyone a new switch that handles post-quantum cryptography. Which means... Guess what? That means we will have dead EOL networking equipment who knows where with routers, access points and everything being compromised 1 day, people need to wake up that this isn't a specific party of left/right wing politics, this is more than that.[^gear]
+
+<Stage bg="storm" pad={5} caption="Illustration: a made-up rack. Supported gear can get post-quantum crypto by software update; gear past its end of support has to be replaced.">
+<GearRack />
+</Stage>
 
 <Quote by="Canadian Centre for Cyber Security" source="Roadmap for the migration to post-quantum cryptography (ITSM.40.001)" href="https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf">
 It may not be feasible to transition some legacy systems to use PQC without a full system replacement.

@@ -26,6 +26,15 @@ Well in late Oct there is a vulnerability that was accidentally leaked[^php2shel
 <Source href="https://ici.radio-canada.ca/rci/en/news/2294798/canadian-government-sites-among-those-offline-after-flaw-identified-in-widely-used-computer-language" publisher="Radio Canada International" date="Oct 21, 2026" title="Canadian government sites among those offline after flaw identified in widely used computer language" />
 </Sources>
 
+<Stage bg="mist" bleed="corner" pad={5} ratio="16/8" caption="php2shell: two critical flaws in PHP, fixed on October 21, 2026 (Tenable, CISA)">
+<PhpAdvisory />
+</Stage>
+
+<Row tone="mist" cols={2} ratio="4/3" caption="How many sites run PHP, and how early the attacks started (Tenable)">
+<StatTile value="69.3%" label="of websites with a known server-side language run PHP" source="W3Techs, via Tenable" tone="blue" />
+<StatTile value="4 days" label="before the fix shipped, the first exploit attempt was already seen" source="Amazon Threat Intelligence, Oct 17" tone="red" />
+</Row>
+
 This is just the beginning, models will get better and better this isn't just a function of UCP bad NDP good and vice versa. I've worked at AHS in IT and IT alone had more employees than Twitter did before Elon took over at its peak.[^ahssize]
 
 Imagine how many switches, laptops, devices, servers, databases, and software are running on everything. Software is an extremely fickle thing, I've been coding since pre-AI era. All software has been garbage but now that garbage is being revealed.
@@ -35,6 +44,10 @@ Developers and contractors are lazy people, what happened here with the test dat
 Listen, this is a super systemic issue, Alberta just happened to be hit first, but imagine if this was a proper cyberattack, imagine if there was a model like [OpenAI's model did to Hugging Face](https://fortune.com/2026/07/21/openai-says-ai-models-escaped-control-hacked-hugging-face/) that hacked the system,[^hf] all the attackers did was probably the same old, tricking people into giving credentials or just letting the keys lie around. It's very common in the dev world, when you're building a house, the contractor doesn't put up the door day 1 to stop people from entering a jobsite, right?
 
 It was a very clown move to have prod data in a test DB, that's like F tier level stuff, esp since AI can create and test synthetic data, it leads me to believe this is an older database pre-AI era.
+
+<Stage bg="graphite" pad={5} caption="Illustration with made-up rows: generated test records sitting next to rows copied from production, behind a shared login.">
+<TrainingTable />
+</Stage>
 
 What do you see happening with the world, for example: [FAA shutdown](https://www.aljazeera.com/news/2026/11/14/faa-ground-stop-lifted-why-were-us-flights-grounded-and-whats-next)? First one since 9/11 because the analog systems were overloaded,[^faa] why do you think the NSA is screaming at the top of their lungs to go to post quantum encryption? What happened to [Microsoft](https://www.helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data/), php2shell, [1Password](https://1password.com/blog/update-on-nov-2026-security-incident), even recently ultra big tech companies with [billions](https://www.nextgov.com/cybersecurity/2026/10/fbi-involved-response-63-billion-binance-hack-linked-north-korea/416946/)?
 

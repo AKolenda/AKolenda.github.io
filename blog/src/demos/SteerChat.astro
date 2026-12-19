@@ -1,0 +1,40 @@
+---
+// Illustration (made-up): steering a coding agent. One nudge early changes where the work lands.
+---
+<div class="sc">
+  <div class="sc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>agent · orders-app</span></div>
+  <div class="sc-body">
+    <div class="msg me"><p>Add a CSV export to the orders page.</p></div>
+    <div class="msg ai">
+      <span class="who">Agent</span>
+      <ol><li>Write a CSV writer in <code>lib/csv.ts</code></li><li>Add an Export button to the orders table</li><li>Stream every row from the orders API</li></ol>
+      <span class="head off">Heading: build it from scratch · 6 files</span>
+    </div>
+    <div class="msg me nudge"><p>We already have <code>lib/export</code>. Use that, and match the Export menu on the invoices page.</p><span class="tag">a small push north</span></div>
+    <div class="msg ai">
+      <span class="who">Agent</span>
+      <ol><li>Reuse <code>exportRows()</code> from <code>lib/export</code></li><li>Copy the invoices page's Export menu</li><li>Add one end-to-end test</li></ol>
+      <span class="head on">Course corrected · 2 files</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sc { width: min(100%, 900px); text-align: left; border-radius: 16px; overflow: hidden; background: #16171b; font: 400 15px/1.5 var(--sans); color: #e6e7ea; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -30px rgba(0, 0, 0, .7); }
+  .sc-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #1d1f24; border-bottom: 1px solid rgba(255, 255, 255, .06); font: 500 12.5px/1 var(--mono); color: #8b929e; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3c42; }
+  .sc-body { display: grid; gap: 14px; padding: 20px; }
+  .msg { max-width: 78%; padding: 12px 14px; border-radius: 14px; }
+  .me { justify-self: end; background: #2547d0; color: #fff; border-bottom-right-radius: 4px; }
+  .me code { background: rgba(255, 255, 255, .18); color: #fff; }
+  .ai { justify-self: start; background: #222429; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); border-bottom-left-radius: 4px; }
+  .who { display: block; font: 600 11.5px/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: #8b929e; margin-bottom: 8px; }
+  ol { padding-left: 1.2em; display: grid; gap: 4px; }
+  code { font: 500 13px/1 var(--mono); padding: 2px 5px; border-radius: 5px; background: #2d3036; color: #e6e7ea; }
+  .head { display: inline-block; margin-top: 10px; font: 600 12px/1 var(--sans); padding: 6px 9px; border-radius: 999px; }
+  .head.off { color: #ffb4a8; background: rgba(255, 107, 74, .14); }
+  .head.on { color: #9fe3c2; background: rgba(61, 220, 132, .14); }
+  .nudge { position: relative; }
+  .tag { display: block; margin-top: 6px; font: 600 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #c9d4ff; }
+  @media (max-width: 640px) { .msg { max-width: 92%; } }
+</style>

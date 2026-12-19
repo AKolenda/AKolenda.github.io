@@ -36,7 +36,7 @@ const html = wrapPictures(raw, 'row-item');
   .row-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); align-items: start; }
   @media (max-width: 640px) {
     .row[data-cols='3'][data-even] .row-grid, .row[data-cols='4'] .row-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .row[data-cols='2']:not(.ratio) .row-grid, .row[data-cols='3']:not([data-even]) .row-grid { grid-template-columns: 1fr; }
+    .row[data-cols='2'] .row-grid, .row[data-cols='3']:not([data-even]) .row-grid { grid-template-columns: 1fr; }
   }
   .row-grid > :global(*) { min-width: 0; margin: 0; }
   .row-grid :global(img) { width: 100%; }
