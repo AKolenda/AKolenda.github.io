@@ -1,12 +1,12 @@
-// The blog at andrija.ca/blog/. Posts live in ./posts, one folder per post.
-// `npm run dev` serves the blog at http://localhost:4321/blog/ and the rest of the site (/, /resume/, /assets/...) from the repo root,
+// The home page (the résumé, src/pages/index.astro) and the blog at andrija.ca/blog/. Posts live in ./posts, one folder per post.
+// `npm run dev` serves both at http://localhost:4321/ and the rest of the site (/automation/, /assets/, /demo/...) from the repo root,
 // so links, fonts and the live demos work exactly like they do on andrija.ca.
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import codeTheme from './src/lib/code-theme.mjs';
+import codeTheme, { codeThemeDark } from './src/lib/code-theme.mjs';
 
 const siteRoot = fileURLToPath(new URL('..', import.meta.url));
 const blogDir = fileURLToPath(new URL('.', import.meta.url));
@@ -23,7 +23,7 @@ function serveSiteRoot() {
   return {
     name: 'serve-site-root',
     apply: 'serve',
-    // Runs after Astro has added its middleware, then jumps ahead of it (Astro answers paths outside the base with a 404).
+    // Runs after Astro has added its middleware, then jumps ahead of it. Anything that isn't a file in the repo falls through to Astro.
     configureServer: (server) => () => {
       server.middlewares.stack.unshift({ route: '', handle: (req, res, next) => {
         const url = decodeURIComponent((req.url || '/').split('?')[0]);
@@ -45,14 +45,15 @@ function serveSiteRoot() {
 
 export default defineConfig({
   site: 'https://andrija.ca',
-  base: '/blog',
   trailingSlash: 'ignore',
   integrations: [mdx()],
   devToolbar: { enabled: false },
   markdown: {
-    shikiConfig: { theme: codeTheme, wrap: false },
+    shikiConfig: { themes: { light: codeTheme, dark: codeThemeDark }, defaultColor: 'light', wrap: false },
   },
   vite: {
     plugins: [serveSiteRoot()],
+    // the home page optimizes pictures that live in the repo root (/projects, /assets, /res)
+    server: { fs: { allow: [siteRoot] } },
   },
 });

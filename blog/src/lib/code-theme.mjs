@@ -20,3 +20,26 @@ export default {
     { scope: ['markup.deleted'], settings: { foreground: '#b42318' } },
   ],
 };
+
+// The same roles, for dark mode.
+export const codeThemeDark = {
+  name: 'andrija-dark',
+  type: 'dark',
+  colors: { 'editor.background': '#18191d', 'editor.foreground': '#dfe2e7' },
+  tokenColors: [
+    { settings: { foreground: '#dfe2e7' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#6f7682', fontStyle: 'italic' } },
+    { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.control', 'keyword.operator.new', 'keyword.operator.expression', 'variable.language'], settings: { foreground: '#c4a3ff' } },
+    { scope: ['entity.name.function', 'support.function', 'meta.function-call entity.name.function'], settings: { foreground: '#93a9ff' } },
+    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#7fd9b0' } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'support.constant'], settings: { foreground: '#ffb86b' } },
+    { scope: ['entity.name.type', 'support.type', 'support.class', 'entity.name.class', 'entity.other.inherited-class'], settings: { foreground: '#ff9ac6' } },
+    { scope: ['punctuation', 'meta.brace', 'keyword.operator', 'punctuation.separator', 'punctuation.terminator'], settings: { foreground: '#8b929e' } },
+    { scope: ['entity.name.tag'], settings: { foreground: '#93a9ff' } },
+    { scope: ['entity.other.attribute-name'], settings: { foreground: '#c4a3ff' } },
+    { scope: ['support.type.property-name', 'meta.object-literal.key', 'variable.other.property'], settings: { foreground: '#dfe2e7' } },
+    { scope: ['markup.heading'], settings: { foreground: '#93a9ff', fontStyle: 'bold' } },
+    { scope: ['markup.inserted'], settings: { foreground: '#7fd9b0' } },
+    { scope: ['markup.deleted'], settings: { foreground: '#ff8a80' } },
+  ],
+};
