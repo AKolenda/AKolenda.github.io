@@ -10,7 +10,7 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const postUrl = (post: Post) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${post.id}/`;
+export const postUrl = (post: Post) => `/blog/${post.id}/`;
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

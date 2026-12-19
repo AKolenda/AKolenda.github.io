@@ -27,7 +27,7 @@ const columns = cols ?? (count === 4 ? 2 : Math.min(3, Math.max(1, count)));
 const html = wrapPictures(raw, 'row-item');
 ---
 <figure class:list={['row', `w-${size}`, `tone-${tone}`, `fit-${fit}`, { ratio: !!ratio }]} data-cols={columns} data-even={count % 2 === 0 ? '' : undefined}>
-  <div class="row-grid" style={`--cols:${columns};${ratio ? `--ratio:${ratio};` : ''}`}><Fragment set:html={html} /></div>
+  <div class:list={['row-grid', { 'light-scope': tone !== 'none' }]} style={`--cols:${columns};${ratio ? `--ratio:${ratio};` : ''}`}><Fragment set:html={html} /></div>
   {caption && <figcaption class="cap">{caption}</figcaption>}
 </figure>
 

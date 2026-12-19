@@ -2,10 +2,10 @@
 // One post: andrija.ca/blog/<folder name>/
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import PostCard from '../components/PostCard.astro';
-import { mdxComponents } from '../lib/mdx-components';
-import { getPosts, formatDate, postUrl } from '../lib/posts';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { mdxComponents } from '../../lib/mdx-components';
+import { getPosts, formatDate, postUrl } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();

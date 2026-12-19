@@ -26,7 +26,7 @@ const html = unwrapMedia(await Astro.slots.render('default'));
 const boxRatio = ratio ?? (bleed ? '16/9' : undefined);
 ---
 <figure class:list={['stage', `w-${size}`, { bleed }]}>
-  <div class="stage-box" style={`--pad:${pad}%;${boxRatio ? `aspect-ratio:${boxRatio};` : ''}`}>
+  <div class="stage-box light-scope" style={`--pad:${pad}%;${boxRatio ? `aspect-ratio:${boxRatio};` : ''}`}>
     <Backdrop bg={bg} />
     <div class="stage-in">
       {win ? (

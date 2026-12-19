@@ -26,7 +26,7 @@ const summary = Astro.slots.has('default') ? await Astro.slots.render('default')
   .src-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
   .src-meta b { font-weight: 600; color: var(--accent); }
   .src-title { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-  .src-sum { font: 400 15.5px/1.5 var(--serif); color: #4a4f59; }
+  .src-sum { font: 400 15.5px/1.5 var(--serif); color: var(--soft); }
   .src-host { margin-top: auto; padding-top: 4px; font-size: 12.5px; color: var(--faint); }
   .src:hover .src-host { color: var(--accent); }
 </style>

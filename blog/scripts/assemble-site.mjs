@@ -1,5 +1,6 @@
 // Puts together exactly what andrija.ca serves, in _site/ at the repo root:
-// every file in the repo that git doesn't ignore (minus dotfiles and the blog's source), plus the built blog at /blog/.
+// every file in the repo that git doesn't ignore (minus dotfiles and the blog's source), plus the Astro build on top:
+// the home page (/), the blog (/blog/) and their assets (/_astro/).
 // .github/workflows/pages.yml runs this on every push to master; `npm run site` runs it to preview locally.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,5 +30,5 @@ for (const file of files) {
   fs.copyFileSync(src, dest);
   copied++;
 }
-fs.cpSync(blogDist, path.join(out, 'blog'), { recursive: true });
-console.log(`_site/ ready: ${copied} site files plus the blog at /blog/.`);
+fs.cpSync(blogDist, out, { recursive: true });
+console.log(`_site/ ready: ${copied} site files plus the home page and the blog.`);
