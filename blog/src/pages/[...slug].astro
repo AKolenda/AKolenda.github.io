@@ -5,7 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { mdxComponents } from '../lib/mdx-components';
-import { getPosts, formatDate } from '../lib/posts';
+import { getPosts, formatDate, postUrl } from '../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,7 +16,11 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const { title, description, date, updated, hero, heroAlt, draft } = post.data;
 const og = hero ? await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 }) : null;
-const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 2);
+const all = await getPosts();
+const { series, part } = post.data;
+const parts = series ? all.filter((p) => p.data.series === series).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0)) : [];
+const next = parts.find((p) => (p.data.part ?? 0) > (part ?? 0));
+const more = all.filter((p) => p.id !== post.id && !(next && p.id === next.id)).slice(0, 2);
 ---
 <Base title={`${title} | Andrija Kolenda`} description={description} image={og ? new URL(og.src, Astro.site).href : undefined} imageAlt={heroAlt} type="article" published={date}>
   <main class="post">
@@ -31,6 +35,16 @@ const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 2);
           {draft && <span class="draft-tag">Draft</span>}
         </p>
         <h1 class="post-title">{title}</h1>
+        {parts.length > 1 && (
+          <nav class="series" aria-label={`Series: ${series}`}>
+            <span class="series-name">{series}</span>
+            <ol>
+              {parts.map((p) => (
+                <li>{p.id === post.id ? <span aria-current="page">{p.data.part}. {p.data.title}</span> : <a href={postUrl(p)}>{p.data.part}. {p.data.title}</a>}</li>
+              ))}
+            </ol>
+          </nav>
+        )}
       </header>
       {hero && (
         <figure class="post-hero w-xl">
@@ -39,6 +53,13 @@ const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 2);
       )}
       <Content components={mdxComponents} />
 
+      {next && (
+        <a class="next-part w-wide" href={postUrl(next)}>
+          <span class="next-k">Part {next.data.part} of {parts.length} <span aria-hidden="true">→</span></span>
+          <span class="next-t">{next.data.title}</span>
+          <span class="next-d">{next.data.description}</span>
+        </a>
+      )}
       <div class="post-end w-wide">
         <div class="pitch">
           <p>Got a job your office does by hand <em>every single week</em>? I’ll look at it with you.</p>

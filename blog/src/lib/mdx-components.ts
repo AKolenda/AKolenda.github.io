@@ -6,11 +6,23 @@ import Video from '../components/Video.astro';
 import Compare from '../components/Compare.astro';
 import Browser from '../components/Browser.astro';
 import Note from '../components/Note.astro';
+import Source from '../components/Source.astro';
+import Sources from '../components/Sources.astro';
+import Quote from '../components/Quote.astro';
+import YouTube from '../components/YouTube.astro';
 import MergedPRs from '../demos/MergedPRs.astro';
 import TypeOnce from '../demos/TypeOnce.astro';
 import QubitMemory from '../demos/QubitMemory.astro';
 import Interference from '../demos/Interference.astro';
 import QubitGap from '../demos/QubitGap.astro';
 import MoscaClock from '../demos/MoscaClock.astro';
+import Timeline from '../demos/Timeline.astro';
+import DnsLookup from '../demos/DnsLookup.astro';
+import QuantumDeadlines from '../demos/QuantumDeadlines.astro';
+import FiftyYears from '../demos/FiftyYears.astro';
+import BoatCourse from '../demos/BoatCourse.astro';
 
-export const mdxComponents = { Figure, Stage, Row, Video, Compare, Browser, Note, MergedPRs, TypeOnce, QubitMemory, Interference, QubitGap, MoscaClock };
+export const mdxComponents = {
+  Figure, Stage, Row, Video, Compare, Browser, Note, Source, Sources, Quote, YouTube,
+  MergedPRs, TypeOnce, QubitMemory, Interference, QubitGap, MoscaClock, Timeline, DnsLookup, QuantumDeadlines, FiftyYears, BoatCourse,
+};

@@ -1,0 +1,32 @@
+---
+// A link card for an article, report or advisory. Put several inside <Sources> to lay them out in a grid.
+//   <Source href="https://..." publisher="CISA" date="Oct 21, 2026" title="Critical Vulnerabilities in PHP Require Immediate Patching">
+//   One line on what it says.
+//   </Source>
+interface Props { href: string; title: string; publisher: string; date?: string }
+const { href, title, publisher, date } = Astro.props;
+const host = new URL(href).hostname.replace(/^www\./, '');
+const summary = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+---
+<a class="src" href={href} target="_blank" rel="noopener">
+  <span class="src-meta"><b>{publisher}</b>{date && <span>{date}</span>}</span>
+  <span class="src-title">{title}</span>
+  {summary && <span class="src-sum" set:html={summary.replace(/<\/?p>/g, '')} />}
+  <span class="src-host">{host} <span aria-hidden="true">↗</span></span>
+</a>
+
+<style>
+  .src {
+    display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line), 0 10px 24px -18px rgba(15, 18, 25, .35); text-decoration: none; color: var(--ink);
+    transition: box-shadow .2s ease, transform .25s var(--ease);
+    font-family: var(--sans);
+  }
+  .src:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-2), 0 18px 36px -20px rgba(15, 18, 25, .4); }
+  .src-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+  .src-meta b { font-weight: 600; color: var(--accent); }
+  .src-title { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+  .src-sum { font: 400 15.5px/1.5 var(--serif); color: #4a4f59; }
+  .src-host { margin-top: auto; padding-top: 4px; font-size: 12.5px; color: var(--faint); }
+  .src:hover .src-host { color: var(--accent); }
+</style>

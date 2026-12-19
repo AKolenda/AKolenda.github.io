@@ -1,0 +1,54 @@
+---
+title: The clock has already started
+description: The biggest threat isn't AI hacking systems one at a time. It's AI speeding up the math and physics behind quantum computers that can break today's encryption.
+date: 2026-12-19T17:00:00
+cover: aurora
+series: IT is quiet when it works
+part: 2
+---
+
+The biggest threat in the world right now isn't AI models breaking into systems by hacking into them and finding exploits on a case-by-case basis, it's AI accelerating physics and mathematical discoveries that could lead to real working high-qubit quantum computers which can effectively break all current cryptography.
+
+<Quote by="NSA, CISA and the White House Office of the National Cyber Director" source="Joint statement, December 2, 2026" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">
+The latest generation of SI models—so-called “frontier” models—developed by U.S. companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics.
+</Quote>
+
+<Note label="Background">How a quantum computer breaks encryption, how close the machines are, and what to switch on today are in [What quantum computers can break, and when](/blog/quantum-computing/).</Note>
+
+I believe it's only a matter of time until AI makes significant breakthroughs on Quantum and creates a supercomputer that is going to break modern encryption methods.
+
+I give it 5-9 years from now before AI makes a breakthrough in a discovery over Quantum Physics / Discrete mathematics that accelerates the deployment of Quantum computers to state actors. Then I give it another max 2 years after the discovery for the first quantum computer that can effectively break cryptography.[^guess]
+
+<Stage bg="mist" pad={4} caption="My guess next to the expert survey and the official deadlines. Every deadline is a year by which systems must already have moved.">
+<QuantumDeadlines />
+</Stage>
+
+## Harvest now, decrypt later
+
+We already see [state actors](https://www.cyber.gc.ca/sites/default/files/national-cyber-threat-assessment-2027-2028.pdf) actively collecting data that is currently encrypted under this schema, what is it called, take the data now, store it and decrypt it later? It's going to be only with enough time that these stored, encrypted messages that had been sent and collected years prior, including SIN's, SSN's, healthcare numbers and everything relevant in these government databases is collected through a [man in the middle attack](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a) that we will then see state actors be able to start decrypting each other's messages.[^hndl]
+
+<Quote by="Canadian Centre for Cyber Security" source="National Cyber Threat Assessment 2027–2028" href="https://www.cyber.gc.ca/sites/default/files/national-cyber-threat-assessment-2027-2028.pdf">
+We assess that advanced state actors will almost certainly continue collecting encrypted information with long-term intelligence value to decrypt it with future quantum computing capability, a practice known as “harvest now, decrypt later.”
+</Quote>
+
+<Note label="Man in the middle">The best-documented case is Salt Typhoon: Chinese state-sponsored actors who broke into telecom backbone routers, changed routing tables to send traffic to their own infrastructure, and set up packet capture. Canada's Cyber Centre and CSIS co-signed the advisory. In mid-February 2025, likely Salt Typhoon actors compromised three devices at a Canadian telecom and reconfigured one to collect traffic. ([CISA advisory AA25-239A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a), [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-prc-cyber-actors-target-telecommunications-companies-global-cyberespionage-campaign))</Note>
+
+## The old gear
+
+Remember what I was saying about [the old switches, firewalls](/blog/this-could-have-been-100x-worse/)? Guess what, Cisco and Dell aren't going to update those because it's not profitable, they're going to sell everyone a new switch that handles post-quantum cryptography. Which means... Guess what? That means we will have dead EOL networking equipment who knows where with routers, access points and everything being compromised 1 day, people need to wake up that this isn't a specific party of left/right wing politics, this is more than that.[^gear]
+
+<Quote by="Canadian Centre for Cyber Security" source="Roadmap for the migration to post-quantum cryptography (ITSM.40.001)" href="https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf">
+It may not be feasible to transition some legacy systems to use PQC without a full system replacement.
+</Quote>
+
+We need to literally spend millions if not billions literally frantically upgrading everything inside of our government switching all of our networking equipment over to post quantum proof equipment, this is so existential I cannot put it into words.
+
+This [leak](/blog/this-could-have-been-100x-worse/) is just day 1, this isn't even big in comparison to how insane this could be, imagine, a government can do literally everything right and not do anything possibly wrong in IT terms but still get data leaks. This is the world we are heading into and this is something we need to literally get ahead of starting yesterday. This is not just going to affect the governments it's going to affect everyone including you if you have an iCloud or literally any account with any service, it's just a matter of time and the clock has already started ticking.
+
+I sincerely hope that these AI companies will spare us by allowing people to get enough of a head-start to start the patching of these critical systems without charging an arm and a leg for the tokens, it's like making the poison and selling you the cure at the same time.
+
+[^guess]: For comparison: in the Global Risk Institute's latest survey, 26 experts put the chance of a quantum computer that can break RSA-2048 at 28–49% within 10 years and 51–70% within 15 ([report](https://8928696.fs1.hubspotusercontent-na1.net/hubfs/8928696/evolutionQ_GRI-Quantum_Threat_Timeline_report-2025.pdf)). In May 2025 Craig Gidney estimated RSA-2048 could be broken in under a week with fewer than a million noisy qubits, about 20 times fewer than his 2019 estimate ([arXiv](https://arxiv.org/abs/2505.15917)). The deadlines in the chart: Canada's federal departments must move high-priority systems by the end of 2031 and everything else by the end of 2035 ([ITSM.40.001](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)). For US national security systems, CNSA 2.0 is required in new purchases from January 1, 2027, gear that can't support it must be phased out by December 31, 2030, and it's mandated by December 31, 2031 ([NSA CNSA 2.0 FAQ](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF)). NIST deprecates RSA and elliptic-curve cryptography after 2030 and disallows them after 2035 ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+
+[^hndl]: Not everyone agrees on the scale. Europol's October 2026 report says "there is currently no clear evidence that HNDL is being systematically exploited at scale," while warning that it's viable against high-value targets such as government communications ([Europol](https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf)).
+
+[^gear]: What the vendors and agencies say: Cisco's [quantum-safe roadmap](https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/quantum-safe-communications-roadmap.pdf) (December 2026) adds post-quantum IPsec, SSH and TLS to current software, while the products it lists as quantum-safe are new routers and switches and future firewall models. The NSA says moving fielded equipment to CNSA 2.0 "may require a hardware refresh" ([FAQ](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF)), and NIST says systems that can't support the new algorithms should be prioritized for replacement or decommissioning ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).

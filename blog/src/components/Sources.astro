@@ -1,0 +1,21 @@
+---
+// A grid of <Source> cards, a little wider than the text.
+//   <Sources caption="What happened in December">
+//   <Source .../>
+//   <Source .../>
+//   </Sources>
+interface Props { caption?: string; size?: 'text' | 'wide' | 'xl' }
+const { caption, size = 'wide' } = Astro.props;
+---
+<figure class:list={['srcs', `w-${size}`]}>
+  <div class="srcs-grid"><slot /></div>
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>
+
+<style>
+  .srcs { margin: 1.4em 0 2.4em; }
+  .srcs-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .srcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .w-text .srcs-grid { grid-template-columns: 1fr; }
+  .srcs-grid :global(p) { display: contents; }
+</style>

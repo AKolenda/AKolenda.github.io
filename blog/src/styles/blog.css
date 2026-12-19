@@ -169,6 +169,35 @@ a { color: inherit; text-decoration: none; }
 .prose :is(th, td):not(:first-child) { white-space: nowrap; }
 @media (max-width: 560px) { .prose > table { display: block; overflow-x: auto; } }
 
+/* Series: "Part 1 of 3" list under the title, and a next-part card at the end */
+.series { margin-top: 22px; padding: 14px 16px; border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); font: 400 14px/1.5 var(--sans); }
+.series-name { display: block; font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.series ol { list-style: none; display: grid; gap: 4px; }
+.prose .series li a { color: #3a3f49; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
+.prose .series li a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.series [aria-current] { color: var(--ink); font-weight: 600; }
+.next-part {
+  display: grid; gap: 6px; margin-top: 48px; padding: clamp(22px, 4vw, 32px); border-radius: 22px;
+  background: var(--ink); color: #fff; transition: transform .25s var(--ease), background-color .2s ease;
+}
+.next-part:hover { background: #1a2b6e; transform: translateY(-2px); }
+.next-k { font: 500 13px/1.4 var(--sans); color: #aab4cf; }
+.next-t { font: 600 clamp(22px, 3vw, 28px)/1.2 var(--sans); letter-spacing: -.025em; }
+.next-d { font: 400 17px/1.5 var(--serif); color: #c9cfdd; max-width: 58ch; }
+
+/* Footnotes: [^1] in a post. Shown as "Sources and notes" at the end. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.prose sup { font: 600 .62em/0 var(--sans); vertical-align: .55em; margin-left: .08em; }
+.prose sup a { color: var(--accent); text-decoration: none; padding: 0 .12em; }
+.prose > .footnotes { margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--line); font: 400 14.5px/1.6 var(--sans); color: #4a4f59; }
+.prose > .footnotes::before { content: "Sources and notes"; display: block; font: 600 13px/1.4 var(--sans); letter-spacing: .02em; color: var(--ink); margin-bottom: 12px; }
+.prose > .footnotes ol { padding-left: 1.4em; display: grid; gap: 10px; }
+.prose > .footnotes li::marker { color: var(--faint); font-weight: 500; }
+.prose > .footnotes a { word-break: break-word; }
+.prose > .footnotes .data-footnote-backref { text-decoration: none; margin-left: 4px; }
+.prose :target { scroll-margin-top: 90px; }
+.prose li:target { background: #fff7e0; border-radius: 6px; }
+
 /* ===== end of post ===== */
 .post-end { margin-top: 64px; }
 .pitch {

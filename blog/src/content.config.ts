@@ -21,9 +21,12 @@ const posts = defineCollection({
       hero: image().optional(),
       heroAlt: z.string().optional(),
       // No hero picture? The card gets a drawn cover in one of these moods.
-      cover: z.enum(['aurora', 'dusk', 'graphite', 'mist']).default('aurora'),
+      cover: z.enum(['aurora', 'dusk', 'storm', 'graphite', 'mist']).default('aurora'),
       // Drafts show up in `npm run dev` only. They are never built for andrija.ca.
       draft: z.boolean().default(false),
+      // Posts that belong together: same series name on each, numbered with part. Adds "Part 1 of 3" links.
+      series: z.string().optional(),
+      part: z.number().int().positive().optional(),
     }),
 });
 
