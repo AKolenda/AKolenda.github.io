@@ -54,16 +54,18 @@
     >
       <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div class="flex items-center justify-between h-14">
-          <a href="#" class="mono text-sm tracking-wider font-medium uppercase">
+          <a href="#" class="mono text-sm tracking-wider font-medium uppercase" style="white-space: nowrap">
             Andrija Kolenda
           </a>
 
-          <div class="hidden md:flex items-center gap-8 mono text-xs uppercase tracking-wider">
+          <div class="hidden md:flex items-center mono text-xs uppercase tracking-wider" style="gap: clamp(1rem, 2.4vw, 2rem); white-space: nowrap">
             <a href="#currently" class="link-x">Currently</a>
             <a href="#work" class="link-x">Work</a>
             <a href="#projects" class="link-x">Projects</a>
+            <a href="#open-source" class="link-x">Open source</a>
             <a href="#toolkit" class="link-x">Toolkit</a>
             <a href="#contact" class="link-x">Contact</a>
+            <a href="/blog/" class="link-x">Blog</a>
 
             <button
               id="theme-toggle"
@@ -126,8 +128,10 @@
           <a href="#currently" class="block">Currently</a>
           <a href="#work" class="block">Work</a>
           <a href="#projects" class="block">Projects</a>
+          <a href="#open-source" class="block">Open source</a>
           <a href="#toolkit" class="block">Toolkit</a>
           <a href="#contact" class="block">Contact</a>
+          <a href="/blog/" class="block">Blog</a>
         </div>
       </div>
     </nav>
@@ -736,12 +740,131 @@
       </div>
     </section>
 
+    <!-- ─── Section: Open source ────────────────────────────────────── -->
+    <!-- Numbers from GitHub, Dec 2026. Full write-up: /blog/open-source/ -->
+    <section id="open-source" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark">
+      <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
+          <div class="lg:col-span-3">
+            <div class="section-num">/ 04</div>
+            <h2 class="display text-5xl lg:text-6xl mt-3">Open<br /><span class="italic">source</span></h2>
+          </div>
+          <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark flex items-end">
+            <p class="text-lg text-mute dark:text-bone-2 max-w-2xl">
+              Two projects I created and two I contribute to. All four are free.
+              <a href="/blog/open-source/" class="link-x text-flame">More on the blog →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3">
+          <a
+            class="reveal card card-hover md:col-span-1 lg:col-span-3 group block"
+            href="https://openxplorer.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-cover aspect-[4/3]">
+              <img src="/assets/oss/openxplorer.webp" alt="OpenXplorer showing a Documents folder" class="w-full h-full object-cover" style="object-position: left top" loading="lazy" />
+              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-flame text-paper z-10">
+                Creator
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">400+ stars · openxplorer.app ↗</div>
+              <h3 class="display text-2xl mb-2">OpenXplorer</h3>
+              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
+                The Windows 11 File Explorer, native on Linux. Tabs, split panes, network shares and NAS snapshots.
+              </p>
+              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
+                <span>Rust</span><span>·</span><span>GTK 4</span><span>·</span><span>AGPL-3.0</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="reveal card card-hover md:col-span-1 lg:col-span-3 group block"
+            href="https://winrdp.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-cover aspect-[4/3]">
+              <img src="/assets/oss/winrdp.webp" alt="Win RDP's list of saved computers" class="w-full h-full object-cover" style="object-position: left top" loading="lazy" />
+              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-flame text-paper z-10">
+                Creator
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">11 releases · winrdp.app ↗</div>
+              <h3 class="display text-2xl mb-2">Win RDP</h3>
+              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
+                Remote desktop from Linux to Windows, over reliable UDP (v1, v2, v3) with automatic TCP fallback.
+              </p>
+              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
+                <span>Rust</span><span>·</span><span>IronRDP</span><span>·</span><span>AGPL-3.0</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="reveal card card-hover md:col-span-1 lg:col-span-3 group block"
+            href="https://github.com/Devolutions/IronRDP/pulls?q=is%3Apr+author%3AAKolenda+is%3Amerged"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-cover aspect-[4/3] bg-night">
+              <div class="absolute inset-0 flex flex-col justify-center gap-2 p-6 mono text-[11px] text-paper/70" aria-hidden="true">
+                <span>feat(rdpeudp): MS-RDPEUDP v1/2 reliable data transfer</span>
+                <span>feat(cliprdr): add a Linux clipboard backend</span>
+                <span>feat(rdpdr): redirect a printer on Linux and macOS</span>
+                <span>perf(graphics): decode Planar directly to RGBA</span>
+              </div>
+              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-ink text-paper z-10">
+                Contributor
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">18 merged PRs · github ↗</div>
+              <h3 class="display text-2xl mb-2">IronRDP</h3>
+              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
+                Devolutions’ Rust implementation of Microsoft’s Remote Desktop Protocol. I added reliable UDP transport, a Linux clipboard and printer redirection.
+              </p>
+              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
+                <span>Rust</span><span>·</span><span>MS-RDPEUDP</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="reveal card card-hover md:col-span-1 lg:col-span-3 group block"
+            href="https://github.com/Tricked-dev/SolidVerdant"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="project-cover aspect-[4/3] bg-night">
+              <div class="absolute inset-0 flex items-center justify-center p-4"><img src="/assets/oss/solidverdant.webp" alt="SolidVerdant's timer screen" class="h-full w-auto object-contain" loading="lazy" /></div>
+              <div class="absolute top-3 left-3 mono text-[10px] uppercase tracking-wider px-2 py-1 bg-ink text-paper z-10">
+                Contributor
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="mono text-[10px] uppercase tracking-wider text-mute dark:text-bone-2 mb-2">13 merged PRs · github ↗</div>
+              <h3 class="display text-2xl mb-2">SolidVerdant</h3>
+              <p class="text-sm text-ink-2 dark:text-bone leading-relaxed mb-3">
+                An Android app for the solidtime time tracker. I redesigned it for phones and fixed sync and time-zone bugs.
+              </p>
+              <div class="flex flex-wrap gap-x-3 mono text-[11px] text-mute dark:text-bone-2">
+                <span>Kotlin</span><span>·</span><span>Jetpack Compose</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ─── Section: Toolkit ────────────────────────────────────────── -->
     <section id="toolkit" class="relative py-20 lg:py-28 border-t border-rule dark:border-rule-dark overflow-hidden">
       <div class="max-w-[1400px] mx-auto px-6 lg:px-10 mb-12 lg:mb-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div class="lg:col-span-3">
-            <div class="section-num">/ 04</div>
+            <div class="section-num">/ 05</div>
             <h2 class="display text-5xl lg:text-6xl mt-3">Toolkit</h2>
           </div>
           <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark flex items-end">
@@ -1206,7 +1329,7 @@
       <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div class="lg:col-span-3">
-            <div class="section-num">/ 05</div>
+            <div class="section-num">/ 06</div>
             <h2 class="display text-5xl lg:text-6xl mt-3">Education</h2>
           </div>
 
@@ -1315,7 +1438,7 @@
       <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div class="lg:col-span-3">
-            <div class="section-num">/ 06</div>
+            <div class="section-num">/ 07</div>
             <h2 class="display text-5xl lg:text-6xl mt-3">Say<br /><span class="italic">hi</span><span class="text-flame">.</span></h2>
           </div>
           <div class="lg:col-span-9 lg:pl-10 lg:border-l border-rule dark:border-rule-dark">
