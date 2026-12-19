@@ -1,0 +1,140 @@
+---
+// Interactive: Mosca's inequality. If (years data must stay secret) + (years to migrate) > (years until a
+// quantum computer can break today's key exchange), traffic recorded today will be readable while it still matters.
+//   <Stage bg="dusk"><MoscaClock /></Stage>
+---
+<div class="mc" data-mosca>
+  <div class="mc-presets" role="group" aria-label="Examples">
+    <span>Try:</span>
+    <button type="button" data-x="0">A login session</button>
+    <button type="button" data-x="7">Tax and payroll records</button>
+    <button type="button" data-x="10">A customer's part drawings</button>
+    <button type="button" data-x="25">Health records</button>
+  </div>
+
+  <div class="mc-sliders">
+    <label>
+      <span class="mc-q">How long must the data stay secret?</span>
+      <span class="mc-v"><output data-out="x">10</output> years</span>
+      <input type="range" min="0" max="30" value="10" data-in="x" />
+    </label>
+    <label>
+      <span class="mc-q">How long until your systems are post-quantum?</span>
+      <span class="mc-v"><output data-out="y">4</output> years</span>
+      <input type="range" min="0" max="15" value="4" data-in="y" />
+    </label>
+    <label>
+      <span class="mc-q">When can a quantum computer break today's key exchange?</span>
+      <span class="mc-v">in <output data-out="z">12</output> years</span>
+      <input type="range" min="3" max="30" value="12" data-in="z" />
+    </label>
+  </div>
+
+  <div class="mc-track" aria-hidden="true">
+    <div class="mc-seg mc-y" data-seg="y"><span>switching</span></div>
+    <div class="mc-seg mc-x" data-seg="x"><span>must stay secret</span></div>
+    <div class="mc-bad" data-bad></div>
+    <div class="mc-q-day" data-qday><span>quantum computer</span></div>
+  </div>
+  <div class="mc-axis" aria-hidden="true" data-axis></div>
+
+  <p class="mc-verdict" data-verdict aria-live="polite"></p>
+</div>
+
+<script>
+  const NOW = 2026;
+  const SPAN = 45; // years shown on the track
+
+  document.querySelectorAll<HTMLElement>('[data-mosca]').forEach((root) => {
+    const inp = (k: string) => root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const out = (k: string) => root.querySelector<HTMLOutputElement>(`[data-out="${k}"]`)!;
+    const seg = (k: string) => root.querySelector<HTMLElement>(`[data-seg="${k}"]`)!;
+    const bad = root.querySelector<HTMLElement>('[data-bad]')!;
+    const qday = root.querySelector<HTMLElement>('[data-qday]')!;
+    const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
+    const axis = root.querySelector<HTMLElement>('[data-axis]')!;
+    const pct = (years: number) => `${(Math.min(years, SPAN) / SPAN) * 100}%`;
+
+    axis.replaceChildren(...[0, 10, 20, 30, 40].map((t) => {
+      const s = document.createElement('span');
+      s.textContent = String(NOW + t);
+      s.style.left = pct(t);
+      return s;
+    }));
+
+    const render = () => {
+      const x = Number(inp('x').value), y = Number(inp('y').value), z = Number(inp('z').value);
+      out('x').value = String(x); out('y').value = String(y); out('z').value = String(z);
+      ['x', 'y', 'z'].forEach((k) => {
+        const el = inp(k);
+        el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`);
+      });
+      seg('y').style.left = '0%';
+      seg('y').style.width = pct(y);
+      seg('x').style.left = pct(y);
+      seg('x').style.width = pct(x);
+      qday.style.left = pct(z);
+      const over = x + y - z;
+      bad.style.left = pct(Math.min(z, x + y));
+      bad.style.width = over > 0 ? pct(over) : '0%';
+      root.classList.toggle('is-late', over > 0);
+      if (over > 0) {
+        verdict.innerHTML = `<b>Too late by ${over} year${over === 1 ? '' : 's'}.</b> Data sent near the end of your switch, still on today's key exchange, could be decrypted in ${NOW + z} while it still has to be secret, until ${NOW + x + y}.`;
+      } else if (over === 0) {
+        verdict.innerHTML = `<b>No room to spare.</b> The last data sent on today's key exchange stops mattering the year a quantum computer could read it.`;
+      } else {
+        verdict.innerHTML = `<b>${-over} year${over === -1 ? '' : 's'} of slack.</b> Everything sent on today's key exchange stops mattering before a quantum computer could read it.`;
+      }
+    };
+
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', render));
+    root.querySelectorAll<HTMLButtonElement>('[data-x]').forEach((b) => b.addEventListener('click', () => {
+      inp('x').value = b.dataset.x!;
+      render();
+    }));
+    render();
+  });
+</script>
+
+<style>
+  .mc {
+    width: min(100%, 760px); padding: 20px 22px 18px; border-radius: 16px; text-align: left;
+    background: rgba(255, 255, 255, .97); color: var(--ink); font: 400 14px/1.45 var(--sans);
+    box-shadow: 0 0 0 1px rgba(15, 18, 25, .07), 0 30px 60px -28px rgba(15, 18, 25, .45);
+  }
+  .mc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 12.5px; color: var(--muted); }
+  .mc-presets button {
+    font: 500 12.5px/1 var(--sans); padding: 7px 10px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--code-bg); color: var(--ink); transition: background-color .2s, color .2s;
+  }
+  .mc-presets button:hover { background: var(--accent); color: #fff; }
+  .mc-sliders { display: grid; gap: 12px; margin-bottom: 22px; }
+  .mc-sliders label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+  .mc-q { font-size: 13.5px; color: #3a3f49; }
+  .mc-v { font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mc-sliders input {
+    --p: 30%;
+    grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; cursor: pointer;
+    background: linear-gradient(to right, var(--accent) var(--p), var(--line) var(--p));
+  }
+  .mc-sliders input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(15, 18, 25, .2), 0 2px 6px rgba(15, 18, 25, .25); }
+  .mc-sliders input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(15, 18, 25, .2), 0 2px 6px rgba(15, 18, 25, .25); }
+
+  .mc-track { position: relative; height: 46px; border-radius: 10px; background: var(--code-bg); overflow: hidden; }
+  .mc-seg { position: absolute; top: 8px; bottom: 8px; border-radius: 6px; transition: left .35s var(--ease), width .35s var(--ease); overflow: hidden; }
+  .mc-seg span { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font: 500 11.5px/1 var(--sans); color: #fff; white-space: nowrap; }
+  .mc-y { background: #7a8597; }
+  .mc-x { background: var(--accent); }
+  .mc-bad {
+    position: absolute; top: 0; bottom: 0; z-index: 2; transition: left .35s var(--ease), width .35s var(--ease);
+    background: repeating-linear-gradient(135deg, rgba(194, 65, 12, .85) 0 6px, rgba(194, 65, 12, .55) 6px 12px);
+  }
+  .mc-q-day { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #c2410c; z-index: 3; transition: left .35s var(--ease); }
+  .mc-q-day span { display: none; }
+  .mc-axis { position: relative; height: 22px; margin-top: 4px; }
+  .mc-axis :global(span) { position: absolute; transform: translateX(-50%); font: 500 11px/1 var(--mono); color: var(--faint); top: 6px; }
+  .mc-axis :global(span:first-child) { transform: none; }
+  .mc-verdict { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: #eefaf4; color: #12503c; font-size: 14px; }
+  .is-late .mc-verdict { background: #fdf0ea; color: #7a2a0a; }
+  @media (max-width: 560px) { .mc { padding: 16px 14px; } .mc-seg span { display: none; } }
+</style>

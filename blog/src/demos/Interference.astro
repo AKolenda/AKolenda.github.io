@@ -1,0 +1,178 @@
+---
+// Interactive: Grover's search over 16 items, one step at a time. Bars are amplitudes; they can go below zero.
+//   <Stage bg="mist"><Interference /></Stage>
+---
+<div class="gv" data-grover>
+  <div class="gv-head">
+    <div>
+      <div class="gv-k">Chance a measurement reads the answer</div>
+      <div class="gv-p" data-p>6.3%</div>
+    </div>
+    <div class="gv-round" data-round>Round 0</div>
+  </div>
+
+  <div class="gv-chart" data-chart>
+    <div class="gv-zero" aria-hidden="true"></div>
+    <div class="gv-avg" data-avg aria-hidden="true"><span>average</span></div>
+    <div class="gv-bars" data-bars></div>
+  </div>
+
+  <div class="gv-btns">
+    <button type="button" data-act="flip"><b>1</b> Flip the answer</button>
+    <button type="button" data-act="reflect"><b>2</b> Mirror around the average</button>
+    <button type="button" data-act="measure" class="gv-measure">Measure</button>
+    <button type="button" data-act="reset" class="gv-ghost">Reset</button>
+  </div>
+  <p class="gv-msg" data-msg aria-live="polite">Sixteen possible answers, all equally likely. Press 1, then 2, and watch the answer's bar.</p>
+</div>
+
+<script>
+  const N = 16;
+  const label = (i: number) => i.toString(2).padStart(4, '0');
+
+  document.querySelectorAll<HTMLElement>('[data-grover]').forEach((root) => {
+    const barsEl = root.querySelector<HTMLElement>('[data-bars]')!;
+    const avgEl = root.querySelector<HTMLElement>('[data-avg]')!;
+    const pEl = root.querySelector<HTMLElement>('[data-p]')!;
+    const roundEl = root.querySelector<HTMLElement>('[data-round]')!;
+    const msgEl = root.querySelector<HTMLElement>('[data-msg]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-act]')];
+
+    let amps: number[] = [];
+    let answer = 0;
+    let round = 0;
+    let flipped = false; // the answer's sign is flipped and waiting for the mirror step
+    let measured = -1;
+
+    const cols = Array.from({ length: N }, (_, i) => {
+      const col = document.createElement('div');
+      col.className = 'gv-col';
+      col.innerHTML = `<div class="gv-bar"></div><span class="gv-l">${label(i)}</span>`;
+      barsEl.append(col);
+      return col;
+    });
+
+    const mean = () => amps.reduce((a, b) => a + b, 0) / N;
+
+    const draw = () => {
+      cols.forEach((col, i) => {
+        const a = amps[i];
+        const bar = col.firstElementChild as HTMLElement;
+        // The chart spans amplitudes from -1 (bottom) to +1 (top); zero is the middle.
+        bar.style.top = `${50 - Math.max(a, 0) * 50}%`;
+        bar.style.height = `${Math.max(Math.abs(a) * 50, 0.6)}%`;
+        col.classList.toggle('is-answer', i === answer);
+        col.classList.toggle('is-neg', a < 0);
+        col.classList.toggle('is-hit', i === measured);
+      });
+      avgEl.style.top = `${50 - mean() * 50}%`;
+      avgEl.classList.toggle('is-on', measured < 0);
+      const p = amps[answer] ** 2;
+      pEl.textContent = `${(p * 100).toFixed(p > 0.995 || p < 0.0005 ? 0 : 1)}%`;
+      roundEl.textContent = `Round ${round}`;
+      buttons.forEach((b) => {
+        const act = b.dataset.act;
+        b.disabled = measured >= 0 ? act !== 'reset' : (act === 'flip' && flipped) || (act === 'reflect' && !flipped);
+      });
+    };
+
+    const reset = () => {
+      amps = Array(N).fill(1 / Math.sqrt(N));
+      answer = 5 + Math.floor(Math.random() * 6); // somewhere in the middle, so it's easy to follow
+      round = 0;
+      flipped = false;
+      measured = -1;
+      msgEl.textContent = `Sixteen possible answers, all equally likely. The answer is ${label(answer)} (outlined). Press 1, then 2, and watch its bar.`;
+      draw();
+    };
+
+    const notes: Record<number, string> = {
+      1: 'One round: the answer went from 6% to 47%. Every wrong answer shrank. Go again.',
+      2: 'Two rounds: 91%. Measuring now would almost always read the answer.',
+      3: 'Three rounds: 96%, the best you can do with 16 items (about π/4 × √16 rounds). Measure, or see what happens if you keep going.',
+      4: 'Four rounds: it went down to 58%. You overshot. This is rotation, not a search that gets stronger the longer it runs.',
+      5: 'Five rounds: 13%. Keep going and it swings back up, in a cycle.',
+    };
+
+    root.addEventListener('click', (e) => {
+      const act = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-act]')?.dataset.act;
+      if (!act) return;
+      if (act === 'reset') return reset();
+      if (act === 'flip') {
+        amps[answer] = -amps[answer];
+        flipped = true;
+        msgEl.textContent = 'The "oracle" flipped the answer below zero. Its chance hasn\'t changed yet (a negative amplitude squares to the same number). It only matters against the average line.';
+      } else if (act === 'reflect') {
+        const m = mean();
+        amps = amps.map((a) => 2 * m - a);
+        flipped = false;
+        round++;
+        msgEl.textContent = notes[round] ?? `Round ${round}: ${(amps[answer] ** 2 * 100).toFixed(1)}%. It keeps cycling.`;
+      } else if (act === 'measure') {
+        let r = Math.random();
+        measured = N - 1;
+        for (let i = 0; i < N; i++) { r -= amps[i] ** 2; if (r <= 0) { measured = i; break; } }
+        const hit = measured === answer;
+        amps = amps.map((_, i) => (i === measured ? 1 : 0));
+        msgEl.textContent = `You read ${label(measured)}: ${hit ? 'the answer.' : 'a wrong one.'} Measuring ended the superposition, so every other amplitude is gone. Press Reset to start over.`;
+      }
+      draw();
+    });
+
+    reset();
+  });
+</script>
+
+<style>
+  .gv {
+    width: min(100%, 720px); padding: 20px 20px 18px; border-radius: 16px; text-align: left;
+    background: rgba(255, 255, 255, .97); color: var(--ink); font: 400 14px/1.45 var(--sans);
+    box-shadow: 0 0 0 1px rgba(15, 18, 25, .07), 0 30px 60px -28px rgba(15, 18, 25, .4);
+  }
+  .gv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .gv-k { font-size: 12.5px; color: var(--muted); }
+  .gv-p { font: 600 34px/1.05 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .gv-round { font: 500 12px/1 var(--mono); color: var(--muted); padding: 6px 9px; border-radius: 999px; background: var(--code-bg); }
+
+  .gv-chart { position: relative; height: 240px; margin: 0 0 30px; }
+  .gv-zero { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-2); }
+  .gv-avg { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed #c2410c; opacity: 0; transition: top .5s var(--ease), opacity .3s; z-index: 2; pointer-events: none; }
+  .gv-avg.is-on { opacity: .8; }
+  .gv-avg span { position: absolute; right: 0; top: -18px; font: 500 11px/1 var(--mono); color: #c2410c; background: rgba(255, 255, 255, .9); padding: 2px 4px; border-radius: 4px; }
+  .gv-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; }
+  .gv-bars :global(.gv-col) { position: relative; }
+  .gv-bars :global(.gv-bar) {
+    position: absolute; left: 0; right: 0; border-radius: 3px; background: #b9c3ea;
+    transition: top .5s var(--ease), height .5s var(--ease), background-color .3s;
+  }
+  .gv-bars :global(.is-neg .gv-bar) { background: #f0b8a1; }
+  .gv-bars :global(.is-answer .gv-bar) { background: var(--accent); box-shadow: 0 0 0 2px rgba(37, 71, 208, .25); }
+  .gv-bars :global(.is-answer.is-neg .gv-bar) { background: #c2410c; box-shadow: 0 0 0 2px rgba(194, 65, 12, .25); }
+  .gv-bars :global(.is-hit .gv-bar) { background: #0f7a59; box-shadow: 0 0 0 3px rgba(15, 122, 89, .25); }
+  .gv-bars :global(.gv-l) {
+    position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%) rotate(-50deg); transform-origin: center;
+    font: 500 9.5px/1 var(--mono); color: var(--faint); white-space: nowrap;
+  }
+  .gv-bars :global(.is-answer .gv-l) { color: var(--accent); font-weight: 700; }
+
+  .gv-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gv-btns button {
+    font: 500 14px/1 var(--sans); padding: 10px 13px; border-radius: 10px; border: 0; cursor: pointer;
+    background: var(--ink); color: #fff; transition: background-color .2s ease, opacity .2s;
+  }
+  .gv-btns button b { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 5px; border-radius: 50%; background: rgba(255, 255, 255, .18); font-size: 11px; }
+  .gv-btns button:hover:not(:disabled) { background: var(--accent); }
+  .gv-btns button:disabled { opacity: .32; cursor: default; }
+  .gv-btns .gv-measure { background: #0f7a59; }
+  .gv-btns .gv-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); margin-left: auto; }
+  .gv-btns .gv-ghost:hover:not(:disabled) { background: var(--code-bg); color: var(--ink); }
+  .gv-msg { margin-top: 12px; font-size: 13.5px; color: #3a3f49; min-height: 2.9em; }
+  @media (max-width: 560px) {
+    .gv { padding: 16px 14px; }
+    .gv-chart { height: 200px; }
+    .gv-bars { gap: 2px; }
+    .gv-bars :global(.gv-l) { display: none; }
+    .gv-chart { margin-bottom: 14px; }
+    .gv-btns .gv-ghost { margin-left: 0; }
+  }
+</style>
