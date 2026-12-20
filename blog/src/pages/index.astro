@@ -1,13 +1,13 @@
 ---
-// andrija.ca/ : the résumé, set in the exact same quiet editorial layout as the blog.
-// Copy lives in src/lib/resume.ts.
+// andrija.ca/ : a real, scannable résumé using the blog's visual language (Geist + Source Serif 4,
+// hairline rules, unboxed typography, and landscape-photo Stage showcases for project proof).
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Backdrop from '../components/Backdrop.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib/posts';
-import { person, currently, workIntro, jobs, projectsIntro, flagships, projects, openSource, education } from '../lib/resume';
+import { person, jobs, projectsIntro, flagships, projects, openSource, education } from '../lib/resume';
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
   ['../../../projects/**/*.{png,jpg,jpeg,webp}', '../../../assets/work/**/*.webp', '../../../assets/oss/*.webp', '../../../res/Headshot.jpeg'],
@@ -42,89 +42,158 @@ const ld = {
   imageAlt="Andrija Kolenda, AI Systems Engineer"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
-  <main class="post">
-    <article class="flow prose">
-      <!-- Intro: quiet blog-style header, no hero gimmicks -->
-      <header class="intro">
-        <p class="meta byline">
-          <Image src={pic(person.photo)} alt={person.name} widths={[96, 160]} sizes="32px" loading="eager" fetchpriority="high" class="avatar" />
-          <span>{person.title}</span>
-          <span aria-hidden="true">·</span>
-          <span>Calgary, AB</span>
-        </p>
-        <h1 class="post-title">{person.name}</h1>
-        <p class="post-dek">{person.lede}</p>
-        <p class="intro-links">
-          <a href={`mailto:${person.email}`}>{person.email}</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://github.com/AKolenda" target="_blank" rel="noopener">GitHub</a>
-          <span aria-hidden="true">·</span>
-          <a href="https://linkedin.com/in/andrija-kolenda" target="_blank" rel="noopener">LinkedIn</a>
-          <span aria-hidden="true">·</span>
-          <a href="/blog/">Blog</a>
-          <span aria-hidden="true">·</span>
-          <a href="/automation/">Consulting</a>
-        </p>
-      </header>
+  <main class="cv flow">
+    <!-- Résumé Masthead -->
+    <header class="masthead w-wide">
+      <div class="mast-id">
+        <Image src={pic(person.photo)} alt={person.name} widths={[160, 240]} sizes="76px" loading="eager" fetchpriority="high" class="mast-photo" />
+        <div>
+          <h1>{person.name}</h1>
+          <p class="mast-sub">{person.title} <span aria-hidden="true">·</span> Calgary, AB</p>
+        </div>
+      </div>
 
-      <p>{person.note}</p>
-      {currently.paragraphs.map((p) => <p>{p}</p>)}
+      <dl class="mast-contact">
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${person.email}`}>{person.email}</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/AKolenda" target="_blank" rel="noopener">github.com/AKolenda</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://linkedin.com/in/andrija-kolenda" target="_blank" rel="noopener">in/andrija-kolenda</a></dd>
+        </div>
+        <div>
+          <dt>Consulting</dt>
+          <dd><a href="/automation/">andrija.ca/automation ↗</a></dd>
+        </div>
+      </dl>
 
-      <!-- Selected work -->
-      <h2 id="projects">Selected work</h2>
-      <p>{projectsIntro}</p>
+      <p class="mast-summary">{person.lede} {person.note}</p>
+    </header>
 
-      {flagships.map((p, i) => (
-        <>
-          <h3 id={p.id}>{p.title}</h3>
-          <p>
-            {p.description}
-            {p.link && (
-              <>
-                {' '}
-                <a href={p.link.href} target={p.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                  {p.link.label} ↗
-                </a>
-              </>
-            )}
-          </p>
+    <!-- Experience -->
+    <section id="work" class="cv-sec w-wide">
+      <div class="cv-sec-head">
+        <h2>Experience</h2>
+      </div>
 
-          <figure class="stage w-xl">
-            <div class="stage-box light-scope">
-              <Backdrop bg={i === 0 ? 'peaks' : 'dunes'} />
-              <div class="stage-in">
-                <Image
-                  src={pic(p.images[0])}
-                  alt={`${p.title}: ${p.line}`}
-                  widths={[640, 1000, 1400]}
-                  sizes="(min-width: 1200px) 1060px, 92vw"
-                  class="stage-shot"
-                />
-              </div>
+      <div class="entries">
+        {jobs.map((job) => (
+          <article class="entry">
+            <div class="entry-side">
+              <b class="entry-dates">{job.when}</b>
+              {job.length && <span class="entry-sub">{job.length}</span>}
+              <span class="entry-kind">{job.kind}</span>
             </div>
-            <figcaption class="cap">{p.line}{p.stat ? ` (${p.stat.value} ${p.stat.label})` : ''}</figcaption>
-          </figure>
-
-          {p.images.length > 1 && (
-            <div class:list={['subshots w-xl', { two: p.images.length === 3 }]}>
-              {p.images.slice(1).map((src, j) => (
-                <div class="subshot-card">
-                  <Image
-                    src={pic(src)}
-                    alt={`${p.title} screen ${j + 2}`}
-                    widths={[480, 800]}
-                    sizes="(min-width: 1200px) 580px, 92vw"
-                  />
+            <div class="entry-body">
+              <h3>{job.org}</h3>
+              <p class="entry-role">{job.role}</p>
+              {job.groups.map((g) => (
+                <div class="entry-group">
+                  {g.title && <h4>{g.title}</h4>}
+                  <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
                 </div>
               ))}
             </div>
-          )}
-        </>
-      ))}
+          </article>
+        ))}
+      </div>
+    </section>
 
-      <div class="proj-grid w-xl">
+    <!-- Education -->
+    <section id="education" class="cv-sec w-wide">
+      <div class="cv-sec-head">
+        <h2>Education</h2>
+      </div>
+
+      <article class="entry">
+        <div class="entry-side">
+          <b class="entry-dates">{education.period}</b>
+          <span class="entry-sub">{education.gpa} / 4.0 GPA</span>
+          <span class="entry-kind">{education.badge}</span>
+        </div>
+        <div class="entry-body">
+          <h3>{education.school}</h3>
+          <p class="entry-role">{education.degree} · {education.focus}</p>
+          <div class="entry-prose">
+            {education.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <ul class="honors">
+            {education.honors.map((h) => (
+              <li><strong>{h.name}</strong> ({h.when.join(', ')}){h.note ? ` — ${h.note}` : ''}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Selected Work (blog-style visual showcases) -->
+    <section id="projects" class="cv-sec w-xl">
+      <div class="cv-sec-head cv-sec-wide">
+        <h2>Selected work</h2>
+        <p>{projectsIntro}</p>
+      </div>
+
+      <div class="flags">
+        {flagships.map((p, i) => (
+          <article class="flag" id={p.id}>
+            <div class="flag-head">
+              <div>
+                <h3>{p.title}</h3>
+                <p class="flag-line">{p.line}</p>
+              </div>
+              <div class="flag-links">
+                {p.stat && <span class="flag-stat"><b>{p.stat.value}</b> {p.stat.label}</span>}
+                {p.link && (
+                  <a class="inline-link" href={p.link.href} target={p.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                    {p.link.label} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <figure class="stage">
+              <div class="stage-box light-scope">
+                <Backdrop bg={i === 0 ? 'peaks' : 'dunes'} />
+                <div class="stage-in">
+                  <Image
+                    src={pic(p.images[0])}
+                    alt={`${p.title}: ${p.line}`}
+                    widths={[640, 1000, 1400]}
+                    sizes="(min-width: 1200px) 1060px, 92vw"
+                    class="stage-shot"
+                  />
+                </div>
+              </div>
+            </figure>
+
+            {p.images.length > 1 && (
+              <div class:list={['subshots', { two: p.images.length === 3 }]}>
+                {p.images.slice(1).map((src, j) => (
+                  <div class="subshot-card">
+                    <Image
+                      src={pic(src)}
+                      alt={`${p.title} screen ${j + 2}`}
+                      widths={[480, 800]}
+                      sizes="(min-width: 1200px) 580px, 92vw"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <p class="flag-desc">{p.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="proj-grid">
         {projects.map((p) => (
-          <div class="proj" id={p.id}>
+          <article class="proj" id={p.id}>
             <div class:list={['proj-art', 'light-scope', { phones: p.images.length > 1 }]}>
               {p.images.length > 1 ? (
                 p.images.map((src) => <Image src={pic(src)} alt="" widths={[240, 400]} sizes="180px" class="phone" />)
@@ -132,41 +201,25 @@ const ld = {
                 <Image src={pic(p.images[0])} alt={`${p.title} screenshot`} widths={[480, 800]} sizes="(min-width: 1200px) 380px, 92vw" />
               )}
             </div>
-            <p class="proj-title">{p.title}</p>
+            <h3>{p.title}</h3>
             <p class="proj-line">{p.line}</p>
             <details class="proj-more">
               <summary>Details</summary>
               <p>{p.description}</p>
             </details>
-          </div>
+          </article>
         ))}
       </div>
+    </section>
 
-      <!-- Work -->
-      <h2 id="work">Work</h2>
-      <p>{workIntro}</p>
+    <!-- Open Source -->
+    <section id="open-source" class="cv-sec w-xl">
+      <div class="cv-sec-head cv-sec-wide">
+        <h2>Open source</h2>
+        <p>{openSource.intro} <a class="inline-link" href="/blog/open-source/">Full write-up on the blog →</a></p>
+      </div>
 
-      {jobs.map((job) => (
-        <section class="job">
-          <div class="job-head">
-            <h3>{job.org}</h3>
-            <span class="meta">{job.when}{job.length ? ` · ${job.length}` : ''}</span>
-          </div>
-          <p class="job-role">{job.role}</p>
-          {job.groups.map((g) => (
-            <>
-              {g.title && <h4>{g.title}</h4>}
-              <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
-            </>
-          ))}
-        </section>
-      ))}
-
-      <!-- Open source -->
-      <h2 id="open-source">Open source</h2>
-      <p>{openSource.intro} Read more in <a href="/blog/open-source/">Four open-source projects I work on</a>.</p>
-
-      <div class="oss w-xl">
+      <div class="oss">
         {openSource.items.map((o) => (
           <a class="oss-card" href={o.href} target="_blank" rel="noopener">
             <div class:list={['oss-art', 'light-scope', { dark: o.prs || o.phone }]}>
@@ -176,92 +229,221 @@ const ld = {
                 <Image src={pic(o.image!)} alt="" widths={[400, 700]} sizes="(min-width: 1200px) 280px, 45vw" class:list={{ phone: o.phone }} />
               )}
             </div>
-            <p class="oss-title">{o.name} <span class="meta">· {o.meta}</span></p>
-            <p class="oss-line">{o.line}</p>
+            <h3>{o.name} <span>· {o.meta}</span></h3>
+            <p>{o.line}</p>
           </a>
         ))}
       </div>
+    </section>
 
-      <!-- Writing -->
-      <h2 id="writing">Writing</h2>
-      <p>Notes on cybersecurity, AI, and the software I build. <a href="/blog/">All posts on the blog</a>.</p>
-
-      <div class="writing-grid w-wide">
+    <!-- Writing -->
+    <section id="writing" class="cv-sec w-wide">
+      <div class="cv-sec-head">
+        <h2>Writing</h2>
+        <p>Notes on cybersecurity, AI, and systems. <a class="inline-link" href="/blog/">All posts →</a></p>
+      </div>
+      <div class="list-grid">
         {posts.map((post, i) => <PostCard post={post} big={i === 0} />)}
       </div>
+    </section>
 
-      <!-- Education -->
-      <h2 id="education">Education</h2>
-      <div class="job-head">
-        <h3>{education.school}</h3>
-        <span class="meta">{education.period}</span>
+    <!-- Footer Contact -->
+    <section id="contact" class="cv-sec cv-foot w-wide">
+      <div class="cv-foot-in">
+        <div>
+          <h2>Get in touch</h2>
+          <p>
+            Based in Calgary, AB. Email <a class="inline-link" href={`mailto:${person.email}`}>{person.email}</a>, or reach out on{' '}
+            <a class="inline-link" href="https://linkedin.com/in/andrija-kolenda" target="_blank" rel="noopener">LinkedIn</a>,{' '}
+            <a class="inline-link" href="https://github.com/AKolenda" target="_blank" rel="noopener">GitHub</a>, or{' '}
+            <a class="inline-link" href="https://www.upwork.com/freelancers/~0122306b13ec679655" target="_blank" rel="noopener">Upwork</a>.
+          </p>
+        </div>
+        <a class="btn" href="/automation/">Business automation consulting →</a>
       </div>
-      <p class="job-role">{education.degree} · {education.focus} · {education.gpa} GPA</p>
-      {education.paragraphs.map((p) => <p>{p}</p>)}
-      <ul>
-        {education.honors.map((h) => (
-          <li><strong>{h.name}</strong> ({h.when.join(', ')}){h.note ? ` — ${h.note}` : ''}</li>
-        ))}
-      </ul>
-
-      <hr id="contact" />
-
-      <p>
-        Got a system that needs building, a network that needs untangling, or want to grab coffee in Calgary?
-        Email me at <a href={`mailto:${person.email}`}>{person.email}</a>, or find me on{' '}
-        <a href="https://linkedin.com/in/andrija-kolenda" target="_blank" rel="noopener">LinkedIn</a>,{' '}
-        <a href="https://github.com/AKolenda" target="_blank" rel="noopener">GitHub</a>, and{' '}
-        <a href="https://www.upwork.com/freelancers/~0122306b13ec679655" target="_blank" rel="noopener">Upwork</a>.
-        If you're looking to automate manual work between the tools your business already uses, see my{' '}
-        <a href="/automation/">business automation page</a>.
-      </p>
-    </article>
+    </section>
   </main>
 </Base>
 
 <style>
-  .intro { margin-bottom: 32px; }
-  .intro .byline { gap: 10px; margin-bottom: 18px; }
-  .intro .avatar {
-    width: 34px; height: 34px; border-radius: 50%;
-    object-fit: cover; object-position: center 20%;
-  }
-  .intro .post-dek { margin-top: 12px; }
-  .intro-links {
-    margin-top: 18px; margin-bottom: 0 !important;
-    display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
-    font: 400 14.5px/1.5 var(--sans); color: var(--muted);
-  }
-  .intro-links a { color: var(--ink); }
+  .cv { padding-bottom: 64px; }
 
-  /* Landscape-photo Stage tiles (same geometry as Stage.astro) */
-  .stage { margin: 1.5em 0 2.2em; }
+  .inline-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    text-decoration-color: var(--link-line);
+    transition: color .15s ease, text-decoration-color .15s ease;
+  }
+  .inline-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+  /* ===== Résumé Masthead ===== */
+  .masthead {
+    padding-top: clamp(36px, 5.5vw, 68px);
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 24px 32px;
+    align-items: start;
+  }
+  @media (min-width: 820px) {
+    .masthead {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .mast-summary { grid-column: 1 / -1; }
+  }
+  .mast-id { display: flex; align-items: center; gap: 18px; }
+  .mast-photo {
+    width: 72px; height: 72px; flex: none;
+    border-radius: 16px; object-fit: cover; object-position: center 20%;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .masthead h1 {
+    font: 600 clamp(32px, 4.2vw, 44px)/1.05 var(--sans);
+    letter-spacing: -.035em; color: var(--ink);
+  }
+  .mast-sub {
+    margin-top: 6px; font: 400 15.5px/1.4 var(--sans); color: var(--muted);
+  }
+  .mast-contact {
+    display: grid; gap: 5px;
+    font: 400 13.5px/1.45 var(--sans);
+  }
+  .mast-contact > div {
+    display: grid; grid-template-columns: 78px auto; gap: 10px; align-items: baseline;
+  }
+  .mast-contact dt { color: var(--muted); }
+  .mast-contact dd a {
+    color: var(--ink);
+    text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em;
+    transition: color .15s ease, text-decoration-color .15s ease;
+  }
+  .mast-contact dd a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .mast-summary {
+    max-width: 72ch;
+    font: 400 clamp(17.5px, 1.45vw, 19px)/1.68 var(--serif);
+    color: var(--text);
+    text-wrap: pretty;
+  }
+
+  /* ===== Sections ===== */
+  .cv-sec { padding-top: clamp(48px, 6vw, 76px); scroll-margin-top: 72px; }
+  .cv-sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 6px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .cv-sec-wide { max-width: var(--w-wide); margin-left: auto; margin-right: auto; }
+  .cv-sec-head h2 {
+    font: 600 13px/1.2 var(--sans);
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cv-sec-head p {
+    font: 400 16px/1.5 var(--serif); color: var(--muted);
+  }
+
+  /* ===== Experience & Education: classic 2-column résumé rows ===== */
+  .entries { display: grid; gap: 36px; }
+  .entry {
+    display: grid; gap: 10px 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry:last-child { padding-bottom: 0; border-bottom: 0; }
+  @media (min-width: 760px) {
+    .entry { grid-template-columns: 196px minmax(0, 1fr); }
+  }
+  .entry-side {
+    display: grid; align-content: start; gap: 3px;
+    padding-top: 3px;
+    font: 400 13.5px/1.4 var(--sans); color: var(--muted);
+  }
+  .entry-dates { font-weight: 600; font-size: 14.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .entry-sub { color: var(--muted); }
+  .entry-kind { margin-top: 4px; font-size: 12.5px; color: var(--faint); }
+
+  .entry-body h3 {
+    font: 600 clamp(20px, 2.2vw, 23px)/1.2 var(--sans);
+    letter-spacing: -.025em; color: var(--ink);
+  }
+  .entry-role {
+    margin-top: 3px;
+    font: 400 14.5px/1.45 var(--sans); color: var(--muted);
+  }
+  .entry-group { margin-top: 16px; }
+  .entry-group h4 {
+    font: 600 13px/1.3 var(--sans); color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .entry-group ul, .honors {
+    list-style: none; display: grid; gap: 7px;
+  }
+  .entry-group li, .honors li {
+    position: relative; padding-left: 16px;
+    font: 400 clamp(16.5px, 1.3vw, 17.5px)/1.6 var(--serif);
+    color: var(--text);
+  }
+  .entry-group li::before, .honors li::before {
+    content: "–"; position: absolute; left: 0; top: 0;
+    color: var(--faint); font-family: var(--sans);
+  }
+  .entry-prose { margin-top: 14px; display: grid; gap: 10px; }
+  .entry-prose p { font: 400 clamp(16.5px, 1.3vw, 17.5px)/1.65 var(--serif); color: var(--text); }
+  .honors { margin-top: 16px; }
+  .honors strong { font-weight: 600; color: var(--ink); }
+
+  /* ===== Selected Work: blog Stage tiles + crisp screenshots ===== */
+  .flags { display: grid; gap: clamp(52px, 6.5vw, 76px); }
+  .flag { scroll-margin-top: 72px; }
+  .flag-head {
+    max-width: var(--w-wide); margin: 0 auto 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;
+  }
+  .flag-head h3 {
+    font: 600 clamp(22px, 2.5vw, 27px)/1.18 var(--sans);
+    letter-spacing: -.025em; color: var(--ink);
+  }
+  .flag-line { margin-top: 4px; font: 400 17.5px/1.5 var(--serif); color: var(--muted); }
+  .flag-links {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px;
+    font: 400 14px/1.4 var(--sans); color: var(--muted);
+  }
+  .flag-stat b { font-weight: 600; color: var(--ink); }
+
+  .stage { margin: 0; }
   .stage-box {
     position: relative; isolation: isolate; overflow: hidden;
     border-radius: var(--r-tile);
     box-shadow: 0 1px 2px rgba(15, 18, 25, .06), 0 28px 60px -32px rgba(15, 18, 25, .5);
   }
-  .stage-in { position: relative; z-index: 1; padding: clamp(18px, 5%, 60px); display: flex; justify-content: center; }
+  .stage-in { position: relative; z-index: 1; padding: clamp(18px, 4.8%, 56px); display: flex; justify-content: center; }
   .stage-shot {
     width: 100%; border-radius: clamp(8px, 1.1vw, 14px);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .12), 0 40px 80px -28px rgba(0, 0, 0, .55);
   }
 
-  .subshots {
-    display: grid; gap: 16px; margin: -1em 0 2.6em;
-    grid-template-columns: 1fr;
-  }
+  .subshots { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .subshots.two { grid-template-columns: 1fr 1fr; } }
   .subshot-card { border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-card); background: var(--paper); }
   .subshot-card :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  /* Project gallery — matches PostCard rhythm */
+  .flag-desc {
+    max-width: var(--w-wide); margin: 20px auto 0;
+    font: 400 clamp(16.5px, 1.35vw, 18px)/1.68 var(--serif); color: var(--text); text-wrap: pretty;
+  }
+
   .proj-grid {
-    display: grid; gap: 40px 24px; margin: 2em 0 2.6em;
+    display: grid; gap: 36px 24px; margin-top: clamp(48px, 6vw, 68px);
+    padding-top: clamp(36px, 4.5vw, 48px); border-top: 1px solid var(--line);
     grid-template-columns: 1fr;
   }
   @media (min-width: 720px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1080px) { .proj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .proj { scroll-margin-top: 72px; }
   .proj-art {
     aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-card);
     box-shadow: var(--shadow-card); background: var(--paper); margin-bottom: 14px;
@@ -272,33 +454,21 @@ const ld = {
     padding: 18px 18px 0; background: #14161b;
   }
   .proj-art.phones :global(.phone) { width: 35%; height: auto; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
-  .proj-title { font: 600 18px/1.3 var(--sans); letter-spacing: -.02em; color: var(--ink); margin: 0 0 4px !important; }
-  .proj-line { font: 400 16.5px/1.55 var(--serif); color: var(--soft); margin: 0 !important; }
+  .proj h3 { font: 600 18px/1.28 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+  .proj-line { margin-top: 5px; font: 400 16px/1.55 var(--serif); color: var(--soft); }
   .proj-more { margin-top: 8px; font: 400 15.5px/1.6 var(--serif); color: var(--text); }
-  .proj-more summary { cursor: pointer; font: 500 13.5px/1.3 var(--sans); color: var(--muted); list-style: none; }
+  .proj-more summary { cursor: pointer; font: 500 13px/1.3 var(--sans); color: var(--muted); list-style: none; }
   .proj-more summary:hover { color: var(--accent); }
   .proj-more summary::-webkit-details-marker { display: none; }
   .proj-more summary::after { content: " +"; }
   .proj-more[open] summary::after { content: " −"; }
-  .proj-more p { margin: 8px 0 0 !important; }
+  .proj-more p { margin-top: 6px; }
 
-  /* Work & Education entries inside the reading column */
-  .job { margin-top: 2.2em; padding-top: 1.6em; border-top: 1px solid var(--line); }
-  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-  .job-head h3 { margin: 0 !important; font: 600 20px/1.3 var(--sans); letter-spacing: -.02em; color: var(--ink); }
-  .job-role { font: 400 14.5px/1.5 var(--sans); color: var(--muted); margin: 4px 0 1em !important; }
-  .job h4 { font: 600 15px/1.35 var(--sans); color: var(--ink); margin: 1.25em 0 .4em !important; }
-  .job ul { margin-bottom: .9em !important; padding-left: 1.25em; }
-  .job li { margin: .35em 0; padding-left: .2em; }
-
-  /* Open source strip */
-  .oss {
-    display: grid; gap: 32px 22px; margin: 1.4em 0 2.4em;
-    grid-template-columns: 1fr;
-  }
+  /* ===== Open Source ===== */
+  .oss { display: grid; gap: 28px 22px; grid-template-columns: 1fr; }
   @media (min-width: 640px) { .oss { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .oss { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .oss-card { display: block; text-decoration: none !important; }
+  .oss-card { display: block; }
   .oss-art {
     height: 170px; overflow: hidden; border-radius: var(--r-card);
     box-shadow: var(--shadow-card); margin-bottom: 12px;
@@ -309,21 +479,21 @@ const ld = {
   .oss-art :global(img) { width: 148%; max-width: none; border-radius: 8px 0 0 0; box-shadow: 0 0 0 1px rgba(11, 13, 18, .08), 0 12px 30px -16px rgba(20, 40, 100, .4); }
   .oss-art.dark { padding: 14px; background: #141518; }
   .oss-art.dark :global(img.phone) { width: 46%; margin: 0 auto; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
-  .prs { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 7px; }
-  .prs li { display: flex; align-items: center; gap: 8px; padding: 7px 9px; margin: 0 !important; border-radius: 8px; background: rgba(255, 255, 255, .07); font: 400 12px/1.3 var(--sans); color: #e4e6ea; }
+  .prs { list-style: none; display: grid; gap: 7px; }
+  .prs li { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; background: rgba(255, 255, 255, .07); font: 400 12px/1.3 var(--sans); color: #e4e6ea; }
   .prs li span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .prs i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #a371f7; }
-  .oss-title { font: 600 17px/1.3 var(--sans); letter-spacing: -.015em; color: var(--ink); margin: 0 0 4px !important; transition: color .2s ease; }
-  .oss-card:hover .oss-title { color: var(--accent); }
-  .oss-line { font: 400 15.5px/1.5 var(--serif); color: var(--soft); margin: 0 !important; }
+  .oss-card h3 { font: 600 17px/1.3 var(--sans); letter-spacing: -.015em; color: var(--ink); transition: color .2s ease; }
+  .oss-card h3 span { font-weight: 400; font-size: 13.5px; color: var(--muted); }
+  .oss-card:hover h3 { color: var(--accent); }
+  .oss-card p { margin-top: 4px; font: 400 15.5px/1.5 var(--serif); color: var(--soft); }
 
-  /* Writing grid (reuses PostCard) */
-  .writing-grid {
-    display: grid; gap: clamp(40px, 5vw, 56px) 28px; margin: 1.6em 0 2.4em;
-    grid-template-columns: 1fr;
+  /* ===== Footer Contact ===== */
+  .cv-foot { padding-top: clamp(48px, 6vw, 68px); }
+  .cv-foot-in {
+    padding-top: 32px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
   }
-  @media (min-width: 720px) {
-    .writing-grid { grid-template-columns: 1fr 1fr; }
-    .writing-grid > :global(.card-big) { grid-column: 1 / -1; }
-  }
+  .cv-foot h2 { font: 600 22px/1.2 var(--sans); letter-spacing: -.025em; color: var(--ink); }
+  .cv-foot p { margin-top: 6px; max-width: 56ch; font: 400 17px/1.6 var(--serif); color: var(--soft); }
 </style>
