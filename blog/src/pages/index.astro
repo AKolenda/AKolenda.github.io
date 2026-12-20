@@ -205,15 +205,13 @@ const ld = {
     </section>
 
     <!-- Open Source (prominent, with real GitHub star history chart + click-to-inspect cards) -->
-    <section id="open-source" class="cv-sec w-xl">
-      <div class="cv-sec-head cv-sec-wide">
+    <section id="open-source" class="cv-sec w-wide">
+      <div class="cv-sec-head">
         <h2>Open source</h2>
         <p>{openSource.intro} <a class="inline-link nowrap" href="/blog/open-source/">Full write-up on the blog →</a></p>
       </div>
 
-      <div class="cv-sec-wide">
-        <StarChart />
-      </div>
+      <StarChart />
 
       <div class="oss">
         {openSource.items.map((o) => (
@@ -233,7 +231,7 @@ const ld = {
                   src={pic(o.image!)}
                   alt={`${o.name} screenshot`}
                   widths={[480, 900]}
-                  sizes="(min-width: 1200px) 560px, 92vw"
+                  sizes="(min-width: 1000px) 460px, 92vw"
                   class:list={{ phone: o.phone }}
                 />
               )}
@@ -253,9 +251,9 @@ const ld = {
       </div>
     </section>
 
-    <!-- Selected Work (blog-style Stage showcases + clickable gallery modal) -->
-    <section id="projects" class="cv-sec w-xl">
-      <div class="cv-sec-head cv-sec-wide">
+    <!-- Selected Work (unified 980px grid: 2-col featured + 3-col projects, all click-to-inspect) -->
+    <section id="projects" class="cv-sec w-wide">
+      <div class="cv-sec-head">
         <h2>Selected work</h2>
         <p>{projectsIntro}</p>
       </div>
@@ -263,55 +261,35 @@ const ld = {
       <div class="flags">
         {flagships.map((p, i) => (
           <article class="flag" id={p.id}>
-            <div class="flag-head">
-              <div>
-                <h3>{p.title}</h3>
-                <p class="flag-line">{p.line}</p>
-              </div>
-              <div class="flag-links">
-                {p.stat && <span class="flag-stat"><b>{p.stat.value}</b> {p.stat.label}</span>}
-                <button type="button" class="text-btn" data-open-modal={p.id}>
-                  Inspect {p.gallery?.length ?? p.images.length} screens
-                </button>
-                {p.link && (
-                  <a class="inline-link" href={p.link.href} target={p.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                    {p.link.label} ↗
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <button type="button" class="stage-trigger" data-open-modal={p.id} aria-label={`Inspect ${p.title} screenshots and details`}>
+            <button type="button" class="flag-trigger" data-open-modal={p.id} aria-label={`Inspect ${p.title} screenshots and details`}>
               <div class="stage-box light-scope">
                 <Backdrop bg={i === 0 ? 'peaks' : 'dunes'} />
                 <div class="stage-in">
                   <Image
                     src={pic(p.images[0])}
                     alt={`${p.title}: ${p.line}`}
-                    widths={[640, 1000, 1400]}
-                    sizes="(min-width: 1200px) 1060px, 92vw"
+                    widths={[480, 800, 1100]}
+                    sizes="(min-width: 1000px) 460px, 92vw"
                     class="stage-shot"
                   />
                 </div>
               </div>
-            </button>
-
-            {p.images.length > 1 && (
-              <div class:list={['subshots', { two: p.images.length === 3 }]}>
-                {p.images.slice(1).map((src, j) => (
-                  <button type="button" class="subshot-card" data-open-modal={p.id} data-slide-index={j + 1} aria-label={`Inspect ${p.title} screen ${j + 2}`}>
-                    <Image
-                      src={pic(src)}
-                      alt={`${p.title} screen ${j + 2}`}
-                      widths={[480, 800]}
-                      sizes="(min-width: 1200px) 580px, 92vw"
-                    />
-                  </button>
-                ))}
+              <div class="flag-top">
+                <h3>{p.title}</h3>
+                {p.stat && <span class="flag-stat"><b>{p.stat.value}</b> {p.stat.label}</span>}
               </div>
-            )}
-
-            <p class="flag-desc">{p.description}</p>
+              <p class="flag-line">{p.line}</p>
+            </button>
+            <div class="flag-foot">
+              <button type="button" class="inspect-btn" data-open-modal={p.id}>
+                View {p.gallery?.length ?? p.images.length} screens & details →
+              </button>
+              {p.link && (
+                <a class="inline-link" href={p.link.href} target={p.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                  {p.link.label} ↗
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
@@ -321,9 +299,9 @@ const ld = {
           <button type="button" class="proj" id={p.id} data-open-modal={p.id}>
             <div class:list={['proj-art', 'light-scope', { phones: p.images.length > 1 }]}>
               {p.images.length > 1 ? (
-                p.images.map((src) => <Image src={pic(src)} alt="" widths={[240, 400]} sizes="180px" class="phone" />)
+                p.images.map((src) => <Image src={pic(src)} alt="" widths={[240, 400]} sizes="150px" class="phone" />)
               ) : (
-                <Image src={pic(p.images[0])} alt={`${p.title} screenshot`} widths={[480, 800]} sizes="(min-width: 1200px) 380px, 92vw" />
+                <Image src={pic(p.images[0])} alt={`${p.title} screenshot`} widths={[400, 720]} sizes="(min-width: 1000px) 310px, 92vw" />
               )}
             </div>
             <h3>{p.title}</h3>
@@ -663,53 +641,59 @@ const ld = {
   .oss-card p { margin-top: 6px; font: 400 16.5px/1.55 var(--serif); color: var(--soft); }
   .oss-card:hover h3, .oss-card:hover .inspect-cue { color: var(--accent); }
 
-  /* ===== Selected Work ===== */
-  .flags { display: grid; gap: clamp(52px, 6.5vw, 76px); }
-  .flag { scroll-margin-top: 72px; }
-  .flag-head {
-    max-width: var(--w-wide); margin: 0 auto 20px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;
+  /* ===== Selected Work (aligned to w-wide, calm 2-col featured + 3-col grid) ===== */
+  .flags { display: grid; gap: 32px 24px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .flag { display: flex; flex-direction: column; scroll-margin-top: 72px; }
+  .flag-trigger {
+    display: flex; flex-direction: column; flex: 1; text-align: left; width: 100%; min-width: 0;
+    background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit;
   }
-  .flag-head h3 { font: 600 clamp(22px, 2.5vw, 27px)/1.18 var(--sans); letter-spacing: -.025em; color: var(--ink); }
-  .flag-line { margin-top: 4px; font: 400 17.5px/1.5 var(--serif); color: var(--muted); }
-  .flag-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; font: 400 14px/1.4 var(--sans); color: var(--muted); }
-  .flag-stat b { font-weight: 600; color: var(--ink); }
-
-  .stage-trigger { display: block; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
   .stage-box {
-    position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-tile);
-    box-shadow: 0 1px 2px rgba(15, 18, 25, .06), 0 28px 60px -32px rgba(15, 18, 25, .5);
+    position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card);
+    aspect-ratio: 16 / 10; width: 100%; margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
     transition: transform .3s var(--ease), box-shadow .3s ease;
   }
-  .stage-trigger:hover .stage-box { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-  .stage-in { position: relative; z-index: 1; padding: clamp(18px, 4.8%, 56px); display: flex; justify-content: center; }
+  .flag-trigger:hover .stage-box { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .stage-in {
+    position: relative; z-index: 1; height: 100%;
+    padding: 18px 18px 0; display: flex; align-items: flex-start; justify-content: center;
+  }
   .stage-shot {
-    width: 100%; border-radius: clamp(8px, 1.1vw, 14px);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .12), 0 40px 80px -28px rgba(0, 0, 0, .55);
+    width: 100%; height: 100%; object-fit: cover; object-position: top left;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 18px 36px -14px rgba(0, 0, 0, .45);
   }
-
-  .subshots { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .subshots.two { grid-template-columns: 1fr 1fr; } }
-  .subshot-card {
-    display: block; width: 100%; padding: 0; border: 0; cursor: pointer;
-    border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-card); background: var(--paper);
-    transition: transform .25s var(--ease), box-shadow .25s ease;
+  .flag-top {
+    display: flex; flex-direction: column; gap: 3px; width: 100%;
   }
-  .subshot-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-  .subshot-card :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-
-  .flag-desc {
-    max-width: var(--w-wide); margin: 20px auto 0;
-    font: 400 clamp(16.5px, 1.35vw, 18px)/1.68 var(--serif); color: var(--text); text-wrap: pretty;
+  .flag-top h3 {
+    font: 600 19.5px/1.25 var(--sans); letter-spacing: -.02em; color: var(--ink);
+    transition: color .2s ease;
   }
+  .flag-trigger:hover .flag-top h3 { color: var(--accent); }
+  .flag-stat { font: 400 13px/1.3 var(--sans); color: var(--muted); }
+  .flag-stat b { font-weight: 600; color: var(--ink); }
+  .flag-line { margin-top: 6px; font: 400 16px/1.55 var(--serif); color: var(--soft); }
+  .flag-foot {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;
+    margin-top: auto; padding-top: 10px; font: 400 13px/1.3 var(--sans); color: var(--muted);
+  }
+  .inspect-btn {
+    border: 0; background: none; padding: 0; cursor: pointer;
+    font: 500 13px/1.3 var(--sans); color: var(--muted);
+    transition: color .15s ease;
+  }
+  .inspect-btn:hover, .flag:has(.flag-trigger:hover) .inspect-btn { color: var(--accent); }
 
   .proj-grid {
-    display: grid; gap: 36px 24px; margin-top: clamp(48px, 6vw, 68px);
-    padding-top: clamp(36px, 4.5vw, 48px); border-top: 1px solid var(--line);
+    display: grid; gap: 32px 24px; margin-top: 40px;
+    padding-top: 36px; border-top: 1px solid var(--line);
     grid-template-columns: 1fr;
   }
-  @media (min-width: 720px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1080px) { .proj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 680px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 920px) { .proj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .proj {
     display: flex; flex-direction: column; text-align: left;
     width: 100%; min-width: 0;
