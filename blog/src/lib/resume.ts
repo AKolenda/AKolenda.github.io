@@ -365,7 +365,8 @@ export const projects: Project[] = [
 export const education = {
   badge: 'Graduated · April 2026',
   degree: 'Bachelor of Computer Information Systems',
-  focus: 'Computer Science focus · Minor in Finance',
+  major: 'Computer Information Systems (Computer Science focus)',
+  minor: 'Finance',
   school: 'Mount Royal University · Calgary, AB',
   gpa: '3.88',
   period: 'Sep 2021 → Apr 2026',

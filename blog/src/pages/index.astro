@@ -165,11 +165,50 @@ const ld = {
       </div>
     </section>
 
+    <!-- Education (directly below Experience — classic résumé hierarchy) -->
+    <section id="education" class="cv-sec w-wide">
+      <div class="cv-sec-head">
+        <h2>Education</h2>
+      </div>
+
+      <article class="entry">
+        <div class="entry-side">
+          <b class="entry-dates">{education.period}</b>
+          <span class="entry-sub">{education.gpa} / 4.0 GPA</span>
+          <span class="entry-kind">{education.badge}</span>
+        </div>
+        <div class="entry-body">
+          <h3>{education.degree}</h3>
+          <p class="entry-role">{education.school}</p>
+
+          <dl class="edu-creds">
+            <div>
+              <dt>Major</dt>
+              <dd>{education.major}</dd>
+            </div>
+            <div>
+              <dt>Minor</dt>
+              <dd>{education.minor}</dd>
+            </div>
+          </dl>
+
+          <div class="entry-prose">
+            {education.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <ul class="honors">
+            {education.honors.map((h) => (
+              <li><strong>{h.name}</strong> ({h.when.join(', ')}){h.note ? ` — ${h.note}` : ''}</li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </section>
+
     <!-- Open Source (prominent, with real GitHub star history chart + click-to-inspect cards) -->
     <section id="open-source" class="cv-sec w-xl">
       <div class="cv-sec-head cv-sec-wide">
         <h2>Open source</h2>
-        <p>{openSource.intro} <a class="inline-link" href="/blog/open-source/">Full write-up on the blog →</a></p>
+        <p>{openSource.intro} <a class="inline-link nowrap" href="/blog/open-source/">Full write-up on the blog →</a></p>
       </div>
 
       <div class="cv-sec-wide">
@@ -293,33 +332,6 @@ const ld = {
           </button>
         ))}
       </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="cv-sec w-wide">
-      <div class="cv-sec-head">
-        <h2>Education</h2>
-      </div>
-
-      <article class="entry">
-        <div class="entry-side">
-          <b class="entry-dates">{education.period}</b>
-          <span class="entry-sub">{education.gpa} / 4.0 GPA</span>
-          <span class="entry-kind">{education.badge}</span>
-        </div>
-        <div class="entry-body">
-          <h3>{education.school}</h3>
-          <p class="entry-role">{education.degree} · {education.focus}</p>
-          <div class="entry-prose">
-            {education.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-          <ul class="honors">
-            {education.honors.map((h) => (
-              <li><strong>{h.name}</strong> ({h.when.join(', ')}){h.note ? ` — ${h.note}` : ''}</li>
-            ))}
-          </ul>
-        </div>
-      </article>
     </section>
 
     <!-- Writing -->
@@ -502,6 +514,7 @@ const ld = {
     transition: color .15s ease, text-decoration-color .15s ease;
   }
   .inline-link:hover, .text-btn:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .nowrap { white-space: nowrap; }
 
   .inspect-cue {
     display: inline-block; margin-top: 10px;
@@ -579,6 +592,22 @@ const ld = {
   .entry-group li::before, .honors li::before { content: "–"; position: absolute; left: 0; top: 0; color: var(--faint); font-family: var(--sans); }
   .entry-prose { margin-top: 14px; display: grid; gap: 10px; }
   .entry-prose p { font: 400 clamp(16.5px, 1.3vw, 17.5px)/1.65 var(--serif); color: var(--text); }
+  .edu-creds {
+    margin-top: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid; gap: 6px;
+  }
+  .edu-creds > div {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline;
+  }
+  .edu-creds dt {
+    font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  }
+  .edu-creds dd {
+    font: 500 15.5px/1.45 var(--sans); color: var(--ink);
+  }
   .honors { margin-top: 16px; }
   .honors strong { font-weight: 600; color: var(--ink); }
 
