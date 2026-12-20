@@ -130,6 +130,7 @@ export const jobs: Job[] = [
 
 export type MediaSlide = { src: string; caption?: string };
 export type ActionLink = { href: string; label: string };
+export type PullRequest = { num: string; title: string; href: string };
 
 export type OpenSourceItem = {
   id: string;
@@ -142,7 +143,7 @@ export type OpenSourceItem = {
   image?: string;
   gallery?: MediaSlide[];
   phone?: boolean;
-  prs?: string[];
+  prs?: PullRequest[];
   links: ActionLink[];
 };
 
@@ -208,21 +209,16 @@ export const openSource = {
       line: 'Devolutions’ implementation of Microsoft’s Remote Desktop Protocol — reliable UDP, Linux clipboard, printer redirection.',
       details:
         'Engine under Win RDP and Devolutions’ Remote Desktop Manager. Eighteen merged pull requests across transport, audio, clipboard, printing, and graphics decoding.',
-      highlights: [
-        'Added reliable UDP data transfer (MS-RDPEUDP v1 and v2)',
-        'Built a Linux clipboard backend and printer redirection on Linux and macOS',
-        'Fixed sessions moved by Windows onto the UDP tunnel and audio recovery after device switches',
-        'Decoded Planar graphics directly to RGBA for faster rendering',
-      ],
+      highlights: [],
       prs: [
-        'MS-RDPEUDP v1/2 reliable data transfer (#1919)',
-        'Add a Linux clipboard backend (#2016)',
-        'Redirect a printer on Linux and macOS (#2017)',
-        'Decode Planar directly to RGBA (#2761)',
-        'Restore audio playback after failed switch (#2772)',
+        { num: '#1919', title: 'MS-RDPEUDP v1/2 reliable data transfer', href: 'https://github.com/Devolutions/IronRDP/pull/1919' },
+        { num: '#2016', title: 'Add a Linux clipboard backend', href: 'https://github.com/Devolutions/IronRDP/pull/2016' },
+        { num: '#2017', title: 'Redirect a printer on Linux and macOS', href: 'https://github.com/Devolutions/IronRDP/pull/2017' },
+        { num: '#2761', title: 'Decode Planar directly to RGBA', href: 'https://github.com/Devolutions/IronRDP/pull/2761' },
+        { num: '#2772', title: 'Restore audio playback after failed switch', href: 'https://github.com/Devolutions/IronRDP/pull/2772' },
       ],
       links: [
-        { href: 'https://github.com/Devolutions/IronRDP/pulls?q=is%3Apr+author%3AAKolenda+is%3Amerged', label: 'Merged PRs on GitHub ↗' },
+        { href: 'https://github.com/Devolutions/IronRDP/pulls?q=is%3Apr+author%3AAKolenda+is%3Amerged', label: 'All 18 merged PRs on GitHub ↗' },
         { href: '/blog/open-source/#ironrdp', label: 'Blog post →' },
       ],
     },
