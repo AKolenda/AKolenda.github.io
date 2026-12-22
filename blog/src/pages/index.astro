@@ -13,8 +13,7 @@ import { person, novapro, clients, earlier, alsoBuilt, flagships, projects, open
 import summit from '../assets/scenes/summit.jpg';
 import summitPeak from '../assets/scenes/summit-peak.webp';
 import valley from '../assets/scenes/valley-land.webp';
-import fog from '../assets/backdrops/fog.jpg';
-import fogFront from '../assets/scenes/fog-front.webp';
+import NovaProLogo from '../assets/novapro-logo.svg?raw';
 import ridge from '../assets/scenes/ridge-land.webp';
 import dunes from '../assets/scenes/dunes-land.webp';
 import lake from '../assets/backdrops/lake.jpg';
@@ -149,17 +148,9 @@ const ld = {
         </div>
       </section>
 
-    </div>
 
-    <!-- The shop in the fog: the name stands in the field behind the barn -->
-    <section id="work" class="scene shop">
-      <div class="stage">
-        <Image src={fog} {...layer} class="land" />
-        <h2 class="word">{novapro.org}</h2>
-        <Image src={fogFront} {...layer} class="front" />
-      </div>
-    </section>
-    <div class="wrap">
+      <section id="work" class="chapter">
+      <h2 class="logo"><span role="img" aria-label={novapro.org} set:html={NovaProLogo} /></h2>
       <p class="sub shop-sub"><span>{novapro.role}</span><span>{novapro.when}</span></p>
       <div class="cols two shop-cols">
         {novapro.groups.map((g) => (
@@ -170,6 +161,7 @@ const ld = {
           </div>
         ))}
       </div>
+      </section>
     </div>
 
     <!-- Ridge at dusk: client work on the dark foothills -->
@@ -448,14 +440,14 @@ const ld = {
     :root:not([data-theme="light"]) body.home {
       --page: #0f171d; --paper: #17222a; --ink: #eef3f6; --text: #cdd7de; --soft: #b4c1ca; --nav: #dbe4ea; --muted: #93a5b1; --cap: #93a5b1; --faint: #64757f;
       --line: #22313b; --line-2: #35474f; --accent: #eab0a8; --link-line: rgba(234, 176, 168, .5); --bar-bg: rgba(15, 23, 29, .86);
-      --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --chip-bg: #22313b;
+      --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --gold: #e3aa48; --chip-bg: #22313b;
       --ink-a: #4f83a3; --ink-b: #c9705f; --overprint: screen; --rock: #3f5261; --rock-lit: #b98078; --pass: #7fb99a;
     }
   }
   :root[data-theme="dark"] body.home {
     --page: #0f171d; --paper: #17222a; --ink: #eef3f6; --text: #cdd7de; --soft: #b4c1ca; --nav: #dbe4ea; --muted: #93a5b1; --cap: #93a5b1; --faint: #64757f;
     --line: #22313b; --line-2: #35474f; --accent: #eab0a8; --link-line: rgba(234, 176, 168, .5); --bar-bg: rgba(15, 23, 29, .86);
-    --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --chip-bg: #22313b;
+    --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --gold: #e3aa48; --chip-bg: #22313b;
       --ink-a: #4f83a3; --ink-b: #c9705f; --overprint: screen; --rock: #3f5261; --rock-lit: #b98078; --pass: #7fb99a;
   }
 
@@ -511,12 +503,9 @@ const ld = {
   .stats dt { font: 400 clamp(38px, 4.4cqw, 68px)/1 var(--serif); letter-spacing: -.035em; }
   .stats dd { margin-top: 8px; max-width: 24ch; font: 500 15px/1.4 var(--sans); text-wrap: balance; }
 
-  /* Shop (fog photo 2400 x 1600; the barn stands from 637 to 800, the field starts at 775) */
-  .shop { margin-top: clamp(48px, 6vw, 96px); }
-  .shop .stage { aspect-ratio: 2400 / 1130; overflow: clip; -webkit-mask: linear-gradient(transparent, #000 24%, #000 78%, transparent); mask: linear-gradient(transparent, #000 24%, #000 78%, transparent); }
-  .shop :global(.land) { position: absolute; left: 0; top: calc(var(--s) * -150 / 2400); }
-  .shop :global(.front) { position: absolute; left: 0; top: 0; filter: brightness(var(--night)); }
-  .shop .word { left: 50%; translate: -50% 0; font-size: calc(var(--s) * .118); top: calc(var(--s) * 612 / 2400 - .85em); color: #fdfbf8; }
+  .logo { color: var(--ink); margin-bottom: clamp(22px, 2.6vw, 38px); }
+  .logo span { display: block; }
+  .logo :global(svg) { width: 100%; height: auto; }
   .shop-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; font-size: 17px; }
   .shop-cols { margin-top: clamp(40px, 4.4vw, 64px); row-gap: clamp(64px, 7vw, 104px); }
 
@@ -631,7 +620,6 @@ const ld = {
     .summit-role { display: none; }
     .stats { position: relative; top: auto; margin: -9cqw 0 40px; grid-template-columns: repeat(2, 1fr); gap: 26px 20px; color: var(--ink); }
     .stats::before { content: none; }
-    .shop .stage { --s: 190cqw; } .shop .word { font-size: 12.2cqw; top: calc(var(--s) * 520 / 2400 - .85em); }
     .shop-sub { font-size: 15px; }
     .ridge .stage { --s: 190cqw; padding-top: 13cqw; } .ridge .word { font-size: 15.5cqw; top: calc(13cqw + var(--s) * .034 - .85em); }
     .ridge::before { inset: 62cqw 0 0; background: linear-gradient(transparent, #0b0d0d 24cqw, #0b0d0d calc(100% - 160px), transparent); }
