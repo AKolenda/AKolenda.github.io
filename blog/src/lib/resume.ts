@@ -3,10 +3,14 @@
 
 export const person = {
   name: 'Andrija Kolenda',
-  title: 'AI Systems Engineer',
   meta: ['Calgary, AB', "MRU '26 graduate"],
-  lede: 'AI systems engineer building agents, MCP servers and document AI that businesses actually run on — from the model call to the network rack.',
-  note: 'MRU graduate (Computer Information Systems, finance minor). The only engineer at NovaPro Machining; lead engineer on client CRMs for Vivian Capital Group and Ascend, and on fundingtracker.app. Previously: AHS, Hatch.',
+  lede: 'I build agent platforms, MCP servers and document AI that run a CNC machine shop and three client businesses. Every model feature is measured on real data before it ships.',
+  stats: [
+    { value: '100%', label: 'right on totals across 3,754 supplier bills' },
+    { value: '98.6%', label: 'on 5,180 bank statements; the vendor got 83.9%' },
+    { value: '700+', label: 'ERP tools open to AI agents, behind approvals' },
+    { value: '7,000+', label: 'commits to the ERP a machine shop runs on' },
+  ],
   photo: '/res/Headshot.jpeg',
   email: 'andrija.kolenda@gmail.com',
   links: [
@@ -17,115 +21,122 @@ export const person = {
   ],
 };
 
-export type Job = {
-  kind: string;
-  when: string;
-  length?: string;
-  org: string;
-  role: string;
-  current?: boolean;
-  groups: { title?: string; items: string[] }[];
+export type Group = { title: string; figure: 'gate' | 'bills' | 'commits' | 'network'; items: string[] };
+
+export const novapro = {
+  org: 'NovaPro Machining',
+  when: 'Jun 2024 – Present',
+  role: 'Software Engineer and Network Infrastructure Lead, Calgary',
+  groups: [
+    {
+      title: 'AI platform',
+      figure: 'gate',
+      items: [
+        'Opened the ERP to AI agents as an OAuth 2.1 MCP server with 700+ tools, used from ChatGPT, Claude Code, Codex and an in-app chat. Agents propose; mail, money, deletes and CNC program sends always wait for a person’s click.',
+        'Raised tool-selection accuracy from 70.8% to 92.5% on 774 held-out requests with BM25, local EmbeddingGemma and an LLM re-rank.',
+        'Built prompt-injection defences. A chat that has read outside text needs approval for every change, and fingerprints block outgoing email that copies someone else’s mail.',
+        'Built a multi-provider model layer with automatic fallback, token caps, prompt caching and a cost ledger across 31 AI features, and grew T3 Code into the shop’s multi-user agent server.',
+      ],
+    },
+    {
+      title: 'Document AI',
+      figure: 'bills',
+      items: [
+        'Built a supplier-bill reader where two models read each bill independently and a stronger third settles disagreements. It was right on every total, tax and invoice number across a 3,754-bill backtest.',
+        'Built a vision pipeline that reads scanned job packets and files them into job folders. Wrong names filed without review fell from 21 to 2 over 1,309 replayed runs.',
+        'Replaced a commercial OCR suite with local PP-OCRv6. Word recall rose from 0.840 to 0.912, and the backlog clears 3.7× faster.',
+        'Tuned a reader for handwritten quote sheets, and automated mill-certificate checks that count a value only when two model families and the PDF text agree.',
+      ],
+    },
+    {
+      title: 'Software',
+      figure: 'commits',
+      items: [
+        'Built the shop’s ERP from scratch as its only developer: 374 tables, 813 API routes, 343 end-to-end specs and 1,262 merged pull requests since March 2025.',
+        'Replaced QuickBooks Desktop in 10 weeks, with Alberta payroll checked to the cent against the CRA’s examples.',
+        'Shipped three self-updating desktop apps and an Android app, with 139 releases since September 2026.',
+      ],
+    },
+    {
+      title: 'Network and infrastructure',
+      figure: 'network',
+      items: [
+        'Rebuilt the network on UniFi with VLANs, guest isolation and firewall policy, plus WireGuard and OpenVPN remote access and hardened RDP.',
+        'Runs ZFS storage on TrueNAS with snapshots and automated backups, and Cloudflare Tunnels.',
+        'Built a deploy pipeline for about 12 internal apps that stages each change on synthetic data. Wrote the shop’s ISO 9001 quality system as its Quality Manager.',
+      ],
+    },
+  ] as Group[],
 };
 
-export const jobs: Job[] = [
+export const clients = {
+  title: 'Client systems',
+  when: 'Mar 2026 – Present',
+  role: 'Independent, remote',
+  items: [
+    {
+      org: 'Vivian Capital Group',
+      chart: 'versus' as const,
+      role: 'Lead engineer, underwriting CRM',
+      figure: '98.6%',
+      note: 'on 5,180 held-out bank statements. The paid vendor got 83.9%.',
+      items: [
+        'Replaced a paid bank-statement parser with an in-house model chain that accepts a read only when balances tie to the cent, at about 3.5¢ a deal. Every company moved off the vendor.',
+        'Built transaction categorization (96.2% against 89.8%, judged blind) and application extraction (98.9% against 94.0%), then cut paid model calls 76% with a local calibrated classifier.',
+      ],
+    },
+    {
+      org: 'Ascend Executive Group',
+      chart: 'prs' as const,
+      role: 'Lead engineer, sales CRM',
+      figure: '357 of 373',
+      note: 'merged pull requests on the CRM rebuild.',
+      items: [
+        'Built “Ask Ascend,” an assistant with 49 role-scoped tools where every change is a signed, run-once proposal the person approves, under daily cost caps.',
+        'Built its MCP server with full OAuth 2.1, and connected Stripe, Calendly, Meta’s ads APIs, SIP calling and call recordings.',
+      ],
+    },
+    {
+      org: 'FundingTracker',
+      chart: 'cost' as const,
+      role: 'Main contributor, business-loan SaaS',
+      figure: '$1.57 → $0.38',
+      note: 'to read 1,000 contracts.',
+      items: [
+        'Built a contract parser with a model ladder, arithmetic checks and an eval harness.',
+        'Built weekly AI insights grounded in each account’s data, and a public MCP server listed in the official MCP Registry. 141 merged pull requests.',
+      ],
+    },
+  ],
+};
+
+export const earlier = [
   {
-    kind: 'Current · Full-time',
-    when: 'Jun 2024 →',
-    length: '2½ yrs',
-    org: 'NovaPro Machining',
-    role: 'Software Engineer · Network Infrastructure Lead · Calgary, AB · On-site',
-    current: true,
-    groups: [
-      {
-        title: 'AI platform',
-        items: [
-          'OAuth 2.1 MCP server with 700+ ERP tools for ChatGPT, Claude Code, Codex and an in-app chat — agents propose, a person approves mail, money, deletes and CNC sends',
-          'Tool search from 70.8% to 92.5% top-1 on 774 held-out requests (BM25 + local EmbeddingGemma + LLM re-rank)',
-          'Prompt-injection defences, a multi-provider model layer with fallback and a cost ledger, and a multi-user agent server built on T3 Code',
-        ],
-      },
-      {
-        title: 'Document AI',
-        items: [
-          'Supplier-bill reader with two independent model reads and a tie-breaker — 100% on totals, tax and invoice numbers across a 3,754-bill backtest',
-          'Vision pipeline that reads and files scanned job packets; wrong names filed without review cut from 21 to 2 over 1,309 replayed runs',
-          'Local PP-OCRv6 replaced a commercial OCR suite — word recall 0.840 → 0.912, backlog 3.7× faster',
-        ],
-      },
-      {
-        title: 'Software',
-        items: [
-          "The shop's ERP, built from scratch: 374 tables, 813 API routes, 343 end-to-end specs, 1,262 merged PRs since March 2025",
-          "A QuickBooks Desktop replacement with Alberta payroll checked against the CRA's examples, built in 10 weeks",
-          'Three self-updating desktop apps and an Android app — 139 releases since September 2026',
-        ],
-      },
-      {
-        title: 'Network & Infrastructure',
-        items: [
-          'Ubiquiti UniFi network — VLAN segmentation, guest isolation, firewall policies',
-          'OpenVPN + WireGuard remote access, hardened RDP, Pi-hole DNS',
-          'ZFS-backed TrueNAS with snapshots, Cloudflare Tunnels, and a deploy pipeline for about 12 internal apps',
-        ],
-      },
-    ],
-  },
-  {
-    kind: 'Current · Independent',
-    when: 'Mar 2026 →',
-    org: 'Client AI systems',
-    role: 'Independent AI Systems Engineer · Remote',
-    current: true,
-    groups: [
-      {
-        items: [
-          'Vivian Capital Group — lead engineer on its underwriting CRM. Replaced a paid bank-statement parser with an in-house model chain that only accepts a read when balances tie to the cent: 98.6% vs the vendor\'s 83.9% on 5,180 held-out statements, at about 3.5¢ a deal',
-          'Vivian — transaction categorization (96.2% vs 89.8%, judged blind) and application extraction (98.9% vs 94.0%), then 76% fewer paid model calls with a local calibrated classifier',
-          'Ascend Executive Group — lead engineer on the sales-CRM rebuild (357 of 373 merged PRs); "Ask Ascend," an assistant with 49 role-scoped tools where every change is a proposal the person approves, plus an OAuth 2.1 MCP server',
-          'FundingTracker — 141 merged PRs; contract parser with a model ladder and arithmetic checks ($1.57 → $0.38 per 1,000 contracts) and a public MCP server in the official MCP Registry',
-        ],
-      },
-    ],
-  },
-  {
-    kind: 'Internship',
-    when: 'Sep — Dec 2024',
-    length: '4 mos',
     org: 'Hatch',
-    role: 'Information Technology Service Desk · Calgary, AB · On-site',
-    groups: [
-      {
-        items: [
-          'Zendesk for ticket management & prompt resolution; LanSweeper for hardware inventory & software deployment',
-          'Administered Microsoft Entra ID (Azure AD) for identity and access management',
-          'Application support for Autodesk, ESRI, Bentley, OneDrive, Teams, SharePoint, SCCM, Exchange',
-          'Maintained Ricoh MFPs across the office',
-          'IT infrastructure support for hybrid conferences with 980 attendees — on-site technical assistance',
-          'Coordinated PC deployment, imaging, configuration; optimized system performance',
-          'Live-stream technical setups for 500+ internal viewers — got mics, stream, video playback working on sophisticated setups',
-        ],
-      },
+    role: 'IT Service Desk, internship',
+    when: 'Sep – Dec 2024',
+    items: [
+      'Ran on-site support for hybrid conferences with 980 attendees, and live streams for 500+ internal viewers.',
+      'Supported Autodesk, ESRI, Bentley and Microsoft 365, and managed identities in Microsoft Entra ID.',
+      'Imaged and deployed PCs, with Zendesk for tickets and Lansweeper for inventory and software.',
     ],
   },
   {
-    kind: 'Co-op',
-    when: 'Jan — Jul 2023',
-    length: '7 mos',
     org: 'Alberta Health Services',
-    role: 'IT Analyst · Calgary, AB',
-    groups: [
-      {
-        items: [
-          'Ranked top 5% of Service Desk agents — consistently ~40 tickets/day at an 8-min avg resolution',
-          'Managed user accounts, roles, group permissions in Azure AD; 2FA support and remote account administration',
-          'ServiceNow for ticket intake, triage, resolution & escalation across multidisciplinary healthcare teams',
-          'Deployed & configured healthcare-specific apps via VMware Workspace ONE on managed devices — operational + security compliance',
-          'User education on SOPs, including EPIC ConnectCare workflows; collaborated with Tier 2 on escalated cases',
-          'Consistently exceeded user-satisfaction expectations across phone, chat, and ticket channels',
-        ],
-      },
+    role: 'IT Customer Support, co-op',
+    when: 'Jan – Jun 2023',
+    items: [
+      'Ranked in the top 5% of service desk agents, at about 40 tickets a day and 8 minutes average to resolution.',
+      'Managed accounts, roles and two-factor sign-in in Azure AD, and triaged ServiceNow tickets across healthcare teams.',
+      'Deployed healthcare apps to managed devices with VMware Workspace ONE, and trained staff on Epic Connect Care.',
     ],
   },
+];
+
+export const alsoBuilt = [
+  { name: 'Recorder', line: 'An Android call recorder that transcribes on the phone or in the cloud. A model titles and files each call and pulls out the to-dos. 39 releases.' },
+  { name: 'Agent fleet and GrokChat', line: 'Skills, instructions and hooks for Claude Code, Codex, Gemini and Grok synced across five machines, and a Cloudflare Workers chat where people and agents work together.' },
+  { name: 'ML evaluation', line: 'A leakage-audited walk-forward backtest of a transformer against classical baselines on 13 ETFs.' },
 ];
 
 export type MediaSlide = { src: string; caption?: string };
@@ -148,7 +159,7 @@ export type OpenSourceItem = {
 };
 
 export const openSource = {
-  intro: 'Two projects I created and two I contribute to. All four are free. Click any project for screens and details.',
+  intro: 'Two projects I created and two I contribute to. All four are free.',
   items: [
     {
       id: 'oss-openxplorer',
@@ -166,7 +177,7 @@ export const openSource = {
       ],
       image: '/blog/posts/open-source/openxplorer-light.png',
       gallery: [
-        { src: '/blog/posts/open-source/openxplorer-light.png', caption: 'Light theme — Details view with command bar and folder tree' },
+        { src: '/blog/posts/open-source/openxplorer-light.png', caption: 'Light theme: Details view with command bar and folder tree' },
         { src: '/blog/posts/open-source/openxplorer-dark.png', caption: 'Dark theme' },
         { src: '/blog/posts/open-source/openxplorer-split-view-detail.png', caption: 'Split panes side by side' },
         { src: '/blog/posts/open-source/openxplorer-previous-versions-dialog.png', caption: 'Previous Versions read directly from NAS snapshots' },
@@ -206,7 +217,7 @@ export const openSource = {
       name: 'IronRDP',
       role: 'Contributor' as const,
       meta: '18 merged PRs',
-      line: 'Devolutions’ implementation of Microsoft’s Remote Desktop Protocol — reliable UDP, Linux clipboard, printer redirection.',
+      line: 'Devolutions’ implementation of Microsoft’s Remote Desktop Protocol. I added reliable UDP, a Linux clipboard and printer redirection.',
       details:
         'Engine under Win RDP and Devolutions’ Remote Desktop Manager. Eighteen merged pull requests across transport, audio, clipboard, printing, and graphics decoding.',
       highlights: [],
@@ -227,7 +238,7 @@ export const openSource = {
       name: 'SolidVerdant',
       role: 'Contributor' as const,
       meta: '13 merged PRs',
-      line: 'Android client for the solidtime time tracker — mobile redesign, offline sync fixes, Quick Settings timer.',
+      line: 'Android client for the solidtime time tracker. I redesigned the mobile layout, fixed offline sync and added a Quick Settings timer.',
       details:
         'Open-source Android app for solidtime. Start and stop timers from a Quick Settings tile, notification, or home-screen widget without opening the app.',
       highlights: [
@@ -262,8 +273,6 @@ export type Project = {
   link?: { href: string; label: string };
   stat?: { value: string; label: string };
 };
-
-export const projectsIntro = 'Eight projects across SaaS, enterprise software, mobile, and brand work. Click any project to inspect screens and details.';
 
 export const flagships: Project[] = [
   {
@@ -365,13 +374,13 @@ export const projects: Project[] = [
 export const education = {
   badge: 'Graduated · April 2026',
   degree: 'Bachelor of Computer Information Systems',
-  major: 'Computer Information Systems (Computer Science focus)',
+  major: 'Computer Information Systems with a computer science focus',
   minor: 'Finance',
   school: 'Mount Royal University · Calgary, AB',
   gpa: '3.88',
-  period: 'Sep 2021 → Apr 2026',
+  period: 'Sep 2021 – Apr 2026',
   paragraphs: [
-    'CIS applies computer science to business — programming, systems analysis, database management, network security. I weighted my own program ~75 / 25 toward technical electives.',
+    'CIS applies computer science to business: programming, systems analysis, databases and network security. I weighted mine about 75/25 toward technical electives.',
     'The Finance minor gives me the language for the other side of the room when the engineers and the operators have to agree on something.',
   ],
   honors: [
