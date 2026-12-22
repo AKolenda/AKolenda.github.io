@@ -7,11 +7,15 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import StarChart from '../components/StarChart.astro';
+import ResumeFigure from '../components/ResumeFigure.astro';
 import { getPosts } from '../lib/posts';
 import { person, novapro, clients, earlier, alsoBuilt, flagships, projects, openSource, education } from '../lib/resume';
 import summit from '../assets/scenes/summit.jpg';
 import summitPeak from '../assets/scenes/summit-peak.webp';
 import valley from '../assets/scenes/valley-land.webp';
+import fog from '../assets/backdrops/fog.jpg';
+import fogFront from '../assets/scenes/fog-front.webp';
+import ridge from '../assets/scenes/ridge-land.webp';
 import dunes from '../assets/scenes/dunes-land.webp';
 import lake from '../assets/backdrops/lake.jpg';
 import lakeRidge from '../assets/scenes/lake-ridge.webp';
@@ -97,7 +101,6 @@ const ld = {
   '@type': 'Person',
   '@id': 'https://andrija.ca/#person',
   name: person.name,
-  jobTitle: person.title,
   url: 'https://andrija.ca/',
   image: 'https://andrija.ca/assets/headshot.jpg',
   email: `mailto:${person.email}`,
@@ -108,10 +111,10 @@ const ld = {
 ---
 <Base
   home
-  title="Andrija Kolenda, AI Systems Engineer"
-  description="Andrija Kolenda, AI systems engineer in Calgary, building agent platforms, MCP servers and document AI that a machine shop and client businesses run on."
-  image="https://andrija.ca/assets/og/resume.jpg"
-  imageAlt="Andrija Kolenda, AI Systems Engineer"
+  title="Andrija Kolenda"
+  description="Andrija Kolenda builds agent platforms, MCP servers and document AI that a machine shop and client businesses run on."
+  image="https://andrija.ca/assets/og/summit.jpg"
+  imageAlt="The name Kolenda standing behind a mountain summit"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <main class="cv">
@@ -125,7 +128,7 @@ const ld = {
         </h1>
         <Image src={summitPeak} {...layer} class="peak" loading="eager" />
       </div>
-      <p class="summit-role">{person.title}<br />Calgary, Alberta</p>
+      <p class="summit-role">Calgary, Alberta</p>
       <dl class="stats">
         {person.stats.map((x) => <div><dt>{x.value}</dt><dd>{x.label}</dd></div>)}
       </dl>
@@ -134,7 +137,6 @@ const ld = {
     <div class="wrap">
       <section class="intro" aria-label="Introduction">
         <div>
-          <p class="sub role-phone">{person.title}, Calgary</p>
           <p class="lede">{person.lede}</p>
         </div>
         <div class="card-id">
@@ -147,40 +149,55 @@ const ld = {
         </div>
       </section>
 
-      <section id="work" class="chapter">
-        <div class="chapter-head">
-          <h2>{novapro.org}</h2>
-          <p class="sub">{novapro.role}<br />{novapro.when}</p>
-        </div>
-        <div class="cols two">
-          {novapro.groups.map((g) => (
-            <div>
-              <h3>{g.title}</h3>
-              <ul class="read">{g.items.map((it) => <li>{it}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </section>
+    </div>
 
-      <section class="chapter">
-        <div class="chapter-head">
-          <h2>{clients.title}</h2>
-          <p class="sub">{clients.role}<br />{clients.when}</p>
-        </div>
+    <!-- The shop in the fog: the name stands in the field behind the barn -->
+    <section id="work" class="scene shop">
+      <div class="stage">
+        <Image src={fog} {...layer} class="land" />
+        <h2 class="word">{novapro.org}</h2>
+        <Image src={fogFront} {...layer} class="front" />
+      </div>
+    </section>
+    <div class="wrap">
+      <p class="sub shop-sub"><span>{novapro.role}</span><span>{novapro.when}</span></p>
+      <div class="cols two shop-cols">
+        {novapro.groups.map((g) => (
+          <div>
+            <ResumeFigure kind={g.figure} />
+            <h3>{g.title}</h3>
+            <ul class="read">{g.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Ridge at dusk: client work on the dark foothills -->
+    <section class="scene ridge">
+      <div class="stage">
+        <h2 class="word">{clients.title}</h2>
+        <Image src={ridge} {...layer} class="land" />
+      </div>
+      <div class="wrap ridge-body">
+        <p class="sub shop-sub"><span>{clients.role}</span><span>{clients.when}</span></p>
         <div class="cols three clients">
           {clients.items.map((c) => (
             <div>
               <p class="figure">{c.figure}</p>
               <p class="figure-note">{c.note}</p>
+              <ResumeFigure kind={c.chart} />
               <h3>{c.org}</h3>
               <p class="sub">{c.role}</p>
               <ul class="read">{c.items.map((it) => <li>{it}</li>)}</ul>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="chapter cols three quiet">
+    <div class="wrap">
+      <ResumeFigure kind="timeline" />
+      <div class="cols three">
         {earlier.map((j) => (
           <section>
             <h3>{j.org}</h3>
@@ -326,141 +343,95 @@ const ld = {
     </section>
   </main>
 
-  <!-- Native Click-to-Inspect Modal -->
-  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="dlg-title">
-    <div class="dlg-shell">
-      <header class="dlg-head">
-        <div>
-          <h2 id="dlg-title"></h2>
-          <p id="dlg-sub"></p>
+  <!-- Full-screen viewer for a project. The dialog itself scrolls; the page behind it is held still. -->
+  <dialog class="viewer" id="viewer" aria-labelledby="v-title">
+    <button type="button" class="v-close" data-v-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+    <div class="v-in">
+      <div class="v-media" id="v-media">
+        <div class="v-stage">
+          <img id="v-img" alt="" />
         </div>
-        <button type="button" class="dlg-close" id="dlg-close" aria-label="Close">×</button>
-      </header>
-
-      <div class="dlg-media" id="dlg-media" hidden>
-        <div class="dlg-stage" id="dlg-stage">
-          <img id="dlg-img" alt="" />
+        <div class="v-bar">
+          <button type="button" class="v-arrow" data-v-step="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <p class="v-cap" id="v-cap" aria-live="polite"></p>
+          <button type="button" class="v-arrow" data-v-step="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
-        <div class="dlg-controls" id="dlg-controls" hidden>
-          <button type="button" id="dlg-prev" aria-label="Previous screen">← Prev</button>
-          <span id="dlg-count"></span>
-          <button type="button" id="dlg-next" aria-label="Next screen">Next →</button>
-        </div>
-        <p class="dlg-cap" id="dlg-cap"></p>
+        <div class="v-thumbs" id="v-thumbs"></div>
       </div>
-
-      <div class="dlg-body">
-        <p id="dlg-desc"></p>
-        <ul class="dlg-highlights" id="dlg-highlights" hidden></ul>
-        <ul class="dlg-prs" id="dlg-prs" hidden></ul>
-        <div class="dlg-links" id="dlg-links"></div>
+      <div class="v-text">
+        <h2 id="v-title"></h2>
+        <p class="sub" id="v-sub"></p>
+        <p class="v-desc" id="v-desc"></p>
+        <ul class="v-list" id="v-list"></ul>
+        <ul class="v-prs" id="v-prs"></ul>
+        <p class="acts" id="v-links"></p>
       </div>
     </div>
   </dialog>
 
   <script is:inline id="modal-data" type="application/json" set:html={JSON.stringify(modalItems)} />
   <script>
-    const data: Record<string, any> = JSON.parse(document.getElementById('modal-data')?.textContent || '{}');
-    const dlg = document.getElementById('detail-dialog') as HTMLDialogElement;
-    const titleEl = document.getElementById('dlg-title')!;
-    const subEl = document.getElementById('dlg-sub')!;
-    const mediaEl = document.getElementById('dlg-media')!;
-    const stageEl = document.getElementById('dlg-stage')!;
-    const imgEl = document.getElementById('dlg-img') as HTMLImageElement;
-    const controlsEl = document.getElementById('dlg-controls')!;
-    const countEl = document.getElementById('dlg-count')!;
-    const capEl = document.getElementById('dlg-cap')!;
-    const prsEl = document.getElementById('dlg-prs')!;
-    const descEl = document.getElementById('dlg-desc')!;
-    const hlEl = document.getElementById('dlg-highlights')!;
-    const linksEl = document.getElementById('dlg-links')!;
+    type Item = { title: string; subtitle: string; description: string; highlights?: string[]; prs?: { num: string; title: string; href: string }[]; slides: { src: string; caption: string }[]; phone?: boolean; links: { href: string; label: string }[] };
+    const data: Record<string, Item> = JSON.parse(document.getElementById('modal-data')?.textContent || '{}');
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const dlg = $<HTMLDialogElement>('viewer'), img = $<HTMLImageElement>('v-img'), thumbs = $('v-thumbs');
+    let item: Item | null = null, at = 0;
 
-    let current: any = null;
-    let slideIdx = 0;
+    const el = (tag: string, props: Record<string, string>, ...kids: (Node | string)[]) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
+      n.append(...kids);
+      return n;
+    };
+    const link = (href: string, ...kids: (Node | string)[]) => el('a', { href, class: 'inline-link', ...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) }, ...kids);
 
-    function renderSlide() {
-      if (!current?.slides?.length) return;
-      const s = current.slides[slideIdx];
-      imgEl.src = s.src;
-      imgEl.alt = s.caption || current.title;
-      capEl.textContent = s.caption || '';
-      capEl.hidden = !s.caption;
-      countEl.textContent = `${slideIdx + 1} / ${current.slides.length}`;
+    function show(i: number) {
+      if (!item?.slides.length) return;
+      at = (i + item.slides.length) % item.slides.length;
+      const s = item.slides[at];
+      img.src = s.src;
+      img.alt = s.caption || item.title;
+      $('v-cap').textContent = s.caption;
+      [...thumbs.children].forEach((t, n) => t.setAttribute('aria-current', String(n === at)));
     }
 
-    function openItem(id: string, startIdx = 0) {
-      const item = data[id];
+    function open(id: string) {
+      item = data[id];
       if (!item) return;
-      current = item;
-      slideIdx = Math.max(0, Math.min(startIdx, Math.max(0, (item.slides?.length || 1) - 1)));
-      titleEl.textContent = item.title;
-      subEl.textContent = item.subtitle;
-      descEl.textContent = item.description;
-
-      if (item.slides?.length) {
-        mediaEl.hidden = false;
-        stageEl.classList.toggle('is-phone', !!item.phone);
-        controlsEl.hidden = item.slides.length < 2;
-        renderSlide();
-      } else {
-        mediaEl.hidden = true;
-      }
-
-      if (item.prs?.length) {
-        prsEl.hidden = false;
-        prsEl.innerHTML = item.prs
-          .map(
-            (p: { num: string; title: string; href: string }) =>
-              `<li><a href="${p.href}" target="_blank" rel="noopener"><span class="pr-num">${p.num}</span><span class="pr-title">${p.title}</span><span class="pr-ext" aria-hidden="true">↗</span></a></li>`,
-          )
-          .join('');
-      } else {
-        prsEl.hidden = true;
-      }
-
-      if (item.highlights?.length) {
-        hlEl.hidden = false;
-        hlEl.innerHTML = item.highlights.map((h: string) => `<li>${h}</li>`).join('');
-      } else {
-        hlEl.hidden = true;
-      }
-
-      linksEl.hidden = !item.links?.length;
-      linksEl.innerHTML = (item.links || [])
-        .map((l: { href: string; label: string }) => {
-          const ext = l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
-          return `<a class="dlg-link" href="${l.href}"${ext}>${l.label}</a>`;
-        })
-        .join('');
-
+      $('v-title').textContent = item.title;
+      $('v-sub').textContent = item.subtitle.replaceAll(' · ', ', ');
+      $('v-desc').textContent = item.description;
+      $('v-list').replaceChildren(...(item.highlights || []).map((h) => el('li', {}, h)));
+      $('v-prs').replaceChildren(...(item.prs || []).map((p) => el('li', {}, link(p.href, el('span', {}, p.num), p.title))));
+      $('v-links').replaceChildren(...item.links.map((l) => link(l.href, l.label.replace(/ [↗→]/g, ''))));
+      const many = item.slides.length > 1;
+      dlg.classList.toggle('no-media', !item.slides.length);
+      dlg.classList.toggle('one', !many);
+      dlg.classList.toggle('is-phone', !!item.phone);
+      thumbs.replaceChildren(...(many ? item.slides.map((s, n) => {
+        const b = el('button', { type: 'button', 'aria-label': s.caption || `Screen ${n + 1}` }, el('img', { src: s.src, alt: '' }));
+        b.addEventListener('click', () => show(n));
+        return b;
+      }) : []));
+      img.removeAttribute('src');
+      show(0);
+      // Hold the page still, and keep its width when the scrollbar goes.
+      const root = document.documentElement, bar = innerWidth - root.clientWidth;
+      root.style.overflow = 'hidden';
+      document.body.style.paddingRight = bar ? `${bar / (Number(getComputedStyle(root).zoom) || 1)}px` : '';
       dlg.showModal();
+      dlg.scrollTop = 0;
     }
 
-    document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const idx = Number(el.dataset.slideIndex || '0');
-        openItem(el.dataset.openModal!, idx);
-      });
-    });
-
-    document.getElementById('dlg-close')!.addEventListener('click', () => dlg.close());
-    document.getElementById('dlg-prev')!.addEventListener('click', () => {
-      if (!current?.slides?.length) return;
-      slideIdx = (slideIdx - 1 + current.slides.length) % current.slides.length;
-      renderSlide();
-    });
-    document.getElementById('dlg-next')!.addEventListener('click', () => {
-      if (!current?.slides?.length) return;
-      slideIdx = (slideIdx + 1) % current.slides.length;
-      renderSlide();
-    });
-    dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) dlg.close();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (!dlg.open || !current?.slides || current.slides.length < 2) return;
-      if (e.key === 'ArrowRight') { slideIdx = (slideIdx + 1) % current.slides.length; renderSlide(); }
-      else if (e.key === 'ArrowLeft') { slideIdx = (slideIdx - 1 + current.slides.length) % current.slides.length; renderSlide(); }
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; document.body.style.paddingRight = ''; });
+    document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((b) => b.addEventListener('click', () => open(b.dataset.openModal!)));
+    dlg.querySelector('[data-v-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelectorAll<HTMLElement>('[data-v-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.vStep))));
+    // A click on the empty space around the content closes it.
+    dlg.addEventListener('click', (e) => { if (!(e.target as Element).closest('.v-media, .v-text, .v-close')) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      else if (e.key === 'ArrowLeft') show(at - 1);
     });
   </script>
 </Base>
@@ -470,19 +441,22 @@ const ld = {
   body.home {
     --page: #e9eef1; --paper: #f7f9fa; --ink: #1d2a33; --text: #2c3b45; --soft: #41525e; --nav: #1d2a33; --muted: #546874; --cap: #546874; --faint: #8b9ba5;
     --line: #d2dce2; --line-2: #b9c7cf; --accent: #93484c; --link-line: rgba(147, 72, 76, .5); --bar-bg: rgba(233, 238, 241, .88);
-    --btn-bg: #1d2a33; --btn-hover: #93484c; --night: 1;
+    --btn-bg: #1d2a33; --btn-hover: #93484c; --night: 1; --chip-bg: #d6e0e5;
+    --ink-a: #5f8ba3; --ink-b: #e59a8d; --overprint: multiply; --rock: #5b6f7f; --rock-lit: #c58f86; --pass: #4d7a63;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) body.home {
       --page: #0f171d; --paper: #17222a; --ink: #eef3f6; --text: #cdd7de; --soft: #b4c1ca; --nav: #dbe4ea; --muted: #93a5b1; --cap: #93a5b1; --faint: #64757f;
       --line: #22313b; --line-2: #35474f; --accent: #eab0a8; --link-line: rgba(234, 176, 168, .5); --bar-bg: rgba(15, 23, 29, .86);
-      --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58;
+      --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --chip-bg: #22313b;
+      --ink-a: #4f83a3; --ink-b: #c9705f; --overprint: screen; --rock: #3f5261; --rock-lit: #b98078; --pass: #7fb99a;
     }
   }
   :root[data-theme="dark"] body.home {
     --page: #0f171d; --paper: #17222a; --ink: #eef3f6; --text: #cdd7de; --soft: #b4c1ca; --nav: #dbe4ea; --muted: #93a5b1; --cap: #93a5b1; --faint: #64757f;
     --line: #22313b; --line-2: #35474f; --accent: #eab0a8; --link-line: rgba(234, 176, 168, .5); --bar-bg: rgba(15, 23, 29, .86);
-    --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58;
+    --btn-bg: #eef3f6; --btn-fg: #0f171d; --btn-hover: #eab0a8; --night: .58; --chip-bg: #22313b;
+      --ink-a: #4f83a3; --ink-b: #c9705f; --overprint: screen; --rock: #3f5261; --rock-lit: #b98078; --pass: #7fb99a;
   }
 
   /* The top bar lies over the sky, then gains its background once the page moves. */
@@ -531,11 +505,32 @@ const ld = {
   .name span { --f: calc(var(--s) * .262); color: #fdfbf8; }
   .last { left: 50%; top: calc(var(--s) * .314 - var(--f) * .85); font-size: var(--f); translate: -50% 0; }
   .first { left: calc(50% - var(--f) * 1.47); top: calc(var(--s) * .314 - var(--f) * .98); font-size: calc(var(--f) * .19); letter-spacing: -.035em; }
-  .summit-role { position: absolute; right: calc(50% - 100cqw * .262 * 1.46); top: max(70px, 100cqw * .0996 - 39px); font: 600 15px/1.45 var(--sans); color: var(--ink); text-align: right; }
+  .summit-role { position: absolute; right: calc(50% - 100cqw * .262 * 1.46); top: max(70px, 100cqw * .0996 - 19px); font: 600 15px/1.45 var(--sans); color: var(--ink); text-align: right; }
   .stats { position: absolute; left: 50%; translate: -50% 0; top: calc(100cqw * .49); width: min(var(--w-xl), 100cqw - 2 * var(--gutter)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; color: #fff; }
   .stats::before { content: ""; position: absolute; z-index: -1; inset: -60% -12%; background: radial-gradient(closest-side, rgba(16, 27, 35, .62), transparent); }
   .stats dt { font: 400 clamp(38px, 4.4cqw, 68px)/1 var(--serif); letter-spacing: -.035em; }
   .stats dd { margin-top: 8px; max-width: 24ch; font: 500 15px/1.4 var(--sans); text-wrap: balance; }
+
+  /* Shop (fog photo 2400 x 1600; the barn stands from 637 to 800, the field starts at 775) */
+  .shop { margin-top: clamp(48px, 6vw, 96px); }
+  .shop .stage { aspect-ratio: 2400 / 1130; overflow: clip; -webkit-mask: linear-gradient(transparent, #000 24%, #000 78%, transparent); mask: linear-gradient(transparent, #000 24%, #000 78%, transparent); }
+  .shop :global(.land) { position: absolute; left: 0; top: calc(var(--s) * -150 / 2400); }
+  .shop :global(.front) { position: absolute; left: 0; top: 0; filter: brightness(var(--night)); }
+  .shop .word { left: 50%; translate: -50% 0; font-size: calc(var(--s) * .118); top: calc(var(--s) * 612 / 2400 - .85em); color: #fdfbf8; }
+  .shop-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 32px; font-size: 17px; }
+  .shop-cols { margin-top: clamp(40px, 4.4vw, 64px); row-gap: clamp(64px, 7vw, 104px); }
+
+  /* Ridge (land starts at 470 in the photo; the summit is at 487, the foothills go dark at 1030) */
+  .ridge { margin-top: clamp(72px, 9vw, 140px); }
+  .ridge .stage { padding-top: calc(var(--s) * .098); }
+  .ridge .word { left: 50%; translate: -50% 0; font-size: calc(var(--s) * .158); top: calc(var(--s) * .15 - .85em); color: var(--ink); }
+  .ridge :global(.land) { position: relative; filter: brightness(calc(.55 + .7 * var(--night))); -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }
+  .ridge::before { content: ""; position: absolute; inset: calc(100cqw * .3) 0 0; background: linear-gradient(transparent, #0b0d0d calc(100cqw * .1), #0b0d0d calc(100% - 220px), transparent); }
+  .ridge-body {
+    --ink: #f3f0ea; --text: #d0d3d2; --muted: #a2aaac; --line-2: #3a4245; --accent: #eab0a8; --page: #0b0d0d;
+    position: relative; margin-top: calc(100cqw * -.2); padding-bottom: 250px;
+  }
+  .ridge-body .cols { margin-top: 34px; }
 
   /* Valley (land starts at 290 in the photo; the ridge runs 345 to 510) */
   .valley { margin-top: clamp(40px, 6vw, 90px); }
@@ -579,7 +574,6 @@ const ld = {
   /* ===== Reading ===== */
   .intro { display: grid; gap: 32px 64px; align-items: end; padding-top: 12px; }
   .lede { font: 400 clamp(24px, 2.5vw, 34px)/1.36 var(--serif); letter-spacing: -.018em; color: var(--ink); text-wrap: pretty; }
-  .role-phone { display: none; }
   .card-id { display: flex; align-items: center; gap: 18px; font: 500 15px/1.75 var(--sans); }
   .card-id ul { list-style: none; }
   .id-photo { width: 84px; height: 84px; flex: none; border-radius: 20px; object-fit: cover; object-position: center 22%; }
@@ -635,9 +629,13 @@ const ld = {
     .last { top: calc(var(--s) * .287 - var(--f) * .85); }
     .first { top: calc(var(--s) * .287 - var(--f) * 1.06); font-size: calc(var(--f) * .3); }
     .summit-role { display: none; }
-    .role-phone { display: block; margin-bottom: 14px; }
     .stats { position: relative; top: auto; margin: -9cqw 0 40px; grid-template-columns: repeat(2, 1fr); gap: 26px 20px; color: var(--ink); }
     .stats::before { content: none; }
+    .shop .stage { --s: 190cqw; } .shop .word { font-size: 12.2cqw; top: calc(var(--s) * 520 / 2400 - .85em); }
+    .shop-sub { font-size: 15px; }
+    .ridge .stage { --s: 190cqw; padding-top: 13cqw; } .ridge .word { font-size: 15.5cqw; top: calc(13cqw + var(--s) * .034 - .85em); }
+    .ridge::before { inset: 62cqw 0 0; background: linear-gradient(transparent, #0b0d0d 24cqw, #0b0d0d calc(100% - 160px), transparent); }
+    .ridge-body { margin-top: -38cqw; padding-bottom: 190px; }
     .valley .stage { --s: 230cqw; padding-top: 12cqw; }
     .valley .word { font-size: 19.5cqw; top: calc(12cqw + var(--s) * .035 - .85em); }
     .valley .window { width: 88cqw; left: calc(50% - 44cqw); top: calc(12cqw + var(--s) * .1); border-radius: 8px; }
@@ -650,96 +648,51 @@ const ld = {
     .lake .mirror { top: calc(var(--s) * .455 - .15em); }
   }
 
-  /* ===== Native Detail Modal (editorial sheet) ===== */
-  .detail-dialog {
-    margin: auto; border: 0; padding: 0; background: transparent;
-    width: min(860px, calc(100vw - 28px)); max-height: calc(100vh - 40px);
-    overflow: visible;
+  /* ===== Viewer =====
+     Sized with percentages and container units, never vh: the page is zoomed on big monitors and vh ignores that. */
+  .viewer {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0;
+    background: var(--page); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; container-type: size;
   }
-  .detail-dialog::backdrop {
-    background: rgba(11, 13, 18, .44);
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  .viewer::backdrop { background: var(--page); }
+  .v-in { min-height: 100cqh; display: grid; align-content: safe center; gap: 28px 56px; width: 100%; max-width: 2100px; margin: 0 auto; padding: 76px var(--gutter) 40px; }
+  .v-close { position: fixed; z-index: 2; top: 16px; right: 20px; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ink); color: var(--page); cursor: pointer; transition: transform .2s ease; }
+  .v-close:hover { transform: scale(1.08); }
+  .v-close svg, .v-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .v-media, .v-text { min-width: 0; }
+  .v-stage { position: relative; display: flex; justify-content: center; }
+  .v-stage img { width: auto; max-width: 100%; max-height: calc(100cqh - 250px); min-height: 200px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2), 0 34px 70px -34px rgba(10, 18, 24, .6); }
+  .v-bar { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 40px; margin-top: 18px; }
+  .v-arrow { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--chip-bg); color: var(--ink); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .v-arrow:hover { background: var(--ink); color: var(--page); }
+  .v-cap { flex: 0 1 460px; text-align: center; font: 500 15px/1.4 var(--sans); color: var(--muted); }
+  .v-list:empty, .v-prs:empty, .viewer.one .v-arrow, .viewer.one .v-thumbs, .viewer.no-media .v-media { display: none; }
+  .v-thumbs { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .v-thumbs :global(button) { width: 92px; aspect-ratio: 16 / 10; flex: 0 1 auto; min-width: 0; padding: 0; border: 0; border-radius: 7px; overflow: hidden; cursor: pointer; background: var(--paper); opacity: .5; transition: opacity .2s ease; }
+  .v-thumbs :global(button:hover) { opacity: .85; }
+  .v-thumbs :global(button[aria-current="true"]) { opacity: 1; box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--accent); }
+  .v-thumbs :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .viewer.is-phone .v-thumbs :global(button) { width: 52px; aspect-ratio: 9 / 14; }
+  .v-text h2 { font-weight: 400; font-size: clamp(34px, 3.4cqw, 56px); line-height: 1.02; letter-spacing: -.04em; margin-bottom: 10px; padding-right: 40px; }
+  .v-desc { margin-top: 18px; font: 400 18px/1.6 var(--serif); color: var(--text); text-wrap: pretty; }
+  .v-list { list-style: none; margin-top: 16px; display: grid; gap: 10px; font: 400 17px/1.5 var(--serif); color: var(--text); }
+  .v-list :global(li) { padding-left: 18px; position: relative; }
+  .v-list :global(li)::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .v-prs { list-style: none; margin-top: 22px; display: grid; gap: 12px; font: 500 16px/1.4 var(--sans); }
+  .v-prs :global(span) { display: inline-block; width: 62px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .v-text .acts { margin-top: 24px; font-size: 16px; }
+  .viewer :global(.inline-link) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--link-line); }
+  .viewer :global(.inline-link:hover) { color: var(--accent); text-decoration-color: currentColor; }
+  @media (min-width: 1000px) {
+    .v-in { grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr); align-items: center; padding-inline: 56px 72px; }
+    .viewer.is-phone .v-in { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); max-width: 1200px; }
+    .viewer.no-media .v-in { grid-template-columns: minmax(0, 680px); justify-content: center; }
+    .v-stage img { max-height: calc(100cqh - 250px); }
+    .viewer.is-phone .v-stage img { max-height: calc(100cqh - 290px); }
   }
-  .dlg-shell {
-    background: var(--paper); color: var(--ink);
-    border-radius: 12px;
-    box-shadow: 0 0 0 1px var(--line-2), 0 24px 70px -28px rgba(0, 0, 0, .42);
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
-    padding: clamp(22px, 3vw, 34px);
+  @media (max-width: 999px) { .v-stage img { max-height: 62cqh; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .viewer[open] { animation: v-in .28s var(--ease); }
+    @keyframes v-in { from { opacity: 0; transform: translateY(14px); } }
   }
-  .dlg-head {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-    padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
-  }
-  .dlg-head h2 { font: 600 clamp(22px, 2.5vw, 27px)/1.18 var(--sans); letter-spacing: -.025em; color: var(--ink); }
-  .dlg-head p { margin-top: 4px; font: 400 13.5px/1.4 var(--sans); color: var(--muted); }
-  .dlg-close {
-    width: 32px; height: 32px; flex: none; border: 0; background: none; cursor: pointer;
-    color: var(--muted); font: 400 26px/1 var(--sans);
-    display: grid; place-items: center; margin: -4px -6px 0 0;
-    transition: color .15s ease;
-  }
-  .dlg-close:hover { color: var(--ink); }
-
-  .dlg-stage {
-    border-radius: 8px; overflow: hidden; background: var(--code-bg);
-    box-shadow: 0 0 0 1px var(--line);
-    display: flex; justify-content: center; align-items: center;
-  }
-  .dlg-stage img { width: 100%; max-height: 56vh; object-fit: contain; display: block; }
-  .dlg-stage.is-phone { background: #141518; padding: 20px; }
-  .dlg-stage.is-phone img { width: auto; max-height: 52vh; border-radius: 10px; }
-
-  .dlg-controls {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
-    font: 400 13px/1 var(--mono); color: var(--muted);
-  }
-  .dlg-controls button {
-    border: 0; background: none; padding: 4px 0; cursor: pointer;
-    color: var(--ink); font: 500 13.5px/1 var(--sans);
-    transition: color .15s ease;
-  }
-  .dlg-controls button:hover { color: var(--accent); }
-  .dlg-cap { margin-top: 10px; font: 400 13.5px/1.45 var(--sans); color: var(--muted); }
-
-  .dlg-body { margin-top: 18px; }
-  .dlg-media[hidden] + .dlg-body { margin-top: 0; }
-  .dlg-body > p { font: 400 17.5px/1.68 var(--serif); color: var(--text); max-width: 66ch; }
-  .dlg-highlights { list-style: none; display: grid; gap: 8px; margin-top: 16px; max-width: 66ch; }
-  .dlg-highlights :global(li) {
-    position: relative; padding-left: 16px;
-    font: 400 16.5px/1.58 var(--serif); color: var(--text);
-  }
-  .dlg-highlights :global(li::before) { content: "–"; position: absolute; left: 0; color: var(--faint); font-family: var(--sans); }
-
-  .dlg-prs {
-    list-style: none; display: grid; margin-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-  .dlg-prs :global(li) { border-bottom: 1px solid var(--line); }
-  .dlg-prs :global(a) {
-    display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
-    padding: 11px 0; text-decoration: none; color: var(--ink);
-    transition: color .15s ease;
-  }
-  .dlg-prs :global(.pr-num) { font: 400 13px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .dlg-prs :global(.pr-title) { font: 400 15px/1.4 var(--sans); color: inherit; }
-  .dlg-prs :global(.pr-ext) { font: 400 13px/1 var(--sans); color: var(--faint); transition: color .15s ease; }
-  .dlg-prs :global(a:hover) { color: var(--accent); }
-  .dlg-prs :global(a:hover .pr-ext) { color: var(--accent); }
-
-  .dlg-links {
-    display: flex; flex-wrap: wrap; gap: 10px 22px;
-    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
-  }
-  .dlg-links :global(.dlg-link) {
-    font: 500 14.5px/1.4 var(--sans); color: var(--ink);
-    text-decoration: underline; text-decoration-thickness: 1px;
-    text-underline-offset: .22em; text-decoration-color: var(--link-line);
-    transition: color .15s ease, text-decoration-color .15s ease;
-  }
-  .dlg-links :global(.dlg-link:hover) { color: var(--accent); text-decoration-color: currentColor; }
-  .detail-dialog [hidden] { display: none !important; }
 </style>

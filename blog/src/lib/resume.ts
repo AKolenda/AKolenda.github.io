@@ -3,7 +3,6 @@
 
 export const person = {
   name: 'Andrija Kolenda',
-  title: 'AI Systems Engineer',
   meta: ['Calgary, AB', "MRU '26 graduate"],
   lede: 'I build agent platforms, MCP servers and document AI that run a CNC machine shop and three client businesses. Every model feature is measured on real data before it ships.',
   stats: [
@@ -22,7 +21,7 @@ export const person = {
   ],
 };
 
-export type Group = { title: string; items: string[] };
+export type Group = { title: string; figure: 'gate' | 'bills' | 'commits' | 'network'; items: string[] };
 
 export const novapro = {
   org: 'NovaPro Machining',
@@ -31,6 +30,7 @@ export const novapro = {
   groups: [
     {
       title: 'AI platform',
+      figure: 'gate',
       items: [
         'Opened the ERP to AI agents as an OAuth 2.1 MCP server with 700+ tools, used from ChatGPT, Claude Code, Codex and an in-app chat. Agents propose; mail, money, deletes and CNC program sends always wait for a person’s click.',
         'Raised tool-selection accuracy from 70.8% to 92.5% on 774 held-out requests with BM25, local EmbeddingGemma and an LLM re-rank.',
@@ -40,6 +40,7 @@ export const novapro = {
     },
     {
       title: 'Document AI',
+      figure: 'bills',
       items: [
         'Built a supplier-bill reader where two models read each bill independently and a stronger third settles disagreements. It was right on every total, tax and invoice number across a 3,754-bill backtest.',
         'Built a vision pipeline that reads scanned job packets and files them into job folders. Wrong names filed without review fell from 21 to 2 over 1,309 replayed runs.',
@@ -49,6 +50,7 @@ export const novapro = {
     },
     {
       title: 'Software',
+      figure: 'commits',
       items: [
         'Built the shop’s ERP from scratch as its only developer: 374 tables, 813 API routes, 343 end-to-end specs and 1,262 merged pull requests since March 2025.',
         'Replaced QuickBooks Desktop in 10 weeks, with Alberta payroll checked to the cent against the CRA’s examples.',
@@ -57,6 +59,7 @@ export const novapro = {
     },
     {
       title: 'Network and infrastructure',
+      figure: 'network',
       items: [
         'Rebuilt the network on UniFi with VLANs, guest isolation and firewall policy, plus WireGuard and OpenVPN remote access and hardened RDP.',
         'Runs ZFS storage on TrueNAS with snapshots and automated backups, and Cloudflare Tunnels.',
@@ -69,10 +72,11 @@ export const novapro = {
 export const clients = {
   title: 'Client systems',
   when: 'Mar 2026 – Present',
-  role: 'Independent AI Systems Engineer, remote',
+  role: 'Independent, remote',
   items: [
     {
       org: 'Vivian Capital Group',
+      chart: 'versus' as const,
       role: 'Lead engineer, underwriting CRM',
       figure: '98.6%',
       note: 'on 5,180 held-out bank statements. The paid vendor got 83.9%.',
@@ -83,6 +87,7 @@ export const clients = {
     },
     {
       org: 'Ascend Executive Group',
+      chart: 'prs' as const,
       role: 'Lead engineer, sales CRM',
       figure: '357 of 373',
       note: 'merged pull requests on the CRM rebuild.',
@@ -93,6 +98,7 @@ export const clients = {
     },
     {
       org: 'FundingTracker',
+      chart: 'cost' as const,
       role: 'Main contributor, business-loan SaaS',
       figure: '$1.57 → $0.38',
       note: 'to read 1,000 contracts.',
@@ -171,7 +177,7 @@ export const openSource = {
       ],
       image: '/blog/posts/open-source/openxplorer-light.png',
       gallery: [
-        { src: '/blog/posts/open-source/openxplorer-light.png', caption: 'Light theme — Details view with command bar and folder tree' },
+        { src: '/blog/posts/open-source/openxplorer-light.png', caption: 'Light theme: Details view with command bar and folder tree' },
         { src: '/blog/posts/open-source/openxplorer-dark.png', caption: 'Dark theme' },
         { src: '/blog/posts/open-source/openxplorer-split-view-detail.png', caption: 'Split panes side by side' },
         { src: '/blog/posts/open-source/openxplorer-previous-versions-dialog.png', caption: 'Previous Versions read directly from NAS snapshots' },

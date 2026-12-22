@@ -1,0 +1,222 @@
+---
+// The drawings in the experience sections. Every mark is a real quantity: one dot per bill, one square per pull
+// request, one tick per cent, one facet per day of commits. Text is HTML so it stays readable when a drawing shrinks.
+interface Props { kind: 'gate' | 'bills' | 'commits' | 'network' | 'versus' | 'prs' | 'cost' | 'timeline' }
+const { kind } = Astro.props;
+
+// gate: the four kinds of change that always wait for a person
+const waits = ['Send an email', 'Pay a bill', 'Delete a job', 'Send a CNC program'];
+
+// bills: 3,754 dots, 104 to a row
+const COLS = 104, BILLS = 3754;
+const rows = Math.ceil(BILLS / COLS);
+const dots = Array.from({ length: rows }, (_, r) => `M2.5 ${r * 5 + 2.5}` + 'h0m5 0'.repeat(Math.min(COLS, BILLS - r * COLS))).join('');
+
+// commits: NovaPro ERP default branch, commits per day from September 14 to December 20, 2026 (GitHub API, 2026-12-22)
+const days = [8, 24, 51, 13, 9, 3, 1, 37, 46, 26, 8, 11, 5, 0, 2, 0, 20, 4, 16, 45, 3, 1, 6, 4, 10, 22, 29, 0, 3, 3, 108, 95, 98, 222, 0, 9, 131, 67, 49, 184, 104, 2, 27, 108, 83, 49, 146, 18, 0, 20, 52, 58, 45, 261, 113, 55, 36, 501, 248, 215, 32, 142, 92, 136, 284, 43, 205, 121, 50, 18, 59, 176, 59, 22, 28, 0, 7, 12, 59, 117, 81, 55, 42, 31, 29, 54, 139, 75, 45, 276, 22, 37, 129, 95, 34, 89, 63, 394];
+const top = Math.max(...days);
+const X = (i: number) => (i / (days.length - 1)) * 1000;
+const Y = (v: number) => 196 - (v / top) * 186;
+const facets = days.slice(1).map((v, i) => ({
+  lit: v >= days[i],
+  d: `M${X(i).toFixed(1)} ${Y(days[i]).toFixed(1)}L${X(i + 1).toFixed(1)} ${Y(v).toFixed(1)}V200H${X(i).toFixed(1)}Z`,
+}));
+
+// network: six cords from the patch panel into the box that runs the 12 internal apps
+const jacks = ['VLANs', 'Firewall', 'WireGuard', 'OpenVPN', 'ZFS', 'Tunnels'];
+const cordColor = ['#e08d86', '#7fb0c8', '#e3bd84', '#93a9d6', '#9dbb9a', '#c99bb8'];
+const cords = jacks.map((_, i) => { const a = 50 + i * 100, b = 215 + i * 34, sag = 106 + ((i * 37) % 26); return `M${a} 12C${a} ${sag} ${b} ${sag - 34} ${b} 142`; });
+
+// versus: Vivian's readers against the paid vendor, on an axis from 80% to 100%
+const versus = [
+  { name: 'Bank statements', vendor: 83.9, ours: 98.6 },
+  { name: 'Transaction categories', vendor: 89.8, ours: 96.2 },
+  { name: 'Applications', vendor: 94.0, ours: 98.9 },
+];
+const at = (v: number) => (v - 80) * 5;
+
+// prs: 373 squares, 357 filled
+const sq = (from: number, to: number) => Array.from({ length: to - from }, (_, k) => { const n = from + k; return `M${Math.floor(n / 11) * 10} ${(n % 11) * 10}h7v7h-7z`; }).join('');
+
+// timeline: months since September 2021
+const span = 64;
+const line = [
+  { name: 'Mount Royal University', from: 0, to: 56, tone: 'c' },
+  { name: 'Alberta Health Services', from: 16, to: 22, tone: 'b', after: true },
+  { name: 'NovaPro Machining', from: 33, to: span, tone: 'a', now: true },
+  { name: 'Hatch', from: 36, to: 40, tone: 'b' },
+  { name: 'Client systems', from: 54, to: span, tone: 'a', now: true },
+];
+const years = [2022, 2023, 2024, 2025, 2026].map((y) => ({ y, at: ((y - 2021) * 12 - 8) / span * 100 }));
+---
+{kind === 'gate' && (
+  <div class="fig gate" data-gate>
+    <div class="gate-head"><span>Agent proposes</span><span>Done</span></div>
+    {waits.map((w) => (
+      <div class="lane"><span class="chip">{w}</span><button type="button" aria-pressed="false" aria-label={`Approve: ${w}`}>Approve</button></div>
+    ))}
+  </div>
+)}
+
+{kind === 'bills' && (
+  <div class="fig bills">
+    <svg viewBox={`0 0 ${COLS * 5} ${rows * 5}`} role="img" aria-label="3,754 dots, one for each supplier bill, printed twice in two colours that line up">
+      <path class="read-a" d={dots} /><path class="read-b" d={dots} />
+    </svg>
+    <p>3,754 bills, one dot each. Two models read every one.</p>
+  </div>
+)}
+
+{kind === 'commits' && (
+  <div class="fig commits">
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label={`Commits to the ERP each day from September 14 to December 20, 2026, peaking at ${top} on November 10`}>
+      {facets.map((f) => <path class={f.lit ? 'lit' : 'shade'} d={f.d} />)}
+    </svg>
+    <span class="peak-label" style={`right:${100 - X(days.indexOf(top)) / 10 + 2.5}%`}>{top} commits<br />in one day</span>
+    <p><span>Sep 14</span><span>Commits per day, 2026</span><span>Dec 20</span></p>
+  </div>
+)}
+
+{kind === 'network' && (
+  <div class="fig network">
+    <div class="jacks">{jacks.map((j) => <span>{j}</span>)}</div>
+    <svg viewBox="0 0 600 176" aria-hidden="true">
+      {jacks.map((_, i) => <rect class="jack" x={39 + i * 100} y="0" width="22" height="17" rx="3" />)}
+      <rect class="box" x="60" y="128" width="480" height="46" rx="7" />
+      {jacks.map((_, i) => <rect class="jack" x={204 + i * 34} y="134" width="22" height="15" rx="3" />)}
+      {Array.from({ length: 12 }, (_, i) => <circle class="led" cx={205 + i * 17.3} cy="162" r="3" style={`animation-delay:${((i * 7) % 12) * -.4}s`} />)}
+      {cords.map((d, i) => <><path class="cord-shadow" d={d} /><path class="cord" d={d} stroke={cordColor[i]} /><rect x={45 + i * 100} y="5" width="10" height="11" rx="2" fill={cordColor[i]} /><rect x={210 + i * 34} y="136" width="10" height="10" rx="2" fill={cordColor[i]} /></>)}
+    </svg>
+    <p>12 internal apps behind it, one light each.</p>
+  </div>
+)}
+
+{kind === 'versus' && (
+  <div class="cfig versus">
+    {versus.map((v) => (
+      <div class="vs">
+        <span class="vs-name">{v.name}</span>
+        <span class="vs-line">
+          <i class="span" style={`left:${at(v.vendor)}%;right:${100 - at(v.ours)}%`} />
+          <i class="them" style={`left:${at(v.vendor)}%`} /><i class="us" style={`left:${at(v.ours)}%`} />
+          <b class="t" style={`left:${at(v.vendor)}%`}>{v.vendor.toFixed(1)}</b><b class="u" style={`left:${at(v.ours)}%`}>{v.ours.toFixed(1)}</b>
+        </span>
+      </div>
+    ))}
+  </div>
+)}
+
+{kind === 'prs' && (
+  <div class="cfig prs-fig">
+    <svg viewBox="0 0 337 107" role="img" aria-label="373 squares, one for each merged pull request; 357 are filled in"><path class="mine" d={sq(0, 357)} /><path class="rest" d={sq(357, 373)} /></svg>
+  </div>
+)}
+
+{kind === 'cost' && (
+  <div class="cfig cost">
+    <span>Before</span><i style="width:100%" />
+    <span>After</span><i class="now" style={`width:${(38 / 157) * 100}%`} />
+    <small>One tick is one cent.</small>
+  </div>
+)}
+
+{kind === 'timeline' && (
+  <div class="timeline">
+    <div class="tl-years">{years.map((y) => <span style={`left:${y.at}%`}>{y.y}</span>)}</div>
+    {line.map((l) => (
+      <div class="tl-row">
+        <span class:list={['tl-name', { end: l.from > 28 || l.after }]} style={l.after ? `left:${(l.to / span) * 100}%` : l.from > 28 ? `right:${100 - (l.from / span) * 100}%` : `left:${(l.from / span) * 100}%`}>{l.name}</span>
+        <i class:list={[l.tone, { now: l.now }]} style={`left:${(l.from / span) * 100}%;width:${((l.to - l.from) / span) * 100}%`} />
+      </div>
+    ))}
+  </div>
+)}
+
+<script>
+  // The approval gate: click to let a change through, click again to call it back.
+  document.querySelectorAll<HTMLElement>('[data-gate] .lane').forEach((lane) => {
+    const b = lane.querySelector('button')!;
+    b.addEventListener('click', () => {
+      const on = lane.classList.toggle('ok');
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Approved' : 'Approve';
+    });
+  });
+</script>
+
+<style>
+  .fig { height: 236px; margin-bottom: 26px; display: flex; flex-direction: column; }
+  .fig p, .gate-head { font: 500 14px/1.4 var(--sans); color: var(--muted); }
+  .fig p { margin-top: auto; padding-top: 10px; }
+
+  .gate { position: relative; justify-content: space-between; --gate: 58%; }
+  .gate::before { content: ""; position: absolute; left: var(--gate); top: 30px; bottom: 0; border-left: 2px solid var(--accent); opacity: .55; }
+  .gate-head { display: flex; justify-content: space-between; }
+  .lane { position: relative; height: 42px; display: flex; align-items: center; }
+  .lane::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1.5px dashed var(--line-2); }
+  .chip { position: absolute; right: calc(100% - var(--gate) + 58px); padding: 8px 15px; border-radius: 99px; background: var(--ink); color: var(--page); font: 500 14.5px/1.3 var(--sans); white-space: nowrap; transition: right .7s var(--ease), background-color .4s ease; }
+  .lane button { position: absolute; left: var(--gate); translate: -50% 0; min-width: 88px; padding: 8px 12px; border: 0; border-radius: 99px; background: var(--accent); color: var(--page); font: 600 14px/1.3 var(--sans); cursor: pointer; transition: background-color .3s ease, color .3s ease, transform .2s ease; }
+  .lane button:hover { transform: scale(1.06); }
+  .lane.ok .chip { right: 0; background: var(--pass); }
+  .lane.ok button { background: var(--page); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+
+  .bills svg { width: 100%; height: auto; max-height: 200px; isolation: isolate; overflow: visible; }
+  .bills path { fill: none; stroke-width: 3; stroke-linecap: round; mix-blend-mode: var(--overprint); }
+  .read-a { stroke: var(--ink-a); } .read-b { stroke: var(--ink-b); transform: translate(1px, .6px); }
+
+  .commits { position: relative; }
+  .commits svg { width: 100%; height: 200px; flex: none; -webkit-mask: linear-gradient(#000 70%, #0009); mask: linear-gradient(#000 70%, #0009); }
+  .commits path { stroke-width: .6; vector-effect: non-scaling-stroke; }
+  .lit { fill: var(--rock-lit); stroke: var(--rock-lit); } .shade { fill: var(--rock); stroke: var(--rock); }
+  .commits p { display: flex; justify-content: space-between; }
+  .peak-label { position: absolute; top: 6px; text-align: right; font: 600 14px/1.35 var(--sans); color: var(--ink); }
+
+  .jacks { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font: 600 13.5px/1.3 var(--sans); color: var(--ink); margin-bottom: 7px; }
+  .network svg { width: 100%; height: auto; max-height: 178px; overflow: visible; }
+  .jack { fill: #10181e; } .box { fill: var(--paper); stroke: var(--line-2); }
+  .cord { fill: none; stroke-width: 5; stroke-linecap: round; } .cord-shadow { fill: none; stroke: #0b1318; stroke-opacity: .22; stroke-width: 6; transform: translate(1.5px, 3px); }
+  .led { fill: var(--pass); }
+
+  /* on the dark ridge */
+  .cfig { height: 132px; margin: 0 0 30px; }
+  .versus { display: grid; align-content: space-between; }
+  .vs-name { display: block; font: 500 14px/1.3 var(--sans); color: var(--muted); }
+  .vs-line { position: relative; display: block; height: 20px; margin: 0 38px 0 0; border-bottom: 0; }
+  .vs-line::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; border-top: 1px solid var(--line-2); }
+  .vs-line i { position: absolute; top: 10px; }
+  .vs-line .span { height: 3px; margin-top: -1px; background: var(--accent); }
+  .them, .us { width: 11px; height: 11px; margin: -5px 0 0 -5.5px; border-radius: 50%; }
+  .them { background: #0b0d0d; box-shadow: inset 0 0 0 2px var(--muted); } .us { background: var(--accent); }
+  .vs-line b { position: absolute; top: 1px; font: 600 13.5px/18px var(--sans); font-variant-numeric: tabular-nums; }
+  .vs-line .t { translate: calc(-100% - 11px) 0; color: var(--muted); background: #0b0d0d; padding: 0 3px; } .vs-line .u { margin-left: 12px; color: var(--ink); }
+  .prs-fig svg { width: 100%; height: 100%; } .mine { fill: var(--accent); } .rest { fill: none; stroke: var(--muted); stroke-width: 1; }
+  .cost { display: grid; align-content: start; gap: 5px; font: 500 14px/1.3 var(--sans); color: var(--muted); }
+  .cost i { height: 27px; background: repeating-linear-gradient(90deg, var(--muted) 0 calc(100% / 157 * .55), transparent calc(100% / 157 * .55) calc(100% / 157)); }
+  .cost i.now { background: repeating-linear-gradient(90deg, var(--accent) 0 calc(100% / 38 * .55), transparent calc(100% / 38 * .55) calc(100% / 38)); }
+  .cost small { font-size: 13px; }
+
+  .timeline { position: relative; padding-top: 34px; margin-bottom: clamp(48px, 5vw, 72px); display: grid; gap: 9px; }
+  .tl-years span { position: absolute; top: 0; bottom: 0; padding-left: 9px; border-left: 1px solid var(--line-2); font: 500 14px/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tl-row { position: relative; height: 26px; }
+  .tl-row i { position: absolute; inset-block: 0; border-radius: 7px; }
+  .tl-row .a { background: var(--accent); } .tl-row .b { background: var(--ink-a); } .tl-row .c { background: var(--rock); }
+  .tl-row .now { border-radius: 7px 0 0 7px; -webkit-mask: linear-gradient(90deg, #000 82%, #0003); mask: linear-gradient(90deg, #000 82%, #0003); }
+  .tl-name { position: absolute; z-index: 1; font: 600 14.5px/26px var(--sans); color: var(--ink); white-space: nowrap; padding: 0 11px; }
+  .tl-name:not(.end) { color: #fff; }
+  .tl-name.end { background: var(--page); padding: 0 9px; }
+
+  @media (max-width: 480px) {
+    .fig { height: auto; } .gate { height: 226px; --gate: 62%; } .chip { font-size: 13.5px; padding: 8px 12px; } .fig p { margin-top: 12px; }
+    .jacks { font-size: 11px; }
+    .tl-name { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .led { animation: blink 4.8s ease-in-out infinite; }
+    @keyframes blink { 0%, 70%, 100% { opacity: 1; } 78% { opacity: .25; } }
+    @supports (animation-timeline: view()) {
+      .read-a, .read-b { animation: agree linear both; --tl: view(); animation-timeline: var(--tl); animation-range: entry 20% cover 48%; }
+      .read-a { --dx: -16px; --dy: -7px; } .read-b { --dx: 16px; --dy: 7px; }
+      @keyframes agree { from { transform: translate(var(--dx), var(--dy)); } }
+    }
+  }
+</style>
