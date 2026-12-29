@@ -38,13 +38,16 @@ const pic = (p: string) => {
 };
 
 // Pre-optimize every image used in the click-to-inspect modal gallery at build time.
-async function optGallery(slides?: { src: string; caption?: string }[]) {
+async function optGallery(slides?: { src: string; caption?: string }[], phone = false) {
   if (!slides?.length) return [];
+  // The first screen is already on stage. Size the other thumbnails for 3x displays.
+  const thumbWidth = (phone ? 52 : 92) * 3;
   return Promise.all(
-    slides.map(async (s) => {
+    slides.map(async (s, i) => {
       const meta = pic(s.src);
       const out = await getImage({ src: meta, width: Math.min(1440, meta.width), format: 'webp', quality: 86 });
-      return { src: out.src, caption: s.caption || '' };
+      const thumb = i ? await getImage({ src: meta, width: Math.min(thumbWidth, meta.width), format: 'webp' }) : undefined;
+      return { src: out.src, thumb: thumb?.src, width: out.attributes.width, height: out.attributes.height, caption: s.caption || '' };
     }),
   );
 }
@@ -56,7 +59,7 @@ type ModalPayload = {
   description: string;
   highlights?: string[];
   prs?: { num: string; title: string; href: string }[];
-  slides: { src: string; caption: string }[];
+  slides: Awaited<ReturnType<typeof optGallery>>;
   phone?: boolean;
   links: { href: string; label: string }[];
 };
@@ -71,20 +74,21 @@ for (const o of openSource.items) {
     description: o.details,
     highlights: o.highlights,
     prs: o.prs,
-    slides: await optGallery(o.gallery),
+    slides: await optGallery(o.gallery, o.phone),
     phone: o.phone,
     links: o.links,
   };
 }
 
 for (const p of [...flagships, ...projects]) {
+  const phone = p.id === 'react-native';
   modalItems[p.id] = {
     id: p.id,
     title: p.title,
     subtitle: p.stat ? `${p.tag} · ${p.stat.value} ${p.stat.label}` : p.tag,
     description: p.description,
-    slides: await optGallery(p.gallery),
-    phone: p.id === 'react-native',
+    slides: await optGallery(p.gallery, phone),
+    phone,
     links: p.link ? [{ href: p.link.href, label: `${p.link.label} ↗` }] : [],
   };
 }
@@ -340,9 +344,7 @@ const ld = {
     <button type="button" class="v-close" data-v-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
     <div class="v-in">
       <div class="v-media" id="v-media">
-        <div class="v-stage">
-          <img id="v-img" alt="" />
-        </div>
+        <div class="v-stage" id="v-stage"></div>
         <div class="v-bar">
           <button type="button" class="v-arrow" data-v-step="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
           <p class="v-cap" id="v-cap" aria-live="polite"></p>
@@ -363,10 +365,10 @@ const ld = {
 
   <script is:inline id="modal-data" type="application/json" set:html={JSON.stringify(modalItems)} />
   <script>
-    type Item = { title: string; subtitle: string; description: string; highlights?: string[]; prs?: { num: string; title: string; href: string }[]; slides: { src: string; caption: string }[]; phone?: boolean; links: { href: string; label: string }[] };
+    type Item = { title: string; subtitle: string; description: string; highlights?: string[]; prs?: { num: string; title: string; href: string }[]; slides: { src: string; thumb?: string; width: number; height: number; caption: string }[]; phone?: boolean; links: { href: string; label: string }[] };
     const data: Record<string, Item> = JSON.parse(document.getElementById('modal-data')?.textContent || '{}');
     const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-    const dlg = $<HTMLDialogElement>('viewer'), img = $<HTMLImageElement>('v-img'), thumbs = $('v-thumbs');
+    const dlg = $<HTMLDialogElement>('viewer'), stage = $('v-stage'), thumbs = $('v-thumbs');
     let item: Item | null = null, at = 0;
 
     const el = (tag: string, props: Record<string, string>, ...kids: (Node | string)[]) => {
@@ -381,8 +383,23 @@ const ld = {
       if (!item?.slides.length) return;
       at = (i + item.slides.length) % item.slides.length;
       const s = item.slides[at];
-      img.src = s.src;
+      // Each selection owns its frame, so a late load or error can't change a newer slide.
+      const frame = el('div', {}, 'Loading…');
+      frame.style.width = s.width + 'px';
+      frame.style.setProperty('--ratio', String(s.width / s.height));
+      stage.replaceChildren(frame);
+      const img = new Image();
+      img.id = 'v-img';
       img.alt = s.caption || item.title;
+      img.onload = () => frame.replaceChildren(img);
+      img.onerror = () => { if (!frame.firstElementChild) frame.textContent = 'Image unavailable'; };
+      img.src = s.src;
+      if (s.thumb && thumbs.children[at].firstElementChild) {
+        const preview = new Image();
+        preview.alt = img.alt;
+        preview.onload = () => { if (!frame.firstElementChild) frame.replaceChildren(preview); };
+        preview.src = s.thumb;
+      }
       $('v-cap').textContent = s.caption;
       [...thumbs.children].forEach((t, n) => t.setAttribute('aria-current', String(n === at)));
     }
@@ -401,11 +418,14 @@ const ld = {
       dlg.classList.toggle('one', !many);
       dlg.classList.toggle('is-phone', !!item.phone);
       thumbs.replaceChildren(...(many ? item.slides.map((s, n) => {
-        const b = el('button', { type: 'button', 'aria-label': s.caption || `Screen ${n + 1}` }, el('img', { src: s.src, alt: '' }));
+        const thumb = new Image();
+        thumb.alt = '';
+        thumb.onerror = () => thumb.replaceWith(String(n + 1));
+        thumb.src = s.thumb || s.src;
+        const b = el('button', { type: 'button', 'aria-label': s.caption || `Screen ${n + 1}` }, thumb);
         b.addEventListener('click', () => show(n));
         return b;
       }) : []));
-      img.removeAttribute('src');
       show(0);
       // Hold the page still, and keep its width when the scrollbar goes.
       const root = document.documentElement, bar = innerWidth - root.clientWidth;
@@ -648,8 +668,13 @@ const ld = {
   .v-close:hover { transform: scale(1.08); }
   .v-close svg, .v-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .v-media, .v-text { min-width: 0; }
-  .v-stage { position: relative; display: flex; justify-content: center; }
-  .v-stage img { width: auto; max-width: 100%; max-height: calc(100cqh - 250px); min-height: 200px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2), 0 34px 70px -34px rgba(10, 18, 24, .6); }
+  .v-stage { --limit: calc(100cqh - 250px); display: flex; justify-content: center; }
+  .v-stage :global(div) {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    max-width: min(100%, calc(max(200px, var(--limit)) * var(--ratio))); aspect-ratio: var(--ratio); min-height: 200px;
+    border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2), 0 34px 70px -34px rgba(10, 18, 24, .6);
+  }
+  .v-stage :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .v-bar { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 40px; margin-top: 18px; }
   .v-arrow { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--chip-bg); color: var(--ink); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
   .v-arrow:hover { background: var(--ink); color: var(--page); }
@@ -675,10 +700,9 @@ const ld = {
     .v-in { grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr); align-items: center; padding-inline: 56px 72px; }
     .viewer.is-phone .v-in { grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr); max-width: 1200px; }
     .viewer.no-media .v-in { grid-template-columns: minmax(0, 680px); justify-content: center; }
-    .v-stage img { max-height: calc(100cqh - 250px); }
-    .viewer.is-phone .v-stage img { max-height: calc(100cqh - 290px); }
+    .viewer.is-phone .v-stage { --limit: calc(100cqh - 290px); }
   }
-  @media (max-width: 999px) { .v-stage img { max-height: 62cqh; } }
+  @media (max-width: 999px) { .v-stage { --limit: 62cqh; } }
   @media (prefers-reduced-motion: no-preference) {
     .viewer[open] { animation: v-in .28s var(--ease); }
     @keyframes v-in { from { opacity: 0; transform: translateY(14px); } }
