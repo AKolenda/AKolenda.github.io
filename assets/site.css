@@ -277,9 +277,12 @@ html.lb-lock { overflow: hidden; }
 .lb-d > * + * { margin-top: 12px; }
 /* image fits the remaining height so the text and the whole screenshot show without scrolling on desktop */
 .lb-img {
-  display: block; margin: 16px auto 0; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 260px); min-height: 0;
+  --lb-max-height: calc(100dvh - 260px);
+  display: block; margin: 16px auto 0; width: auto; max-width: 100%; height: auto; max-height: var(--lb-max-height); min-height: 0;
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
 }
+/* Reserve the same 16:10 space while the ERP preview waits for its original. */
+@media (min-width: 700px) { .lb-img[src$="-640.webp"] { width: min(100%, calc(var(--lb-max-height) * 1.6)); } }
 .lb-img[hidden] { display: none; }
 /* live demo inside the lightbox: wide, full height, the page in an iframe */
 @media (max-width: 699px) { .lb-img { max-height: none; width: 100%; } }
