@@ -32,6 +32,7 @@ jobs:
         working-directory: blog
       - run: node blog/scripts/assemble-site.mjs
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
