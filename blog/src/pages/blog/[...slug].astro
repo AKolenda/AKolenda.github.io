@@ -2,6 +2,7 @@
 // One post: andrija.ca/blog/<folder name>/
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
+import headshot from '../../../../assets/headshot.jpg';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { mdxComponents } from '../../lib/mdx-components';
@@ -27,7 +28,9 @@ const more = all.filter((p) => p.id !== post.id && !(next && p.id === next.id)).
     <article class="flow prose">
       <header class="post-head" style={hero ? '' : 'margin-bottom:40px'}>
         <p class="meta byline">
-          <a href="/" class="byline-a"><img src="/assets/headshot.jpg" alt="" width="22" height="22" /></a>
+          <a href="/" class="byline-a">
+            <Image src={headshot} alt="" width={22} height={22} densities={[1, 2, 3, 4]} quality={87} loading="eager" />
+          </a>
           <a href="/">Andrija Kolenda</a>
           <span aria-hidden="true">·</span>
           <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
