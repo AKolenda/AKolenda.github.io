@@ -137,9 +137,11 @@
     if (typeof dlg.showModal !== "function") { dlg.remove(); return; }
     var tEl = dlg.querySelector(".lb-t"), dEl = dlg.querySelector(".lb-d");
     var img = dlg.querySelector(".lb-img"), closeBtn = dlg.querySelector(".lb-x"), opener = null;
+    var pending = null;
     function text(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.trim() : ""; }
 
     function show(o, btn) {
+      pending = null;
       tEl.textContent = o.title || "";
       dEl.textContent = "";
       if (o.body) dEl.appendChild(o.body); else if (o.text) { var p = document.createElement("p"); p.textContent = o.text; dEl.appendChild(p); }
@@ -148,6 +150,14 @@
         img.width = o.w || 1600; img.height = o.h || 1000;
         img.style.maxWidth = o.w ? o.w + "px" : "";
         img.hidden = false;
+        // Keep the cached preview if the original fails or another shot opens first.
+        if (o.original && o.original !== o.src) {
+          pending = new Image();
+          pending.onload = function () {
+            if (pending === this && dlg.open) img.src = this.src;
+          };
+          pending.src = o.original;
+        }
       } else { img.removeAttribute("src"); img.alt = ""; img.hidden = true; }
       opener = btn;
       document.documentElement.classList.add("lb-lock");
@@ -163,7 +173,7 @@
           show({
             title: text(btn, ".shot-cap span:last-child"),
             text: text(btn, ".shot-desc"),
-            src: src.currentSrc || src.src, alt: src.alt
+            src: src.currentSrc || src.src, original: src.src, alt: src.alt
           }, btn);
         } else {
           var srcEl = document.getElementById(btn.getAttribute("data-lb"));
@@ -192,6 +202,8 @@
     });
     // Esc is handled by <dialog>; every close path ends here
     dlg.addEventListener("close", function () {
+      if (dlg.open) return;
+      pending = null;
       document.documentElement.classList.remove("lb-lock");
       if (opener) { opener.focus(); opener = null; }
     });
