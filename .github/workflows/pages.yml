@@ -55,6 +55,7 @@ jobs:
           path: blog/node_modules/.astro/assets
           key: ${{ steps.images.outputs.cache-primary-key }}
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
