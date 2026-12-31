@@ -28,9 +28,32 @@ jobs:
           cache-dependency-path: blog/package-lock.json
       - run: npm ci
         working-directory: blog
+      - name: Restore optimized images
+        id: images
+        uses: actions/cache/restore@v6
+        env:
+          PREFIX: astro-images-${{ runner.os }}-${{ hashFiles('blog/package-lock.json', 'blog/astro.config.mjs') }}-
+        with:
+          path: blog/node_modules/.astro/assets
+          key: >-
+            ${{ env.PREFIX }}${{ hashFiles(
+              'blog/src/assets/**', 'blog/posts/**', '!blog/posts/**/*.mdx', '!blog/posts/**/*.mp4',
+              'projects/**', 'assets/work/**/*.webp', 'assets/oss/*.webp', 'res/Headshot.jpeg',
+              'blog/src/pages/**/*.astro', 'blog/src/lib/resume.ts',
+              'blog/src/components/Backdrop.astro', 'blog/src/components/Compare.astro',
+              'blog/src/components/PostCard.astro', 'blog/src/components/Video.astro') }}
+          # Astro hashes each source and transform. Only PRs reuse partial matches
+          # so a new master archive never carries forward obsolete images.
+          restore-keys: ${{ github.event_name == 'pull_request' && env.PREFIX || '' }}
       - run: npm run build
         working-directory: blog
       - run: node blog/scripts/assemble-site.mjs
+      - name: Save optimized images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && steps.images.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: blog/node_modules/.astro/assets
+          key: ${{ steps.images.outputs.cache-primary-key }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
