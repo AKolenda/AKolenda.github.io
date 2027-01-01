@@ -8,7 +8,7 @@ const ticks = [2026, 2028, 2030, 2032, 2034, 2036, 2038, 2040];
 const today = 2026.97;
 
 type Bar = { from: number; to: number; label: string; tone: string };
-type Mark = { at: number; label: string; up?: boolean };
+type Mark = { at: number; label: string; up?: boolean; start?: boolean };
 const rows: { name: string; sub: string; bars?: Bar[]; marks?: Mark[] }[] = [
   {
     name: 'My guess',
@@ -47,8 +47,9 @@ const rows: { name: string; sub: string; bars?: Bar[]; marks?: Mark[] }[] = [
     name: 'NIST',
     sub: 'RSA and elliptic curves, for everyone',
     marks: [
-      { at: 2030.99, label: 'Deprecated after 2030' },
-      { at: 2035.99, label: 'Disallowed after 2035', up: true },
+      { at: 2027.99, label: 'P-256 out after 2027', up: true, start: true },
+      { at: 2028.99, label: 'RSA deprecated after 2028', start: true },
+      { at: 2032.99, label: 'All out after 2032 (planned)', up: true, start: true },
     ],
   },
 ];
@@ -70,7 +71,7 @@ const rows: { name: string; sub: string; bars?: Bar[]; marks?: Mark[] }[] = [
               <span class:list={['qd-bar', b.tone]} style={`left:${x(b.from)};width:${w(b.from, b.to)}`}>{b.label}</span>
             ))}
             {r.marks?.map((m) => (
-              <span class:list={['qd-mark', { up: m.up }]} style={`left:${x(m.at)}`}><i></i><em>{m.label}</em></span>
+              <span class:list={['qd-mark', { up: m.up, start: m.start }]} style={`left:${x(m.at)}`}><i></i><em>{m.label}</em></span>
             ))}
           </div>
         </div>
@@ -108,4 +109,5 @@ const rows: { name: string; sub: string; bars?: Bar[]; marks?: Mark[] }[] = [
   .qd-mark i { position: absolute; top: 24px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #fff; }
   .qd-mark em { position: absolute; top: 37px; left: 0; transform: translateX(-50%); font-style: normal; font-size: 11.5px; color: #3a3f49; white-space: nowrap; }
   .qd-mark.up em { top: 6px; }
+  .qd-mark.start em { left: -5px; transform: none; }
 </style>

@@ -2,12 +2,13 @@
 title: What quantum computers can break, and when
 description: What a qubit really does, how far the machines are in December 2026, and what it means for the VPNs, SSH and remote desktops I run. With three demos to play with.
 date: 2026-12-19
+updated: 2027-01-01
 cover: dusk
 hero: ./hero.jpg
 heroAlt: A chart of qubits needed to break RSA-2048 against machines built so far, next to the PowerShell lines that turn on post-quantum TLS
 ---
 
-Quantum computing has been all over my feeds this month. The NSA told everyone to move to post-quantum cryptography right away. NIST said it will tighten its deadlines. Anthropic and OpenAI said their unreleased models found weaknesses in some of the math under today's encryption.
+Quantum computing has been all over my feeds this month. The NSA told everyone to move to post-quantum cryptography right away. NIST said it would tighten its deadlines, and on December 30 it did. Anthropic and OpenAI said their unreleased models found weaknesses in some of the math under today's encryption.
 
 I run remote desktops, VPNs and SSH for a machine shop, and I contribute to [IronRDP](/blog/open-source/#ironrdp), a Rust implementation of Microsoft's Remote Desktop Protocol. So I wanted to know what's actually true. This post is what I found: what a quantum computer does, how far along the machines really are, and what I'd change on a network this month. There are three demos along the way.
 
@@ -97,6 +98,7 @@ The alarm this month came from somewhere else:
 - **December 2:** the NSA advised an immediate move to post-quantum cryptography.
 - **December 3:** NIST said it will "soon release a revised and more aggressive deprecation timeline" ([NIST](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security)).
 - **December 5:** Anthropic and OpenAI explained why. While testing unreleased models, researchers at both companies "found weaknesses in some of the cryptography that protects the internet." The weaknesses are "in the underlying mathematics and have always existed" ([joint statement](https://www.anthropic.com/news/joint-statement-cryptography)). The details are being withheld.
+- **December 30:** NIST published the new dates. P-256, Ed25519 and other curves under 384 bits are deprecated now and disallowed after 2027. RSA and the larger curves are deprecated after 2028, with a general ban planned after 2032 ([NIST](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)).
 
 <Row cols={2} caption="December 2 (NSA, CISA & White House) and December 5 (Anthropic & OpenAI)">
 ![CISA press release: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities](./cisa-nsa-dec2.png)
@@ -135,7 +137,7 @@ For most web traffic, the switch has already happened. Browsers and large server
 
 4. **Give WireGuard a pre-shared key.** Generate one per peer with `wg genpsk`, hand it over offline (not across the network you're protecting), and add it as `PresharedKey` on both sides. Jason Donenfeld, who wrote WireGuard, said on December 2 that with an offline pre-shared key "the security of the WireGuard protocol comes down to breaking that 256-bit ChaCha20 key, which isn't going to happen" ([mailing list](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)). If you can't hand keys over offline, [Rosenpass](https://rosenpass.eu/) runs a post-quantum exchange and feeds the result into that slot. Either way it protects recorded traffic. It doesn't make peer authentication post-quantum.
 5. **Keep RDP inside a tunnel.** Don't expose port 3389. Run RDP inside WireGuard with a pre-shared key, or inside an SSH 10 tunnel, so the outer key exchange is post-quantum even when RDP's own TLS isn't.
-6. **Watch the deadlines.** Canada's federal roadmap has departments moving their high-priority systems by the end of 2031 and the rest by the end of 2035 ([Canadian Centre for Cyber Security](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)). NIST's current plan deprecates RSA and elliptic curves after 2030 and disallows them after 2035 ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)), and it has said a tighter schedule is coming.
+6. **Watch the deadlines.** Canada's federal roadmap has departments moving their high-priority systems by the end of 2031 and the rest by the end of 2035 ([Canadian Centre for Cyber Security](https://www.cyber.gc.ca/sites/default/files/itsm.40.001-e.pdf)). NIST's are sooner. Curves under 384 bits, which includes P-256 and Ed25519, are deprecated now and disallowed after 2027, except for verifying existing signatures and recomputing keys for data that's already protected. RSA and the larger curves are deprecated after 2028, and NIST plans to disallow them after 2032 ([NIST](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)). Those dates replace the 2030 and 2035 ones in NIST IR 8547, which this post listed before.
 
 ---
 
